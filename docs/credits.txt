@@ -1,0 +1,28 @@
+D.B. Cooper Führerschein
+Created by Christ Bowel
+Environnement et simulation d'origine. Bibliothèque Three.js r169 (MIT, licence jointe).
+Ciel : Kloofendal 48d Partly Cloudy (Pure Sky) — Poly Haven, CC0
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+Chaussée : Asphalt Floor — Poly Haven, CC0
+https://polyhaven.com/a/asphalt_floor
+Polices Barlow et Barlow Condensed — Jeremy Tribby (SIL OFL, licence jointe).
+Illustrations et textures de la couverture, des véhicules, des volants, de la végétation et des façades générées par IA.
+Carte de la ville © les contributeurs d’OpenStreetMap — https://www.openstreetmap.org/copyright
+Base de données adaptée distribuée sous Open Database License 1.0 — https://opendatacommons.org/licenses/odbl/1-0/
+Données adaptées disponibles dans darmstadt-data.js. Coordonnées locales en mètres, nord et est, autour de 49.872 N, 8.650 E. Le circuit d’école est une création distincte, à échelle réduite. Cette simulation ne sert pas à la navigation.
+
+Ciels de soirée et de pluie, Poly Haven, CC0
+https://polyhaven.com/a/industrial_sunset_02_puresky
+https://polyhaven.com/a/kloofendal_overcast_puresky
+Écusson DB, silhouettes de passants, mobilier et vitrines générés par IA.
+
+Darmstadt · relief et architecture
+Données ouvertes de la Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG). Les extraits ont été reprojetés et modifiés pour le jeu.
+https://hvbg.hessen.de/open-data
+https://www.govdata.de/dl-de/by-2-0
+DGM1 (MNT laser, pas initial de 1 m), extrait de 6 km × 2,6 km. Filtrage et échantillonnage sur une grille de 8 m. Raccords simulés sur les ponts. Altitudes approximatives en mètres.
+https://inspire-hessen.de/raster/dgm1/ows?SERVICE=WCS&REQUEST=GetCapabilities
+Bâtiments 3D LoD2, géométries INSPIRE du Land de Hesse. Sélection, simplification et quantification des parois et pans de toit. Compléments OSM et monuments modélisés pour le jeu. Habillage des façades illustré, sans valeur documentaire.
+https://www.geoportal.hessen.de/spatial-objects/831
+DOP20 RGB (orthophotographies), couches rééchantillonnées pour le sol et le plan interactif.
+https://www.gds-srv.hessen.de/cgi-bin/lika-services/ogc-free-images.ows?language=ger&service=WMS&request=GetCapabilities

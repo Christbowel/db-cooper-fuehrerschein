@@ -1,0 +1,197 @@
+#home{display:none}
+.home #game{visibility:hidden}
+.home #home{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4.7vh,66px) 6.1vw;background:linear-gradient(90deg,rgba(4,8,12,.87),rgba(7,11,14,.34) 38%,transparent 68%),linear-gradient(0deg,#06090f9c,transparent 27%),url(cover.png) 56% 55%/cover}
+#home header,#home footer{display:flex;align-items:center;justify-content:space-between}
+.sig,#about,#home footer{gap:12px;display:flex;align-items:center;text-shadow:0 2px 6px #0009}
+.sig{font:italic 800 24px BC,Barlow,sans-serif;letter-spacing:1px}
+.sig svg{color:var(--accent);width:38px;height:32px}
+#about{padding:10px 16px;border:1px solid #ffffff4d;background:#0e131aa8;border-radius:22px;font-weight:600;backdrop-filter:blur(8px)}
+#about svg{width:20px;height:20px}
+.location,.manual{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:2.6px}
+.location i{width:34px;background:var(--accent);height:3px}
+#home h1{font:italic 800 clamp(66px,min(7.7vw,12vh),160px)/.93 BC,Barlow,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:.2em 0 0 -.024em;text-shadow:0 4px 42px #05090b80}
+#home h1 span{display:block;color:var(--accent)}
+#home p{font-size:clamp(16px,1.35vw,23px);font-weight:500;letter-spacing:.1px;margin:2.2vh 0 5.6vh;color:#fbfbfa;text-shadow:0 2px 8px #000}
+#launch{display:grid;gap:10px;width:clamp(315px,26vw,440px)}
+#launch button{font-size:clamp(17px,1.35vw,23px);background:#12161dda;box-shadow:0 3px 20px #0002;backdrop-filter:blur(10px);border:1px solid #ffffff38;min-height:clamp(52px,7.3vh,76px);border-radius:11px;justify-content:flex-start;gap:16px;padding:0 20px;transition:transform .15s,background .15s}
+#launch button:hover{transform:translateX(5px);background:#2b3038}
+#launch button span{margin-left:auto;font-size:.81em;font-weight:700;opacity:.85}
+#launch #study{background:var(--accent);color:#161713;border-color:#ffe485}
+#currentAuto{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:600}
+#currentAuto i{width:23px;height:13px;transform:skewX(-19deg);border-radius:2px;border:1px solid #fffa}
+#navmap{display:none;position:absolute;right:var(--gap);top:calc(var(--edge) + clamp(53px,4.3vw,71px));width:clamp(116px,14vw,218px);border:2px solid #ffffff69;border-radius:14px;box-shadow:0 4px 14px #0003}
+#game.urban #navmap{display:block}
+#mini{display:block;width:100%;border-radius:12px}
+#lim{display:grid;place-items:center;position:absolute;right:-6px;bottom:-6px;border-radius:50%;border:5px solid #cf2826;background:#fff;color:#161719;font-weight:800;font-size:16px;width:44px;height:44px}
+#lim.excess{box-shadow:0 0 18px #ff1900;animation:flash .55s infinite alternate}
+@keyframes flash{to{border-color:#ff8b38}}
+#game.urban #prog:empty{margin-top:0}
+#gearbox button:disabled{opacity:.23;cursor:default}
+#gearbox button.suggest{box-shadow:0 0 0 3px var(--accent)}
+#modal.wide{width:min(920px,94vw)}
+#modal #box .eyebrow{max-width:90%}
+#modal .smallhead{font-size:15px;text-transform:uppercase;letter-spacing:1.4px;color:#ffda50;margin-top:24px;margin-bottom:3px}
+#box .garageGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#box .veh{color:#fff;position:relative;display:block;padding-bottom:11px;text-align:left;background:#1a1e25;border:2px solid #fff1;border-radius:12px;overflow:hidden}
+.veh .picture{aspect-ratio:4/3;width:100%;background:url(garage.png);background-size:300% 400%;background-position:var(--pos);display:block}
+.veh b,.veh small{display:block;padding:0 11px}.veh small{margin:8px 0 3px;font-size:13px;color:#bdc6ce}.veh b{font-size:18px}
+#box .veh.active,#box .veh:hover{border-color:var(--accent)}
+#box .veh.active:after{content:'✓';position:absolute;top:7px;right:7px;color:black;background:var(--accent);border-radius:50%;font-weight:800;height:22px;width:22px;text-align:center}
+#box .garageFoot{display:flex;align-items:center;gap:20px;position:sticky;bottom:-26px;margin:12px -26px -26px;padding:12px 26px 18px;background:#13171ef5;border-top:1px solid #fff2}
+.garageFoot div:first-child{flex:1}
+.garageFoot strong{font-size:20px}
+.garageFoot small{display:block;color:#bbc4ce;margin-top:5px;font-size:14px}
+#box .garageFoot button{width:auto;margin:0;padding:13px 20px}
+#box .status{color:#fff1b1}
+#box .mapBig{display:block;width:100%;border-radius:10px}
+#modal .item:hover{background:#ffffff08}
+#box .heroSmall{height:clamp(100px,22vh,215px);background:url(cover.png) 72% 58%/cover;border-radius:12px}
+@media(min-aspect-ratio:112/100) and (max-width:1170px){#tools button{width:38px;height:38px}#tools{gap:5px}}
+@media(max-aspect-ratio:112/100){
+ #home header{align-items:center}
+ .home #home{padding:max(19px,env(safe-area-inset-top)) 6vw max(22px,env(safe-area-inset-bottom));background-color:#0a0e14;background-image:linear-gradient(180deg,#0b0d13dd,transparent 33%,transparent 49%,#080b10f7 73%),url(cover.png);background-position:0 0,74% 27%;background-size:100% 100%,auto 76%;background-repeat:no-repeat}
+ #splash{display:flex;flex-direction:column;flex:1;padding:4.7vh 0 3vh}
+ #home h1{font-size:min(14.1vw,8.2vh)}
+ #launch{margin-top:auto;width:100%;gap:8px}
+ #launch button{min-height:clamp(43px,6.6vh,67px)}
+ #home p{margin:1.3vh 0;font-size:16px}
+ .location{font-size:11px;letter-spacing:1.65px}.manual{display:none}
+ #about{font-size:14px;padding:8px 12px}.sig{font-size:20px}
+ #box .garageGrid{grid-template-columns:repeat(2,1fr);gap:8px}
+ #box .garageFoot{margin:12px -20px -20px;bottom:-20px;padding:12px 13px;gap:6px}
+ .garageFoot strong{font-size:16px}.garageFoot small{font-size:13px}
+ #box .garageFoot button{font-size:15px;padding:11px}
+ #navmap{top:calc(var(--edge) + 137px);width:23vw}
+ #lim{width:33px;height:33px;border-width:4px;font-size:12px}
+ #game.urban #rear{width:33vw;top:calc(var(--edge) + 147px)}
+ #tools{display:grid;grid-template-columns:repeat(2,1fr)}
+ #tools #reset{display:flex}
+}
+@media(max-height:590px) and (min-aspect-ratio:112/100){
+ .home #home{padding:12px 6vw}
+ #home h1{font-size:min(8vw,13.2vh);margin-top:.1em}
+ #home p{font-size:14px;margin:1.75vh 0 3.2vh}
+ #launch{gap:5px;width:min(40vw,306px)}
+ #launch button{min-height:10.45vh;font-size:15px;border-radius:7px}
+ #home header .sig{font-size:17px}
+ #about{padding:4px 9px;font-size:13px}
+ #home footer span,.location{font-size:11px;letter-spacing:.9px}
+ #tools button{width:32px;height:32px}
+ #navmap{width:95px;top:51px}
+ #lim{width:30px;height:30px;font-size:11px;border-width:3px}
+ #box .garageGrid{grid-template-columns:repeat(4,1fr)}
+ #box .garageFoot{bottom:-26px}
+}
+#currentAuto:hover{text-decoration:underline}
+#selectedModel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+#modal.wide{overflow:hidden;padding:0}
+#modal.wide #box{display:flex;flex-direction:column;max-height:90dvh;padding:0}
+#modal.wide #box>div:first-child{padding:20px 24px 0;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+#modal.wide #box h2{flex-shrink:0}
+#modal.wide #box .garageGrid{overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 12px 0;scroll-padding-bottom:12px;scrollbar-color:#586370 #181d21}
+#modal.wide #box .garageFoot{flex:none;padding:10px 24px;margin:0;position:relative;bottom:0;background:#11161e;gap:16px}
+#sample{width:clamp(174px,20vw,242px);aspect-ratio:822/420;border:1px solid #ffffff30;border-radius:12px}
+#box .garageFoot div{flex:1}
+#box .garageFoot .confirmed{font-size:12px;letter-spacing:1.55px;font-weight:700;color:var(--accent);margin:0 0 5px}
+#modal.wide .veh{flex-shrink:0;min-width:0}
+#modal.wide .veh.active{background:#302e23}
+@media(max-width:680px){
+ #modal.wide #box .garageGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-right:2px}
+ #modal.wide #box>div:first-child{padding:16px 13px 0}
+ #modal.wide #box .garageFoot{display:grid;grid-template-columns:42% 1fr;gap:8px;padding:10px 13px}
+ #modal.wide .garageFoot #sample{width:100%}
+ #modal.wide #box .garageFoot button{grid-column:span 2;width:100%;margin:0}
+ #box .garageFoot small{font-size:12px}
+ #box .garageFoot .confirmed{font-size:10px;margin-bottom:3px}
+ #box .garageFoot strong{font-size:16px}
+ #box .veh b{font-size:16px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #modal.wide .eyebrow{display:none}
+ #modal.wide #box>div:first-child{padding:4px 14px 0}
+ #modal.wide #box h2{font-size:22px;margin-bottom:8px}
+ #modal.wide #box .garageFoot{display:flex;gap:12px;padding:6px 12px}
+ #modal.wide .garageFoot #sample{width:122px}
+ #modal.wide #box .garageFoot button{width:auto}
+ #modal.wide #box .garageGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #modal.wide .garageFoot strong{font-size:16px}
+ #modal.wide .garageFoot small{font-size:12px;margin:2px 0}
+ #modal.wide #box .close{top:9px}
+}
+#creditMap{display:none;pointer-events:none}
+.survey #creditMap{display:block;position:absolute;z-index:1;right:var(--gap);top:calc(var(--edge) + clamp(53px,4.3vw,71px) + clamp(76px,9.24vw,144px) + 22px);font:500 12px Barlow, sans-serif;color:#fff;background:#12161db5;padding:2px 6px;border-radius:4px}
+#game.cornering #floating{display:flex}
+#box a{color:var(--accent)}
+@media(max-aspect-ratio:112/100){.survey #creditMap{top:calc(var(--edge) + 158px + 15.2vw);font-size:10px}}
+@media(max-height:590px) and (min-aspect-ratio:112/100){.survey #creditMap{top:133px;font-size:10px}}
+/* Each tile keeps its complete model label even when the gallery is scrollable. */
+#modal.wide #box .garageGrid{grid-auto-rows:max-content;align-content:start;scrollbar-width:thin}
+#modal.wide #box .veh{align-self:start;height:max-content;line-height:1.16}
+#modal.wide #box .veh .picture{aspect-ratio:4/3;background-size:300% 400%;background-position:var(--pos)}
+#modal.wide #box .veh b{padding-bottom:1px}
+#modal.wide #box .veh.active{box-shadow:0 0 0 1px #ffcf38 inset;background:linear-gradient(130deg,#453a19,#302819)}
+#modal.wide #box .veh:focus-visible{outline-offset:-3px}
+#modal.wide #box .garageFoot{box-shadow:0 -4px 20px #0005}
+#modal.wide #box .garageFoot #sample{box-shadow:0 2px 6px #0008}
+.crest{display:block;width:76px;height:auto;clip-path:polygon(.5% 21%,5% 17%,16% 10.5%,26% 6.5%,41% 3.5%,52% 3.2%,67% 4.7%,77% 7%,92% 14%,99.4% 21%,98% 38%,95% 51%,90% 65%,86% 71%,73% 83%,49% 98.4%,32% 88%,18% 76%,9.5% 67%,5% 55%,2% 40%)}
+#home .sig{gap:14px;filter:drop-shadow(0 3px 6px #0009);font-size:clamp(21px,1.9vw,33px)}
+#home .sig span{letter-spacing:.025em}
+#home .sig .crest{width:clamp(60px,5.6vw,102px)}
+.brand{background:none;width:52px;flex-shrink:0;filter:drop-shadow(0 3px 3px #0006)}
+.brand .crest{width:100%}
+.heroSmall{padding:18px}
+#windshield{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#game[data-light="0"] #windshield{display:none}
+#game[data-light="1"] #glass{background:linear-gradient(180deg,#14122447 0%,#ffb25f09 22%,#ffa5570a 40%,#27233212 65%,#0e111533),radial-gradient(ellipse at 50% 40%,transparent 34%,#18102152 96%)}
+#game[data-light="1"] #wheel{filter:sepia(.14) brightness(.93) drop-shadow(0 8px 8px #0007)}
+#game[data-light="2"] #wheel{filter:brightness(.78) drop-shadow(0 10px 6px #02041388)}
+#game[data-light="2"] #glass{background:linear-gradient(#15213c5c,#39568914 32%,#0a1a2c38 69%,#080e1b77),radial-gradient(ellipse at center,transparent 35%,#1018314a)}
+.climates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#box .skyPick{height:clamp(58px,9vh,84px);justify-content:flex-start;align-items:end;position:relative;font-size:16px;font-weight:700;text-shadow:0 2px 5px #000;background-image:linear-gradient(0deg,#0d1324e6,transparent 80%),var(--scene);background-size:cover,290% auto;background-position:center,65% 42%;border-radius:11px;border:2px solid #ffffff36;padding:8px 10px}
+#box .skyPick[data-weather="0"]{--scene:url(azur.jpg);background-position:center,17% 36%}
+#box .skyPick[data-weather="1"]{--scene:url(couchant.jpg);background-position:center,64% 45%}
+#box .skyPick[data-weather="2"]{--scene:url(pluie.jpg)}
+#box .skyPick[aria-pressed=true]{border-color:var(--accent)}
+#box .skyPick[aria-pressed=true]::after{content:'✓';position:absolute;top:5px;right:5px;background:var(--accent);color:#171717;border-radius:50%;width:18px;height:18px;font-size:13px;font-weight:800;text-shadow:none}
+@media(max-aspect-ratio:112/100){
+ .brand{width:40px}
+ #home .sig .crest{width:54px}
+ #home .sig{gap:8px;font-size:20px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #home .sig .crest{width:46px}
+ #home .sig{font-size:18px}
+ .brand{width:34px}
+}
+/* Contacteur, solénoïde et frein de stationnement. */
+#drive #actions{grid-template-rows:repeat(3,minmax(0,1fr));gap:5px;flex:1.13}
+#drive #actions button{gap:1px;border-radius:12px;line-height:1.1}
+#drive #actions i{font-size:14px;margin:0}
+#drive #actions b{font-size:clamp(12px,.98vw,16px)}
+#drive #actions kbd{right:4px;top:4px;font-size:10px}
+#contact,#motor.ready{background:linear-gradient(150deg,#ffe176,#ffc52a);color:#171717;border-color:#ffe283}
+#contact kbd,#motor.ready kbd{color:#161616;border-color:#16161655}
+#contact.on,#motor.on{background:linear-gradient(150deg,#183a31,#0f211e);border-color:#519471;color:#99f5c4}
+#contact.on kbd,#motor.on kbd{color:inherit;border-color:#75efb466}
+#motor:not(.ready):not(.on){color:#ccd2dc;background:linear-gradient(135deg,#252c37,#151a22);border-color:#ffffff30}
+#motor:not(.ready):not(.on) kbd{color:inherit;border-color:#ffffff55}
+#motor.turning{box-shadow:0 0 0 2px #ffd556,0 0 18px #ffa91c80}
+#actions .on b::before{content:'';display:inline-block;width:5px;height:5px;background:currentColor;box-shadow:0 0 6px currentColor;border-radius:50%;margin:0 4px 2px 0}
+#actions #motor.on b::before{display:none}
+@media(max-width:1000px),(max-height:640px){
+ #drive #actions button{border-radius:8px;gap:0}
+ #drive #actions i{font-size:11px}
+ #drive #actions b{font-size:clamp(10px,1.3vw,12px);white-space:nowrap;letter-spacing:-.1px}
+ #drive #actions{min-width:65px;gap:3px}
+ #actions .on b::before{display:none}
+}
+@media(max-height:390px),(max-width:360px){#drive #actions i{display:none}}
+
+/* The upper instrument strip leaves the car and stop lines unobstructed. */
+@media(min-aspect-ratio:113/100){
+ #game[data-mode="1"] #floating{top:var(--edge);bottom:auto;min-width:144px;justify-content:center}
+}
+@media(min-aspect-ratio:113/100) and (max-width:900px){
+ #game[data-mode="1"] #floating{min-width:88px;padding:4px 9px}
+ #game[data-mode="1"] #floating strong{font-size:26px}
+}

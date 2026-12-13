@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#111519"><title>D.B. Cooper Führerschein</title>
+<link rel="icon" type="image/webp" href="./logo.webp">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./cooper.css">
+</head>
+<body class="home">
+<main id="game" data-mode="0">
+<canvas id="road"></canvas>
+<div id="glass"></div>
+<canvas id="windshield"></canvas>
+<span id="creditMap">© contributeurs OpenStreetMap</span>
+<canvas id="dash"></canvas>
+<canvas id="wheel" title="Fais glisser pour tourner le volant"></canvas>
+<div id="rear"><canvas id="mirror"></canvas></div>
+<section id="coach" class="glass">
+<button id="exercises" aria-label="Choisir une leçon">
+<span class="brand"><img class="crest" src="./logo.webp" alt=""></span>
+<span class="titles"><b id="lessonId">LEÇON 01 / 15</b><strong id="lesson">Premier démarrage</strong></span>
+<i data-icon="more"></i>
+</button>
+<div id="prog"></div>
+<div id="advice" aria-live="polite"></div>
+</section>
+<nav id="tools" aria-label="Options">
+<button data-icon="garage" id="garage" title="Garage (G)" aria-label="Garage"></button>
+<button data-icon="camera" id="camera" title="Changer de vue (C)" aria-label="Changer de vue"></button>
+<button data-icon="audio" id="audio" title="Son (U)" aria-label="Son"></button>
+<button data-icon="help" id="help" title="Commandes (H)" aria-label="Commandes et aide"></button>
+<button data-icon="reset" id="reset" title="Recommencer (T)" aria-label="Recommencer"></button>
+<button data-icon="pause" id="pause" title="Pause (Échap)" aria-label="Pause"></button>
+</nav>
+<button id="navmap" aria-label="Ouvrir la carte de Darmstadt"><canvas id="mini" width="300" height="198"></canvas><span id="lim">50</span></button>
+<div id="feedback" aria-live="polite"></div>
+<div id="floating" class="glass"><span id="fgear">N</span><strong id="fspeed">0</strong><small>km/h</small><span id="frpm"></span></div>
+<div id="pedals" class="glass" aria-label="Pédales">
+ <button class="pedal" id="clutch" aria-label="Pédale d’embrayage (E)"><kbd>E</kbd><span class="pad"></span><span class="meter"><em></em></span><b>Embrayage</b></button>
+ <button class="pedal" id="brake" aria-label="Pédale de frein (S)"><kbd>S</kbd><span class="pad"></span><span class="meter"><em></em></span><b>Frein</b></button>
+ <button class="pedal" id="gas" aria-label="Pédale d’accélérateur (Z)"><kbd>Z</kbd><span class="pad"></span><span class="meter"><em></em></span><b>Accélérateur</b></button>
+</div>
+<div id="steering">
+ <button id="left" class="turn" aria-label="Tourner à gauche" data-icon="left"><kbd>Q</kbd></button>
+ <button id="right" class="turn" aria-label="Tourner à droite" data-icon="right"><kbd>D</kbd></button>
+</div>
+<div id="blinkers">
+ <button id="blinkL" aria-label="Clignotant gauche" title="Clignotant gauche (A)" data-icon="blink"></button>
+ <button id="blinkR" aria-label="Clignotant droit" title="Clignotant droit (F)" data-icon="blink"></button>
+</div>
+<div id="drive">
+ <section id="shifter" class="glass" aria-label="Levier de vitesses · boîte manuelle">
+  <div id="gearbox">
+   <svg class="tracks" viewBox="0 0 180 130" preserveAspectRatio="none"><path d="M24 24V106 M90 24V106 M156 24V106 M24 65H156"/></svg>
+   <button data-g="1">1</button><button data-g="3">3</button><button data-g="5">5</button>
+   <button data-g="2">2</button><button data-g="4">4</button><button data-g="6">6</button>
+   <button data-g="-1">R</button><button data-g="0" class="sel">N</button>
+  </div>
+ </section>
+ <div id="actions">
+  <button class="glass on" id="parking" aria-label="Frein de stationnement à main (Espace)"><i data-icon="parking"></i><b>Frein à main</b><kbd>Espace</kbd></button>
+  <button class="glass" id="contact" aria-label="Contact (M)" aria-pressed="false"><i data-icon="key"></i><b>Contact</b><kbd>M</kbd></button>
+  <button class="glass" id="motor" aria-label="Démarreur (B)"><i data-icon="starter"></i><b>Démarreur</b><kbd>B</kbd></button>
+ </div>
+</div>
+
+</main>
+<section id="home" aria-label="Accueil">
+ <header><div class="sig"><img class="crest" alt="DB" src="./logo.webp"><span>D.B. COOPER</span></div>
+ <button id="about"><i data-icon="help"></i> À propos</button></header>
+ <div id="splash">
+ <div class="location"><i></i>DARMSTADT &nbsp; / &nbsp; ALLEMAGNE</div>
+ <h1>D.B. Cooper <span>Führerschein</span></h1>
+ <p>Created by Christ Bowel</p>
+ <div id="launch">
+  <button id="study"><i data-icon="school"></i><b>Leçons de conduite</b><span id="count">0 / 15</span></button>
+  <button id="roam"><i data-icon="route"></i><b>Conduite libre</b></button>
+  <button id="showroom"><i data-icon="garage"></i><b>Garage</b><span id="selectedModel">Golf</span></button>
+ </div>
+ </div>
+ <footer><button id="currentAuto" aria-label="Ouvrir le garage"></button><span class="manual">BOÎTE MANUELLE</span></footer>
+</section>
+<dialog id="modal"><div id="box"></div></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>
