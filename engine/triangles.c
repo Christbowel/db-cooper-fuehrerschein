@@ -95,10 +95,9 @@ static inline void raster(V a,V b,V c){
    if(shadow){depth[p]=z;continue;}
    float red=col&255,green=(col>>8)&255,blue=(col>>16)&255;
    if(flags&1){
-    float grain=tw?(.22f*red+.69f*green+.09f*blue):130;
-    grain=mix(grain,124,min(.955f,.32f+iw*.022f));
-    float g=(grain*.452f+9)*(mood==2?.70f:1);
-    red=g*.931f;green=g;blue=g*1.093f;
+    // Anti-shimmer blend to the average Blender albedo for distant samples.
+    float m=min(.96f,.065f+iw*.022f), l=mood==2?.70f:1;
+    red=mix(red,70,m)*l;green=mix(green,74,m)*l;blue=mix(blue,79,m)*l;
    }else{
     red*=iw*(a.r*i+b.r*j+c.r*k);green*=iw*(a.g*i+b.g*j+c.g*k);blue*=iw*(a.b*i+b.b*j+c.b*k);
    }

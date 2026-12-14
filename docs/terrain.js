@@ -71,3 +71,4 @@ export const viaducts=[]
  }
  function roundGrid(v,offset){return Math.round((v+offset)/8)}
 }
+export {h as roadGrid,nx,nz}

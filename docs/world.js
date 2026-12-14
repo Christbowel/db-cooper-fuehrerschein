@@ -1,3 +1,4 @@
+import {pavementLoader} from './pavement.js'
 import {streetlights} from './avenue.js'
 import {deciduous} from './coachwork.js'
 import * as T from './three.js'
@@ -78,7 +79,7 @@ export function makeWorld(scene){
  scene.backgroundRotation.y=1.38
  scene.fog=new T.FogExp2(0xc8dcec,.00445)
  const asphalt=loader.load('./bitume.jpg');asphalt.colorSpace=T.SRGBColorSpace;asphalt.anisotropy=8;asphalt.wrapS=asphalt.wrapT=T.RepeatWrapping
- const bitume=mat(asphalt,false,true);bitume.color.set(0x868fa4);bitume.userData.street=true
+ const bitume=mat(asphalt,false,true);bitume.userData.street=true
  const paver=m.paving
  const solid=(hex)=>new T.MeshLambertMaterial({color:hex,side:T.DoubleSide})
  const ivory=solid(0xfff9df),concrete=solid(0xbeb9a8),line=solid(0xfffdf1),earth=solid(0x738040)
@@ -94,7 +95,7 @@ export function makeWorld(scene){
   }
   mesh(scene,raw(p,u,ix),mt,false)
  }
- strip(-4.3,4.3,0,0,bitume,0,TOTAL,5.5)
+ pavementLoader(bitume,'r')(scene)
  strip(-9,-4.23,.155,.155,paver)
  strip(-9,-9,-10,.155,concrete)
  strip(-4.23,-4.05,.155,.155,ivory);strip(-4.05,-4.05,.155,0,concrete)
@@ -115,7 +116,7 @@ export function makeWorld(scene){
   b.add(g,o.x,height(o.z)+y,o.z,w,h,t,c,mt,-o.a+yaw,tilt,roll)
  }
  for(let s=0;s<TOTAL;s+=6){
-  if(!stops.some(u=>Math.abs(s-u)<5))strip(-.068,.068,.017,.017,line,s,s+2.55,4,1)
+
   const o=road(s,-8.56)
   at(s,-8.56,.63,post,.092,1.05,.092,0x3e4c54)
   for(let y of [.42,.7,1.06])at(s,-8.56,y,cube,.06,.052,6.7,0x46555b,basic,0,Math.atan((height(o.z-2.8)-height(o.z+2.8))/5.6*cos(o.a)))

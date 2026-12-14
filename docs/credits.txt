@@ -3,8 +3,8 @@ Created by Christ Bowel
 Environnement et simulation d'origine. Bibliothèque Three.js r169 (MIT, licence jointe).
 Ciel : Kloofendal 48d Partly Cloudy (Pure Sky) — Poly Haven, CC0
 https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
-Chaussée : Asphalt Floor — Poly Haven, CC0
-https://polyhaven.com/a/asphalt_floor
+Chaussées, marquages et enrobé procédural de la version 10 réalisés dans Blender 4.3.2.
+Le maillage routier de Darmstadt est adapté des données OpenStreetMap (ODbL 1.0) et HVBG citées ci-dessous.
 Polices Barlow et Barlow Condensed — Jeremy Tribby (SIL OFL, licence jointe).
 Illustrations et textures de la couverture, des véhicules, des volants, de la végétation et des façades générées par IA.
 Carte de la ville © les contributeurs d’OpenStreetMap — https://www.openstreetmap.org/copyright

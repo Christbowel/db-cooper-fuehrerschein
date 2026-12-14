@@ -38,10 +38,10 @@ export function lighting(renderer,scene,camera,ambient,sun){
     float coarse=asphaltNoise(s*vec2(3.2,1.6));
     float speck=texture2D(map,s*2.7).r;
     float sheen=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),2.);
-    // Retain the photographed aggregate and shadow luminance, remove the brown cast.
+    // Use the Blender albedo through the scene lighting and wet reflection pass.
     float dbL=dot(outgoingLight,vec3(.2126,.7152,.0722));
-    float aggregate=.84+.23*coarse+.30*speck;
-    outgoingLight=vec3(.86,.958,1.083)*clamp(dbL*1.08+.012,.023,.174)*aggregate;
+    float aggregate=.956+.072*coarse+.09*speck;
+    outgoingLight=outgoingLight*aggregate*min(1.0,.22/max(.001,dbL))+vec3(.002,.003,.004);
     if(dbGold>.01){
       vec3 ray=normalize(-vViewPosition);
       vec3 upDir=mat3(viewMatrix)*vec3(0.,1.,0.);
@@ -66,7 +66,7 @@ export function lighting(renderer,scene,camera,ambient,sun){
     }
     #include <opaque_fragment>`)
   }
-  m.customProgramCacheKey=()=> 'goldenRoad9'
+  m.customProgramCacheKey=()=> 'blenderRoad10'
   m.needsUpdate=true
  }
  function prepare(c){

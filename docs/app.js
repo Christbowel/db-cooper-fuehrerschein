@@ -1,3 +1,4 @@
+import {tr,localize,installLanguages} from './language.js'
 import {guides,inputs} from './lessons.js'
 import {tutorSheet} from './demonstration.js'
 import {atlasLoad} from './ortho.js'
@@ -44,6 +45,7 @@ slots.forEach((b,i)=>{
  b.setAttribute('aria-label',i===7?'Point mort (N)':i===6?'Marche arrière (R)':'Rapport '+b.dataset.g)
  b.onclick=()=>shift(+b.dataset.g)
 })
+installLanguages($('language'),[$('home'),$('game'),$('bootError')])
 const add=(id,f)=>$(id).onclick=f
 function note(t,sec=1.6){c.notify(t,sec)}
 function clutchDown(){return keys.has('e')||touch.clutch>.89}
@@ -128,8 +130,8 @@ function reset(i=c.i,n=c.lesson||0,spawn=c.startIndex||0){
  modal.close();home=false;document.body.classList.remove('home');$('game').inert=false
  $('game').classList.toggle('urban',i===6);$('game').classList.toggle('survey',!!c.real);paused=helping=pausedClutch=false
  lastAdvice='';lastFeedback='';$('feedback').textContent='';dtBank=0;mapTick=0
- $('lessonId').textContent=n?'LEÇON '+num(n)+' / '+catalog.length:i===5?'LIBRE   /   RIVIERA':'LIBRE   /   DARMSTADT'
- $('lesson').textContent=n?catalog[n-1].name:vehicle.title
+ $('lessonId').textContent=tr(n?'LEÇON '+num(n)+' / '+catalog.length:i===5?'LIBRE   /   RIVIERA':'LIBRE   /   DARMSTADT')
+ $('lesson').textContent=tr(n?catalog[n-1].name:vehicle.title)
  slots.forEach(b=>b.disabled=Number(b.dataset.g)>vehicle.max)
  lastTime=performance.now();hud()
 }
@@ -179,11 +181,11 @@ function lesson(n,step=0,replay=false){
    index=0
   }
   if(k!==keys[index]||slot!==undefined&&slot!==index){
-   txt.textContent='Commande attendue · '+inputs[keys[index]][1]+' ('+inputs[keys[index]][0]+').'
+   txt.textContent=tr('Commande attendue · '+inputs[keys[index]][1]+' ('+inputs[keys[index]][0]+').')
    return
   }
   keysUI[index++].classList.add('done')
-  txt.textContent=index===keys.length?'Bien joué ! Essaie à nouveau ou continue.':'À toi de jouer · '+inputs[keys[index]][1]
+  txt.textContent=tr(index===keys.length?'Bien joué ! Essaie à nouveau ou continue.':'À toi de jouer · '+inputs[keys[index]][1])
  }
  keysUI.forEach((b,j)=>b.onclick=()=>drill(keys[j],j))
  tutorialKey=e=>{
@@ -209,11 +211,12 @@ function dialog(title,content,actions=[],close=true,tag='D.B. COOPER  /  FÜHRER
  actions.forEach(([label,action,style],i)=>{
   let b=document.createElement('button');b.className=style||(i?'secondary':'primary');b.innerHTML=label;b.onclick=action;box.append(b)
  })
+ localize(box)
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
 function about(){
- dialog('D.B. Cooper Führerschein','<div class="heroSmall"><img class="crest" src="./logo.webp" alt="DB"></div><p><strong>Created by Christ Bowel</strong></p><p>Une école de conduite virtuelle. Progresse à travers 15 exercices, choisis ton véhicule ou explore Darmstadt et la Riviera à ton rythme.</p><p>Le circuit d’école est condensé. À Darmstadt, le terrain suit les relevés laser du Land de Hesse. Les rues sont adaptées du plan OpenStreetMap. Les murs et les toits viennent du modèle LoD2, avec des compléments simplifiés. Les façades, les monuments, les pentes des ouvrages routiers et la signalisation sont reconstitués. Les silhouettes, les sons et les réglages mécaniques sont des interprétations simplifiées des véhicules.</p><p class="note">Simulation pédagogique indépendante, sans affiliation avec les constructeurs. Le jeu et son examen blanc ne remplacent ni une formation en auto-école ni un examen officiel.</p><p class="note">Moteur 3D Three.js · Ciels de jour et de pluie, bitume Poly Haven · Barlow · Ciel doré, logo, couverture, garage, volants, circulation, végétation, devantures et mobilier illustrés par IA.</p><p class="note">Relief DGM1, bâtiments LoD2 et orthophotos DOP20, <a href="https://hvbg.hessen.de/open-data" target="_blank" rel="noopener">HVBG · Hesse</a>. Données reprojetées, filtrées et simplifiées. Façades historiques illustrées par IA. Plan © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>. <a href="./darmstadt-data.js" download>Base adaptée</a> sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.</p>',[['Retour',resume]])
+ dialog('D.B. Cooper Führerschein','<div class="heroSmall"><img class="crest" src="./logo.webp" alt="DB"></div><p><strong>Created by Christ Bowel</strong></p><p>Une école de conduite virtuelle. Progresse à travers 15 exercices, choisis ton véhicule ou explore Darmstadt et la Riviera à ton rythme.</p><p>Le circuit d’école est condensé. À Darmstadt, le terrain suit les relevés laser du Land de Hesse. Les rues sont adaptées du plan OpenStreetMap. Les murs et les toits viennent du modèle LoD2, avec des compléments simplifiés. Les façades, les monuments, les pentes des ouvrages routiers et la signalisation sont reconstitués. Les silhouettes, les sons et les réglages mécaniques sont des interprétations simplifiées des véhicules.</p><p class="note">Simulation pédagogique indépendante, sans affiliation avec les constructeurs. Le jeu et son examen blanc ne remplacent ni une formation en auto-école ni un examen officiel.</p><p class="note">Moteur 3D Three.js · Ciels de jour et de pluie Poly Haven · Routes et enrobé créés dans Blender · Barlow · Ciel doré, logo, couverture, garage, volants, circulation, végétation, devantures et mobilier illustrés par IA.</p><p class="note">Relief DGM1, bâtiments LoD2 et orthophotos DOP20, <a href="https://hvbg.hessen.de/open-data" target="_blank" rel="noopener">HVBG · Hesse</a>. Données reprojetées, filtrées et simplifiées. Façades historiques illustrées par IA. Plan © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>. <a href="./darmstadt-data.js" download>Base adaptée</a> sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.</p>',[['Retour',resume]])
 }
 function instructions(){
  dialog(catalog[c.lesson-1].name,'<p>'+tips[c.lesson-1]+'</p>',[['Reprendre',resume],['Revoir le tutoriel',()=>lesson(c.lesson,0,true)],['Recommencer',()=>reset()]])
@@ -227,12 +230,12 @@ function menu(){
  dialog('Leçons de conduite','<p class="note">'+completed.length+' / 15 réussies · '+vehicle.title+'</p>')
  let prev=-1
  catalog.forEach(({name,task,stage},i)=>{
-  if(prev!==stage){const h=document.createElement('h3');h.className='smallhead';h.textContent=stages[stage];box.append(h);prev=stage}
+  if(prev!==stage){const h=document.createElement('h3');h.className='smallhead';h.textContent=tr(stages[stage]);box.append(h);prev=stage}
   const b=document.createElement('button');b.className='item'
   b.innerHTML='<span>'+num(i+1)+'</span><div><b>'+name+(completed.includes(i)?' ✓':'')+'</b><small>'+task+'</small></div>'
-  b.onclick=()=>lesson(i+1);box.append(b)
+  localize(b);b.onclick=()=>lesson(i+1);box.append(b)
  })
- const f=document.createElement('button');f.className='secondary';f.textContent='Conduite libre';f.onclick=roam;box.append(f)
+ const f=document.createElement('button');f.className='secondary';f.textContent='Conduite libre';f.onclick=roam;localize(f);box.append(f)
 }
 function postcard(){
  vehicle=fleet[10];labelCar()
@@ -271,7 +274,8 @@ function garage(back){
   }
   details.innerHTML='<small class="confirmed">SÉLECTIONNÉE</small><strong>'+v.title+'</strong><small>'+v.body+' · '+v.max+' rapports · '+v.cyl+' cyl.</small>'
   previewCabin($('sample'),v)
-  $('choose').textContent=typeof back==='function'?'Continuer':home?'Terminé':'Reprendre'
+  localize(details)
+  $('choose').textContent=tr(typeof back==='function'?'Continuer':home?'Terminé':'Reprendre')
  }
  function select(v){
   vehicle=v
@@ -319,13 +323,13 @@ function end(){
  const feedback=['Tu as coordonné l’embrayage et les gaz sur les 20 premiers mètres.','La deuxième est engagée et ta vitesse est stable.','Tu as immobilisé la voiture avant la ligne et engagé le point mort.','Tu as franchi la pente sans reculer de plus de 50 cm.','Tu as garé la voiture en marche arrière et serré le frein à main.','Deuxième engagée et allure stabilisée.','Tu as tenu ta voie sur 70 mètres.','Tu as réagi au signal et immobilisé la voiture.','Arrêt au rouge et départ au vert réussis.','Tu as annoncé et effectué le virage à droite.','Tu as annoncé et effectué le virage à gauche.','Contrôle et changement de voie réussis.','Tu as rejoint la voie principale en contrôlant ton insertion.','Tu as réduit ta vitesse avant le retour en ville.','Tu as terminé le trajet entre le centre-ville et l’autoroute.']
  dialog(success?n===15?'Examen blanc réussi':'Leçon réussie':'Nouvel essai','<p>'+(success?feedback[n-1]:c.error)+'</p><p class="status">'+Math.round(c.dist)+' m · '+Math.floor(c.time-c.begin)+' s · '+c.stalls+' calage(s) · '+c.faults+' faute(s)</p><p class="note">'+(c.m.extra||'')+' Usure simulée de l’embrayage · '+c.wear.toFixed(1)+' %</p>',[
   ...(success?[[n===15?'Conduite libre':'Leçon suivante',()=>n===15?roam():lesson(n+1)]]:[]),['Recommencer',()=>reset()],...(!success&&n?[['Revoir le tutoriel',()=>lesson(n)]]:[]),['Choisir une leçon',menu],['Accueil',welcome]
- ],false,(n?catalog[n-1].name:lessons[c.i][0]).toUpperCase())
+ ],false,tr(n?catalog[n-1].name:lessons[c.i][0]).toUpperCase())
 }
 function help(){
  helping=true
  const rows=[['G','Garage'],['W / X','Regard à gauche / à droite'],['M','Mettre ou couper le contact'],['E','Pédale d’embrayage (maintenir)'],['B','Actionner le démarreur'],['1 à 6 · N · R','Rapport · point mort · marche arrière'],['Espace','Frein de stationnement (frein à main)'],['Z ou ↑','Pédale d’accélérateur'],['S ou ↓','Pédale de frein'],['Q / D · ← / →','Volant · braquer à gauche / à droite'],['A / F','Clignotants gauche / droit'],['C','Changer de caméra'],['Maj','Accélérer à fond / embrayer vite'],['Ctrl','Relâcher très lentement'],['T · Échap','Recommencer · pause']]
  let list=rows.map(([key,label])=>'<div class="row">'+label+short(key)+'</div>').join('')
- dialog('Commandes','<p><b>Contact</b> allume le combiné d’instruments. Enfonce l’embrayage à fond et touche <b>Démarreur</b>. Garde l’embrayage enfoncé jusqu’au ralenti. À l’arrêt, touche de nouveau <b>Contact</b> pour couper le moteur.</p><p>Au toucher, appuie une fois sur l’embrayage pour le garder enfoncé, puis une seconde fois pour le relâcher progressivement. Tu peux aussi faire glisser le doigt sur chaque pédale pour régler sa pression.</p><p>Le repère jaune indique le point de patinage. Tourne le volant en le faisant glisser ou utilise les deux boutons de direction.</p>'+list+'<p class="note">Sur ce circuit fictif, les vitesses de rotation et les distances sont indicatives. Ce jeu ne remplace ni les sensations des pédales ni les cours avec un enseignant de la conduite.</p><p class="note">D.B. Cooper Führerschein · Created by Christ Bowel · Three.js · Ciels de jour et de pluie, bitume par Poly Haven (CC0) · Barlow.</p>',[
+ dialog('Commandes','<p><b>Contact</b> allume le combiné d’instruments. Enfonce l’embrayage à fond et touche <b>Démarreur</b>. Garde l’embrayage enfoncé jusqu’au ralenti. À l’arrêt, touche de nouveau <b>Contact</b> pour couper le moteur.</p><p>Au toucher, appuie une fois sur l’embrayage pour le garder enfoncé, puis une seconde fois pour le relâcher progressivement. Tu peux aussi faire glisser le doigt sur chaque pédale pour régler sa pression.</p><p>Le repère jaune indique le point de patinage. Tourne le volant en le faisant glisser ou utilise les deux boutons de direction.</p>'+list+'<p class="note">Sur ce circuit fictif, les vitesses de rotation et les distances sont indicatives. Ce jeu ne remplace ni les sensations des pédales ni les cours avec un enseignant de la conduite.</p><p class="note">D.B. Cooper Führerschein · Created by Christ Bowel · Three.js · Ciels de jour et de pluie par Poly Haven (CC0) · Routes créées dans Blender · Barlow.</p>',[
   ['Reprendre',resume],...(c.lesson?[['Revoir le tutoriel',()=>lesson(c.lesson,0,true)]]:[]),['Recommencer',()=>reset()],['Choisir une leçon',menu],
   ...(document.fullscreenEnabled?[[document.fullscreenElement?'Quitter le plein écran':'Plein écran',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}resume()}]]:[])
  ])
@@ -471,7 +475,7 @@ let lastAdvice='',lastFeedback='',lastTime=performance.now(),dtBank=0,lastPaint=
 function hud(){
  $('game').classList.toggle('cornering',Math.abs(c.steer)>.046)
  const [p,str]=guidance()
- if(c.lesson===15)$('lessonId').textContent='EXAMEN · '+c.faults+' / 3 FAUTES'
+ if(c.lesson===15)$('lessonId').textContent=tr('EXAMEN · '+c.faults+' / 3 FAUTES')
  if(c.i===6){
   if(mapTick++%3===0)drawMap($('mini'),c)
   $('lim').textContent=c.street.limit
@@ -479,7 +483,7 @@ function hud(){
  }
  slots[0].classList.toggle('suggest',c.gear===0&&c.clutch>.86&&c.i!==4&&c.lesson===1)
  if(lastAdvice!==str){
-  $('advice').innerHTML=str
+  $('advice').innerHTML=str;localize($('advice'))
   $('prog').innerHTML=!c.lesson?'':Array.from({length:6},(_,i)=>'<i class="'+(i<=p?'lit':'')+'"></i>').join('')
   lastAdvice=str
  }
@@ -491,11 +495,11 @@ function hud(){
  $('motor').classList.toggle('on',c.run);$('parking').classList.toggle('on',c.hand)
  $('contact').classList.toggle('on',c.ignition)
  $('contact').setAttribute('aria-pressed',String(c.ignition))
- $('contact').title=c.ignition?'Couper le contact (M)':'Mettre le contact (M)'
+ $('contact').title=tr(c.ignition?'Couper le contact (M)':'Mettre le contact (M)')
  $('motor').classList.toggle('ready',c.ignition&&!c.run&&c.clutch>=.9)
  $('motor').classList.toggle('turning',!!c.crank)
  $('motor').setAttribute('aria-pressed',String(!!c.crank))
- $('parking').title=c.hand?'Desserrer le frein à main':'Serrer le frein à main'
+ $('parking').title=tr(c.hand?'Desserrer le frein à main':'Serrer le frein à main')
  $('parking').setAttribute('aria-pressed',String(c.hand))
  $('blinkL').classList.toggle('on',c.blink<0);$('blinkR').classList.toggle('on',c.blink>0)
  const blink=c.blink!==0&&c.time%.8<.42
@@ -503,10 +507,10 @@ function hud(){
  lastBlink=blink
  let message=c.lesson===8&&c.m.alert?'FREINE ET DÉBRAYE !':c.wt>0?c.warn:issue(c)
  if(message!==lastFeedback){
-  $('feedback').textContent=message;$('feedback').classList.toggle('bad',!!c.stall||c.rpm>5000);lastFeedback=message
+  $('feedback').textContent=tr(message);$('feedback').classList.toggle('bad',!!c.stall||c.rpm>5000);lastFeedback=message
  }
  $('fspeed').textContent=Math.round(Math.abs(c.v)*3.6);$('fgear').textContent=c.gear===-1?'R':c.gear||'N'
- $('frpm').textContent=Math.round(c.rpm/10)*10+' tr/min'
+ $('frpm').textContent=Math.round(c.rpm/10)*10+' '+tr('tr/min')
 }
 let dash
 function head(){return keys.has('w')?1.18:keys.has('x')?-1.18:look}
@@ -557,5 +561,5 @@ async function init(){
 
 }
 init().catch(err=>{
- console.error(err);$('home').querySelector('p').textContent='Chargement interrompu. Recharge la page.'
+ console.error(err);$('home').querySelector('p').textContent=tr('Chargement interrompu. Recharge la page.')
 })

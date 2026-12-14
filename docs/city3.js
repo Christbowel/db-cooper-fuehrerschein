@@ -1,3 +1,4 @@
+import {pavementLoader} from './pavement.js'
 import {streetlights} from './avenue.js'
 import {furniture,figure,deciduous} from './coachwork.js'
 import * as T from './three.js'
@@ -30,7 +31,7 @@ export function city3(scene){
   const m=mat(t,false,true);m.emissiveMap=t;m.emissive.setHex(0xffcb96);return m
  })
  const matA=mat(new T.TextureLoader().load('./bitume.jpg'),false,true)
- matA.userData.street=true;matA.map.colorSpace=T.SRGBColorSpace;matA.map.wrapS=matA.map.wrapT=T.RepeatWrapping;matA.map.anisotropy=6;matA.color.set(0x8993a3)
+ matA.userData.street=true;matA.map.colorSpace=T.SRGBColorSpace;matA.map.wrapS=matA.map.wrapT=T.RepeatWrapping;matA.map.anisotropy=6;pavementLoader(matA,'t')(group)
  const pavement=mat(tx.paving,false,true)
  const windows=Array.from({length:9},(_,i)=>mat(building(i),false,true))
  const crown=mat(new T.TextureLoader().load('./flora.webp'),true,true),trunk=mat(null,false,true),solid=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
@@ -81,9 +82,7 @@ export function city3(scene){
  for(let i=0;i<4;i++){
   const z=-rows[i]
   strip(-204,688,z-7.9,z+7.9,z-7.9,z+7.9,-.045,white,pavement,true)
-  strip(-204,688,z-4.35,z+4.35,z-4.35,z+4.35,-.006,white,matA,true)
   for(let x=-197;x<480;x+=6)if(!cols.some(k=>Math.abs(k-x)<11)){
-   paint(x,z,2.93,.105)
    for(const f of [-1,1]){
     if(x%18===-17)tree(x,z+f*6.2,6+rand()*2.2)
     if(x%36===1)pole(x,z+f*5.2)
@@ -93,8 +92,6 @@ export function city3(scene){
  }
  for(let x of [-200,240]){
   strip(x-7.9,15.8,-514,104,-514,104,-.041,white,pavement,true)
-  strip(x-4.15,8.3,-514,104,-514,104,0,white,matA,true)
-  for(let s=-91;s<510;s+=6)if(!rows.some(k=>Math.abs(k-s)<10))paint(x,-s,.106,2.7)
  }
  for(let [i,x] of cols.entries()){
   for(let d of [-1,1]){
@@ -171,24 +168,12 @@ export function city3(scene){
   const side=Math.min(s,end-s),u=l.u
   function section(left,right,left2,right2,y,col,mt){strip(s,3,left,right,left2,right2,y,col,mt)}
   if(side<575)section(-8.14,8.14,-8.14,8.14,-.051,white,pavement)
-  section(-l.width,d,-n.width,e,0,white,matA)
-  if(!rows.some(x=>Math.abs(side+1.5-x)<9)){
-   if(s%6===-4||s%6===2)section(-.07,.07,-.07,.07,.029,white)
-   for(let f of [-1,1]){
-    const first=f>0?d:-l.width,next=f>0?e:-n.width
-    section(first-f*.27,first-f*.11,next-f*.27,next-f*.11,.018,white)
-   }
-  }
   if(side>=570){
    section(-u*.76,u*.76,-n.u*.76,n.u*.76,.024,0x788343)
    if(u>.3){
     const p=axis(s+1.5),angle=-p.a+Math.atan((n.shift-l.shift)/3)
     b.add(cube,p.x,.53,p.z,.12,.32,3.09,metal,basic,angle)
     b.add(post,p.x,.32,p.z,.08,.62,.08,0x535b5c)
-   }
-   if(s%12===2||s%12===5){
-    for(let f of [-1,1])if(u>.65)section(4.44*f-.078,4.44*f+.078,4.44*f-.078,4.44*f+.078,.03,white)
-    if(l.extra>.35)section(l.width-.55,l.width-.32,n.width-.55,n.width-.32,.031,white)
    }
    for(let f of [-1,1]){
     let sideD=f===1?d:-l.width,p=axis(s+1.5,sideD+f*.42),q=axis(s+3,f>0?e:-n.width),r=axis(s,sideD)

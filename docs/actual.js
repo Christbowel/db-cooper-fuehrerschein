@@ -1,12 +1,13 @@
+import {pavementLoader,districtTiles} from './pavement.js'
 import {streetlights} from './avenue.js'
 import {furniture,figure,prop,deciduous,bike} from './coachwork.js'
-import {landscape,paintCrosswalk} from './land.js'
+import {landscape} from './land.js'
 import {ground,viaducts} from './terrain.js'
 import {buildings,geometry,roofColor,sales,tile} from './blocks.js'
 import {monuments} from './monuments.js'
 import {streetTrees,avenues,motorwayTrees,props,windows,locals} from './district.js'
 import * as T from './three.js'
-import {town,crossings} from './darmstadt-data.js'
+import {town} from './darmstadt-data.js'
 import {nearest,streets,paths,sample,lamps,lightColor} from './geo.js'
 import {Batch,mesh,mat,raw,plane,cube,post,basic} from './world.js'
 import {board} from './city3.js'
@@ -47,12 +48,12 @@ export function actual(scene,radius=451){
  const bins=new Map
  function add(x,z,type,it){
   const u=floor(x/142),v=floor(z/142),k=u*10000+v
-  if(!bins.has(k))bins.set(k,{x:u*142+71,z:v*142+71,architecture:[],special:[],marks:[],roads:[],houses:[],plants:[],items:[],rail:[],parks:[],used:0})
-  bins.get(k)[type].push(it)
+  if(!bins.has(k))bins.set(k,{k,x:u*142+71,z:v*142+71,architecture:[],special:[],marks:[],roads:[],houses:[],plants:[],items:[],rail:[],parks:[],used:0})
+  if(type)bins.get(k)[type].push(it)
  }
  for(let [x,z,id,yaw] of locals)add(x,z,'items',[x,z,id+7,yaw])
  for(let h of buildings)add(h.x,h.z,'architecture',h)
- for(let t of crossings)add(t[0],t[1],'marks',t)
+ for(const id of districtTiles){const i=round(id/10000);add(i*142+71,(id-i*10000)*142+71)}
  for(let poi of monuments)add(poi.x,poi.z,'special',poi)
  for(let item of props)add(item[0],item[1],'items',item)
  for(let r of streets)add((r.x+r.u)/2,(r.z+r.v)/2,'roads',r)
@@ -63,9 +64,11 @@ export function actual(scene,radius=451){
  const flats=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
  for(let m of [facade,trees,asphalt,sidewalk,storefront,items])m.vertexColors=true
 
+ const roadTile=pavementLoader(asphalt,'d')
  // A single tiled buffer per material and spatial bin.
  function compile(bin){
   const part=bin.part=new T.Group();group.add(part)
+  roadTile(part,bin.k)
   const b=batch(part),sets=new Map
   const pack=m=>{
    if(!sets.has(m))sets.set(m,{p:[],uv:[],i:[],co:[]})
@@ -166,7 +169,7 @@ export function actual(scene,radius=451){
     b.add(cube,(x+u)/2,3.81,(z+v)/2,.46,.2,len,0xbfb5a7,basic,direction)
    }
   }
-  for(let t of bin.marks)paintCrosswalk(t,band=>quad(flats,band.map(([x,z])=>[x,.046,z]),0xfaf8ec))
+
   for(const [h,k,pitched,points] of bin.houses){
    const trim=pitched?[0xaa6143,0x605758,0x884735][Math.abs(floor(points[0][0]))%3]:0x827d77
    let lo=Infinity,hi=-Infinity,minz=Infinity,maxz=-Infinity
@@ -223,10 +226,7 @@ export function actual(scene,radius=451){
     }
    }
    if(!fast)span(-w-3.1,w+3.1,-.068,sidewalk,0xd3cfc6,-1.7,len+1.7)
-   span(-w,w,0,asphalt,0x758091,-.54,len+.54)
    for(let side of [-1,1]){
-    let offset=(w-.27)*side
-    if(len>6)span(offset-.056,offset+.056,.021,flats,0xe9e6d9,.1,len-.1)
     if(fast&&len>3){
      const d=side*(w+.32)
      for(let s=0;s<len;s+=4){
@@ -234,27 +234,6 @@ export function actual(scene,radius=451){
       quad(flats,[pt(s,.42),pt(q,.42),pt(s,.74),pt(q,.74)],0x90959b)
      }
      for(let k=1;k<len;k+=5)b.add(post,x+dx*k-dz*side*(w+.32),.33,z+dz*k+dx*side*(w+.32),.107,.66,.107,0x767d82)
-    }
-   }
-   if(len>5.2)for(let j=1;j<n;j++){
-    const d=w*(2*j/n-1),step=fast?12:6
-    for(let k=1;k<len;k+=step)span(d-.073,d+.073,.023,flats,0xf6f3eb,k,min(k+step*.49,len))
-   }
-   if(!fast&&len>13){
-    for(let d of [-1,1]){
-     const px=x+dx*len*.5-dz*d*(w+.085),pz=z+dz*len*.5+dx*d*(w+.085)
-     // Model the riser and bevel in short sections fitted to the slope.
-     const pt=(s,l,h)=>[x+dx*s-dz*d*(w+l),h,z+dz*s+dx*d*(w+l)]
-     for(let s=2.1;s<len-2.1;s+=2.35){
-      let end=min(len-2.1,s+2.344)
-      if(end<s+.025)continue
-      const strip=(a,b,c,e,color)=>quad(flats,[pt(s,a,b),pt(end,a,b),pt(s,c,e),pt(end,c,e)],color)
-      strip(.006,-.08,.022,.104,0x777878)
-      strip(.022,.104,.049,.135,0xcac9c4)
-      strip(.049,.135,.223,.135,0xb4b3ad)
-      strip(.223,.135,.23,-.075,0x989893)
-     }
-     span(d*(w-.094),d*(w-.04),.024,flats,0x363738,.55,len-.55)
     }
    }
    if(!fast&&len>24&&len<105&&w>4.5){

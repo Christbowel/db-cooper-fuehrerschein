@@ -195,3 +195,23 @@
  #game[data-mode="1"] #floating{min-width:88px;padding:4px 9px}
  #game[data-mode="1"] #floating strong{font-size:26px}
 }
+
+.homeOptions,.localePicker{display:flex;align-items:center;gap:10px}
+.localePicker{position:relative;color:white;border:1px solid #ffffff50;border-radius:26px;background:#0e131ac9;backdrop-filter:blur(8px)}
+.localePicker svg{position:absolute;left:13px;width:19px;color:var(--accent);pointer-events:none}
+.localePicker:after{content:'';position:absolute;right:14px;top:42%;width:5px;height:5px;transform:rotate(45deg);border-right:2px solid currentColor;border-bottom:2px solid currentColor;pointer-events:none}
+#language{font:600 16px Barlow,sans-serif;cursor:pointer;background:transparent;color:inherit;padding:9px 31px 10px 40px;border:none;border-radius:inherit;appearance:none;color-scheme:dark;min-height:40px}
+#language option{background:#121923;color:white}
+#language:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html[lang=de] #actions kbd{font-size:.77em}
+html[lang=de] .trialNote{line-height:1.16}
+@media(max-width:640px),(max-height:440px){
+ .homeOptions{gap:6px}
+ #language{padding:6px 23px 6px 11px;min-height:33px;font-size:14px}
+ .localePicker svg{display:none}
+ .localePicker:after{right:10px}
+ #home .sig span{display:none}
+ #home #about{font-size:14px;padding:8px 11px;gap:5px}
+}
+@media(max-width:380px){#home #about i{display:none}#home header .crest{max-width:56px}}
+
