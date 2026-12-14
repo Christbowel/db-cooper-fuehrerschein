@@ -1,3 +1,4 @@
+import {streetlights} from './avenue.js'
 import {deciduous} from './coachwork.js'
 import * as T from './three.js'
 import {R,L,C,TOTAL,height,local,road,lots,inBay,stops,parked,clamp,mod} from './sim.js'
@@ -44,7 +45,7 @@ function landscape(scene){
    const a=2*PI*i/N, t=k/15, h=.55+.19*sin(7*a+j*2)+.18*cos(15*a+2*j)+.13*sin(26*a-j)+.046*cos(a*71)+.03*rand()
    const seaSide=clamp(2+sin(a+.28)*2.65,.03,1)
    const r=310+j*144+147*t+9*sin(a*22)+rand()*8
-   const y=(-11+seaSide*(165+j*72)*h*Math.sin(t*2.35)+rand()*9-4)
+   const y=(-11+seaSide*(112+j*48)*h*Math.sin(t*2.35)+rand()*9-4)
    p.push(50+r*sin(a),y,-200-r*cos(a))
    const m=color(colors[j]).lerp(color(0xad9b86),clamp(.65*t+.3*rand()-.27));co.push(m.r,m.g,m.b)
    let u=k*(N+1)+i
@@ -137,6 +138,8 @@ export function makeWorld(scene){
  }
  for(let s=10;s<TOTAL;s+=26){
   let d=-5.15
+  const pos=road(s+9,7.23)
+  if(!inBay(s+9))streetlights().lamp(b,pos.x,height(pos.z)+.11,pos.z,-pos.a)
   at(s,d,3.5,post,.136,6.8,.136,0x3b4142);at(s,d,.55,post,.22,.9,.22,0x212a32)
   at(s,d+.87,7.15,cube,2.05,.09,.11,0x41494a,basic,0,0,.28)
   at(s,d+2.12,7.43,cube,1.04,.15,.35,0x2a363a)

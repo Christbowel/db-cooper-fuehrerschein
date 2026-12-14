@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#111519"><title>D.B. Cooper Führerschein</title>
 <link rel="icon" type="image/webp" href="./logo.webp">
 <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./cooper.css">
+<link rel="stylesheet" href="./tutorial.css">
 </head>
 <body class="home">
 <main id="game" data-mode="0">
@@ -80,5 +81,6 @@
  <footer><button id="currentAuto" aria-label="Ouvrir le garage"></button><span class="manual">BOÎTE MANUELLE</span></footer>
 </section>
 <dialog id="modal"><div id="box"></div></dialog>
-<script type="module" src="./app.js"></script>
+<div id="bootError" hidden role="alert">Chargement incomplet. Vérifie ta connexion puis <button onclick="location.reload()">réessaie</button>.</div>
+<script type="module" src="./app.js" onerror="document.getElementById('bootError').hidden=false"></script>
 </body></html>

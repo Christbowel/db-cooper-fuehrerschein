@@ -1,25 +1,29 @@
+import {streetlights} from './avenue.js'
+import {bearing} from './cinema.js'
 import {ground,gradient} from './terrain.js'
 import * as T from './three.js'
 import {skies} from './weather.js'
 const palettes=[
- [0xfff8ef,0xb7bdd0,1.52,0xffefd5,2.52,0xc0d5e4,.0041],
- [0xfff0e2,0xa5a9c5,1.32,0xffb875,2.95,0xf5c498,.0047],
+ [0xfff8f2,0xa1adca,1.78,0xffebce,2.67,0xd7e2e9,.0038],
+ [0xffe6d3,0x939dbb,1.64,0xffb765,3.54,0xf5bd90,.00425],
  [0xd6e0ea,0x8995af,1.47,0xd9e4ee,.53,0x9caab9,.006]
 ]
 export function lighting(renderer,scene,camera,ambient,sun){
  const cache=[scene.background],aim=new T.Vector3(),eye=new T.PerspectiveCamera()
  const floor=new T.Plane(new T.Vector3(0,1,0),-.082)
  const liquid={value:0},reflection={value:null},clock={value:0},dusk={value:0}
- let current=-1,area=-1,rt=null,last=-1,registered=new WeakSet
+ const sunDir={value:new T.Vector3()}
+ let angle=0,current=-1,area=-1,rt=null,last=-1,registered=new WeakSet
  function surface(m){
   if(registered.has(m))return
   registered.add(m)
   m.onBeforeCompile=shader=>{
-   Object.assign(shader.uniforms,{dbWet:liquid,dbPuddle:reflection,dbClock:clock,dbGold:dusk})
+   Object.assign(shader.uniforms,{dbWet:liquid,dbPuddle:reflection,dbClock:clock,dbGold:dusk,dbSunDir:sunDir})
    shader.vertexShader='varying vec4 dbClip;\n'+shader.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
     dbClip=gl_Position;`)
    shader.fragmentShader=`varying vec4 dbClip;
    uniform sampler2D dbPuddle;
+   uniform vec3 dbSunDir;
    uniform float dbWet, dbClock, dbGold;
    float asphaltHash(vec2 q){
     return fract(sin(dot(mod(q,190.0),vec2(12.9898,78.233)))*43758.5453);
@@ -38,7 +42,18 @@ export function lighting(renderer,scene,camera,ambient,sun){
     float dbL=dot(outgoingLight,vec3(.2126,.7152,.0722));
     float aggregate=.84+.23*coarse+.30*speck;
     outgoingLight=vec3(.86,.958,1.083)*clamp(dbL*1.08+.012,.023,.174)*aggregate;
-    outgoingLight+=dbGold*vec3(1.,.82,.7)*sheen*(.004+.014*speck);
+    if(dbGold>.01){
+      vec3 ray=normalize(-vViewPosition);
+      vec3 upDir=mat3(viewMatrix)*vec3(0.,1.,0.);
+      vec3 sunEye=mat3(viewMatrix)*dbSunDir;
+      vec3 r=reflect(ray,upDir);
+      float azimuth=dot(normalize(r-upDir*dot(r,upDir)),normalize(sunEye-upDir*dot(sunEye,upDir)));
+      float gleam=pow(max(0.,azimuth),64.)*.39+pow(max(0.,azimuth),370.)*.61;
+      float bounce=pow(max(dot(r,sunEye),0.),25.);
+      float exposed=smoothstep(.017,.108,dbL);
+      float grit=smoothstep(.05,.46,speck)*.57+coarse*.43;
+      outgoingLight+=vec3(1.,.478,.138)*(.011+gleam*(.087+.36*bounce)*(.28+grit)*(.21+.79*exposed))*sheen;
+    }
     if(dbWet>.01){
       float rip=asphaltNoise(s*vec2(49.,96.)+vec2(.0,dbClock*.54));
       vec2 uv=vec2(st.x,1.-st.y);
@@ -51,19 +66,19 @@ export function lighting(renderer,scene,camera,ambient,sun){
     }
     #include <opaque_fragment>`)
   }
-  m.customProgramCacheKey=()=> 'dbSurfaceV2'
+  m.customProgramCacheKey=()=> 'goldenRoad9'
   m.needsUpdate=true
  }
  function prepare(c){
   let k=c.weather||0
-  if(k===current&&area===(c.real?7:c.i))return false
+  if(k===current&&angle===bearing(c)&&area===(c.real?7:c.i))return false
   area=c.real?7:c.i
-  current=k
+  current=k;angle=bearing(c)
   if(!cache[k]){
    const t=new T.TextureLoader().load('./'+skies[k]);t.mapping=T.EquirectangularReflectionMapping;t.colorSpace=T.SRGBColorSpace;cache[k]=t
   }
-  const p=palettes[k]
-  scene.background=cache[k];scene.backgroundRotation.y=k===1?2.08:1.38
+  const p=palettes[k];streetlights().set(k)
+  scene.background=cache[k];scene.backgroundRotation.y=k===1?angle+1.57:1.38
   scene.backgroundIntensity=k===2?.73:1
   ambient.color.setHex(p[0]);ambient.groundColor.setHex(p[1]);ambient.intensity=p[2]
   sun.color.setHex(p[3]);sun.intensity=p[4]
@@ -106,7 +121,8 @@ export function lighting(renderer,scene,camera,ambient,sun){
   liquid.value=1;reflection.value=rt.texture
  }
  function sunPosition(){
-  aim.set(...(current===1?[-20,25,-83]:[-65,58,-33]))
+  aim.set(...(current===1?[85*Math.sin(angle),23,-85*Math.cos(angle)]:[-65,58,-33]))
+  sunDir.value.copy(aim).normalize()
   sun.position.copy(sun.target.position).add(aim)
  }
  return {prepare,shine,sunPosition}

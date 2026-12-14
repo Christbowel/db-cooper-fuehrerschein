@@ -33,7 +33,17 @@ export const orthos=['ortho470700.webp','ortho472700.webp','ortho474700.webp']
 // approaches before fitting a second continuous surface for road traffic.
 const terrain=h.slice()
 export function soil(x,z){return interpolated(x,z,terrain)}
-export function ground(x,z){return interpolated(x,z,h)}
+// The 8 m grid on the hill blends the road and neighbouring garden.
+// Fit a gentle crossfall to the Olbrichweg carriageway, keeping the uphill profile.
+export function ground(x,z){
+ const land=interpolated(x,z,h)
+ if(z<1050||z>1204||x<501||x>592)return land
+ const u=x-540.5,v=z-1111.2,d=u*.97-v*.249
+ if(Math.abs(d)>16)return land
+ const f=max(0,min(1,(16-Math.abs(d))/11,(z-1050)/25,(1204-z)/22))
+ const centre=interpolated(x-d*.97,z+d*.249,h)
+ return land+(centre-land-d*.016)*f*f*(3-2*f)
+}
 export const viaducts=[]
 {
  const pts=town.runs[0],distance=[0]

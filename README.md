@@ -1,6 +1,6 @@
 # D.B. Cooper Führerschein
 
-Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 8 comprend 15 leçons et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
+Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 9 comprend 15 leçons, 53 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
 
 **[Publier sur GitHub Pages avec ton sous-domaine IONOS](PUBLICATION.md)**
 
@@ -13,6 +13,14 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
 Ouvre [le simulateur](http://127.0.0.1:8000/) dans un navigateur récent. Utilise le mode paysage sur téléphone pour profiter des rétroviseurs latéraux.
+
+## Lumière et démonstrations
+
+Dans **Conduite libre**, choisis **Comme sur la couverture** pour partir à Mathildenhöhe avec la Porsche 911 jaune. Ce raccourci sélectionne cette voiture dans le garage et mémorise la lumière dorée. La caméra se recentre à mesure que tu accélères. Appuie sur **C** pour changer de vue. Les départs ordinaires restent disponibles avec la voiture de ton choix, en journée, à l’heure dorée ou sous la pluie.
+
+Ouvre une leçon pour observer le geste, puis teste les touches ou appuie sur les commandes illustrées. L’exercice reste arrêté pendant le tutoriel. Les flèches gauche et droite permettent de changer d’étape. Tu peux aussi utiliser **Étape suivante**, **Précédent** et **Passer le tutoriel**. La dernière étape permet de commencer la leçon. Si le départ est en mouvement, vérifie l’allure et le rapport affichés en haut du tutoriel avant de commencer.
+
+Depuis la conduite, utilise **Pause → Revoir le tutoriel**. **Reprendre** te ramène au même point. Pour un départ en journée, utilise **Lumière** avant la leçon. Sur écran tactile, les essais du tutoriel servent à repérer les commandes. En conduite, garde les pédales de frein et d’accélérateur enfoncées le temps voulu.
 
 ## Premiers mètres
 

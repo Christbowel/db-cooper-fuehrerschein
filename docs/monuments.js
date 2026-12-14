@@ -25,7 +25,7 @@ function site(x,z,angle,name){
  }
  return {box,surface,turn}
 }
-const brick=0x875745,stone=0xc4b49a,lime=0xe6d9bb,slate=0x445456,glass=0x303d46,gold=0xe6b34b
+const brick=0x86503a,stone=0xc4b49a,lime=0xe6d9bb,slate=0x445456,glass=0x303d46,gold=0xe6b34b
 {
  const {box,surface}=site(566.5,1245,-.227,'Hochzeitsturm')
  box(0,0,-1.7,13.4,11.1,10.6,stone)
@@ -51,6 +51,9 @@ const brick=0x875745,stone=0xc4b49a,lime=0xe6d9bb,slate=0x445456,glass=0x303d46,
   box(3.2*side,-5.04,y-.12,6.1,.32,.19,stone)
  }
  box(0,0,37.98,12.66,10.05,.44,lime)
+ for(const y of [10.4,14.4,22,32.8,37.4])box(0,0,y,12.48,9.88,.124,0x584037)
+ for(const x of [-5.7,5.7])box(x,-4.99,10,.21,.18,27.5,0xab724f)
+ for(let j=-4;j<=4;j++)box(j*1.16,-5.7,.1,.79,.24,4.92,0x423e3d)
  for(let i=-2;i<=2;i++){
   const u=i*2.445,high=47.1-Math.abs(i)*2.46
   box(u,0,38.4,2.435,9.72,high-38.4,0x514541)

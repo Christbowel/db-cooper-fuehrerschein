@@ -68,13 +68,13 @@ function leafClusters(){
  const v=[],uv=[],ix=[]
  // Curved tufts around the solid crown. Texels at their edges are cut away
  // instead of leaving a sharp polygon against the sky.
- for(let k=0;k<11;k++){
-  const phi=k*2.39996,dy=k%3*.137,rad=.213-.22*dy
-  const dx=Math.cos(phi),dz=Math.sin(phi),w=.202+.049*Math.sin(phi*4)
+ for(let k=0;k<7;k++){
+  const phi=k*2.39996,dy=k%3*.079,rad=.102-.18*dy
+  const dx=Math.cos(phi),dz=Math.sin(phi),w=.315+.034*Math.sin(phi*4)
   for(let j=0;j<3;j++)for(let i=-1;i<=1;i++){
    const h=j-1,depth=rad+.059*(1-i*i)+.038*(1-h*h),q=v.length/3
-   v.push(depth*dx+w*i*dz,.506+dy+.228*h+.034*Math.cos(phi+i),depth*dz-w*i*dx)
-   uv.push(.5+.498*i,.152+.423*j)
+   v.push(depth*dx+w*i*dz,.552+dy+.365*h+.035*Math.cos(phi+i),depth*dz-w*i*dx)
+   uv.push(.5+.498*i,.148+.424*j)
    if(j&&i>-1)ix.push(q-4,q-3,q,q-4,q,q-1)
   }
  }
@@ -83,12 +83,14 @@ function leafClusters(){
  return g
 }
 export function deciduous(batch,x,y,z,h,leaves,bark){
+ leaves.alphaTest=.58;leaves.alphaToCoverage=true
  const spin=x*.371-z*.157
  const geometry=detail('leaves',(a,b,c,j)=>[.5+a*.82+c*.61,.541+(b-.61)*.90])
- const r=h*(.98+.13*Math.sin(spin))
- const col=[0xc8d3ad,0xe3debd,0xa9c6a9,0xc0c199][Math.abs(Math.floor(spin))%4]
+ h*=1+.105*Math.sin(spin*3.4)
+ const r=h*(1.135+.236*Math.sin(spin))
+ const col=[0xffec94,0xffbf79,0xc0e1ae,0xfffad6][Math.abs(Math.floor(spin))%4]
  batch.add(read('bole'),x,y,z,h,h,h,0x645142,bark,spin)
- batch.add(geometry,x,y+h*.041,z,r*.77,h*.881,r*.77,col,leaves,spin)
+ batch.add(geometry,x,y+h*.041,z,r*.56,h*.76,r*.56,col,leaves,spin)
  batch.add(leafClusters(),x,y,z,r,h,r,col,leaves,spin)
 }
 export function figure(b,x,z,id,yaw){

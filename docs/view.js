@@ -1,7 +1,9 @@
 import {ground,gradient} from './terrain.js'
 import {trim} from './coachwork.js'
+import {cameraLight} from './cinema.js'
 import {lighting} from './light.js'
 import {actual} from './actual.js'
+import {nearest,streets} from './geo.js'
 import {npc} from './traffic.js'
 import * as T from './three.js'
 import {city3} from './city3.js'
@@ -13,7 +15,7 @@ function model(scene,paint,carType=null){
  const car=new T.Group();scene.add(car)
  const phong=(c,k=32,s=0x535456)=>new T.MeshPhongMaterial({color:c,shininess:k,specular:s,side:T.DoubleSide})
  const main=phong(paint,55,0xdbeeff),windowM=phong(0x182b3a,22,0x829caf),rubber=phong(0x151519,9,0x171719),chrome=phong(0xa6acb4),red=phong(0xbb1009),head=phong(0xe4eeed),amber=phong(0xaf5031)
- for(const m of [main,windowM,chrome]){m.envMap=scene.background;m.reflectivity=m===main?.22:m===windowM?.51:.42;m.combine=T.MixOperation}
+ for(const m of [main,windowM,chrome]){m.envMap=scene.background;m.reflectivity=m===main?.17:m===windowM?.47:.42;m.combine=T.MixOperation}
  function add(g,m,x=0,y=0,z=0){
   const u=new T.Mesh(g,m);u.position.set(x,y,z);u.castShadow=u.receiveShadow=true;car.add(u);return u
  }
@@ -56,7 +58,7 @@ function model(scene,paint,carType=null){
 
   const id=carType.id
   const bodyMap=new T.TextureLoader().load('./rears.webp');bodyMap.colorSpace=T.SRGBColorSpace;bodyMap.anisotropy=6
-  const skin=new T.MeshPhongMaterial({map:bodyMap,alphaTest:.47,side:T.DoubleSide,specular:0x434a58,shininess:62,envMap:scene.background,combine:T.MixOperation,reflectivity:.08})
+  const skin=new T.MeshPhongMaterial({map:bodyMap,alphaTest:.47,side:T.DoubleSide,specular:0x434a58,shininess:62,envMap:scene.background,combine:T.MixOperation,reflectivity:.043})
   const shell=new T.BufferGeometry(),pts=[],uv=[],faces=[]
   const zRoof=id<5?1.635:id===8?.83:id<8?.81:.91
   const zHatch=id<5?1.997:id===8?1.37:id<8?1.62:1.885
@@ -135,7 +137,7 @@ export function initView(screen,mirror,override=null){
  parked.forEach(([s,d],i)=>{let o=road(s,d);pose(npc(scene,12+i),o.x,o.z,o.a)})
  const coast=scene.children.filter(n=>!n.isLight&&n!==sun.target)
  const mc=mirror.getContext('2d',{alpha:false});mirror.width=536;mirror.height=136
- const interior=trim(scene,mirror)
+ const interior=trim(scene,mirror),film=cameraLight(renderer,scene,camera)
  let lastKey=null,lastScene=-10
  let now=0,camPitch=0,camRoll=0,nod=0,previousCar=null,glance=0
  let w,h,asp,tick=0,ox=-1111,oz=0,ratio=1
@@ -172,7 +174,20 @@ export function initView(screen,mirror,override=null){
    }
    player=model(scene,c.car.color,c.car);chosen=c.car.id;ox=-1111
   }
-  if(urban&&c.real&&!real)real=actual(scene,renderer.software?340:451)
+  if(urban&&c.real&&!real){
+   real=actual(scene,renderer.software?340:451)
+   for(const [dist,id] of [[1124,1],[1132,3],[1157,0]]){
+    const t=streets.find(r=>r.name==='Olbrichweg'&&r.z>=dist&&r.v<=dist)
+    if(!t)continue
+    const l=(dist-t.z)/t.dz,side=t.w+1.39
+    const px=t.x+t.dx*l-t.dz*side,pz=t.z+t.dz*l+t.dx*side
+    if(nearest(px,pz).inside)continue
+    const vehicle=npc(scene,24+id)
+    real.group.add(vehicle)
+    pose(vehicle,px,pz,t.a,false,true)
+    vehicle.position.y+=.01
+   }
+  }
   if(urban&&!c.real&&!stadt)stadt=city3(scene)
   if(stadt)stadt.group.visible=urban&&!c.real
   if(real)real.group.visible=!!(urban&&c.real)
@@ -194,10 +209,11 @@ export function initView(screen,mirror,override=null){
   traffic.forEach(t=>{let o=road(t.s,-1.9);t.mesh.visible=c.i===5;if(t.mesh.visible)pose(t.mesh,o.x,o.z,o.a+PI)})
   marks.visible=c.i===4
   water.uniforms.time.value=time
+  const postcard=mode===1&&c.postcard&&asp>1.08?Math.max(0,1-Math.abs(c.v)/15):0
   const rearview=mode===3,third=mode===1, driver=mode===0
-  const {x,z,a}=c,up=glHeight(z,x),v=Math.abs(c.v),lateral=driver?-.29:0,dx=sin(a),dz=-cos(a),back=third?(asp<1?8.3:6.81):driver?.18:rearview?2.08:.18
+  const {x,z,a}=c,up=glHeight(z,x),v=Math.abs(c.v),lateral=driver?-.29:-1.48*postcard,dx=sin(a),dz=-cos(a),back=third?(asp<1?8.3:6.95-.85*postcard):driver?.18:rearview?2.08:.18
   const slope=c.real?Math.atan(gradient(x,z,a,3.8)):Math.atan((glHeight(z-1)-glHeight(z+1))*.5)*cos(a)
-  const elevation=third?2.99:driver?1.27+(c.car.high-1.42)*.74:rearview?1.13:1.18
+  const elevation=third?2.38-1.11*postcard:driver?1.27+(c.car.high-1.42)*.74:rearview?1.13:1.18
   // Follow the average grade under the wheels. Body pitch and head movement
   // have separate damping so a road seam never jerks the horizon.
   const dt=Math.max(.001,Math.min(.25,time-now)),snap=c!==previousCar
@@ -210,14 +226,14 @@ export function initView(screen,mirror,override=null){
   const jiggle=c.run?.0011*sin(time*76)*(c.rpm<670||c.lug>.25?8:1):0
   const atx=x-back*dx+lateral*cos(a),atz=z-back*dz+lateral*sin(a)
   camera.position.set(atx,glHeight(atz,atx)+elevation+jiggle,atz)
-  camera.fov=third?57:rearview?58:clamp(2*Math.atan(Math.tan(.814)/asp)*180/PI,46,78)+Math.min(3,v*.13)
+  camera.fov=third?52-5*postcard:rearview?58:clamp(2*Math.atan(Math.tan(.814)/asp)*180/PI,46,78)+Math.min(3,v*.13)
   interior.set(c,slope,mode)
   interior.group.position.set(atx,glHeight(atz,atx)+elevation,atz)
   if(mode===2){
    camera.position.x+=dx*.794;camera.position.z+=dz*.794
    camera.position.y+=.103+.794*slope
   }
-  camera.rotation.set(rearview?-camPitch-.265:camPitch+(third?-.265:driver?-.053:-.098)+nod+c.rough*.014*sin(time*31),-a+(rearview?PI:glance),camRoll,'YXZ')
+  camera.rotation.set(rearview?-camPitch-.265:camPitch+(third?-.186+.115*postcard:driver?-.053:-.098)+nod+c.rough*.014*sin(time*31),-a+(rearview?PI:glance-.092*postcard),camRoll,'YXZ')
   camera.setViewOffset(w,h,0,driver?h*(asp<1?.095:.055):0,w,h)
   pose(player,x,z,a,urban,c.real);player.lights(c.brake>.03||c.hand,c.gear<0)
   player.visible=third
@@ -226,6 +242,7 @@ export function initView(screen,mirror,override=null){
    ox=x;oz=z;sun.target.position.set(x+dx*16,up,z+dz*16)
    lights.sunPosition();renderer.shadowMap.needsUpdate=true
   }
+  film.position(c)
   if(renderer.software)renderer.weather=c.weather||0
   if(driver&&(tick%4===1||tick<3||snap)){
    interior.group.visible=false
@@ -247,7 +264,7 @@ export function initView(screen,mirror,override=null){
    lights.shine(c,time,w,h)
    interior.group.visible=keep
   }
-  renderer.render(scene,camera)
+  film.draw(c)
  }
- return {simulate,render,renderer}
+ return {simulate,render,renderer,sunlight:film.data}
 }

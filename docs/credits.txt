@@ -26,3 +26,6 @@ Bâtiments 3D LoD2, géométries INSPIRE du Land de Hesse. Sélection, simplific
 https://www.geoportal.hessen.de/spatial-objects/831
 DOP20 RGB (orthophotographies), couches rééchantillonnées pour le sol et le plan interactif.
 https://www.gds-srv.hessen.de/cgi-bin/lika-services/ogc-free-images.ows?language=ger&service=WMS&request=GetCapabilities
+
+Version 9 · Heure dorée
+Panorama de ciel doré ambre.png généré par IA pour le simulateur. Éclairage et reflets du jeu calculés en temps réel. Relief de l’Olbrichweg adapté pour la conduite. Décor de rue, vue de couverture et exercices pédagogiques interprétés pour le jeu. Les conditions de validation et seuils chiffrés s’appliquent aux exercices du simulateur.

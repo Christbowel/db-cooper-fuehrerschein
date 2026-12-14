@@ -1,3 +1,4 @@
+import {paintSunset} from './cinema.js'
 import * as T from './three.js'
 import {program} from './triangles.js'
 // Same scene graph, materials and camera projection as WebGL. Separate CPU
@@ -66,11 +67,11 @@ export function software(screen){
   up.set(0,1,0).applyMatrix3(n).normalize().toArray(controls,19)
   const lighting=!m.isMeshBasicMaterial
   const em=m.emissive,amount=em?m.emissiveIntensity:0
-  controls[22]=Math.sqrt(c.r+(em?em.r*amount:0))*(lighting&&fog===1?1.12:1)
+  controls[22]=Math.sqrt(c.r+(em?em.r*amount:0))*(lighting&&fog===1?1.095:1)
   controls[23]=Math.sqrt(c.g+(em?em.g*amount:0))
-  controls[24]=Math.sqrt(c.b+(em?em.b*amount:0))*(lighting&&fog===1?.88:1)
+  controls[24]=Math.sqrt(c.b+(em?em.b*amount:0))*(lighting&&fog===1?.87:1)
   const finish=m.userData.finish||(!m.map&&m.envMap&&m.isMeshPhongMaterial)
-  const flags=(m.userData.street?1:0)|(m.transparent?2:0)|(lighting?0:4)|(m.side===T.DoubleSide?8:0)|(finish?16:0)|(m.userData.terrain?32:0)
+  const flags=(m.userData.street?1:0)|(m.transparent?2:0)|(lighting?0:4)|(m.side===T.DoubleSide?8:0)|(finish?16:0)|(m.userData.terrain?32:0)|(m.blending===T.AdditiveBlending?64:0)
   if(finish){
    controls[25]=renderer.reflectLine
    controls[26]=renderer.heading
@@ -149,10 +150,12 @@ export function software(screen){
    inverse.premultiply(cam.matrixWorld).premultiply(sunVP)
    new Float32Array(memory.buffer,api.shadowM(),16).set(inverse.elements)
    const horizon=h*this.reflectLine
-   api.finish(!rear&&k!==2,horizon)
+   api.finish(!rear&&k!==2,horizon,!rear&&this.sunlight?.visible?this.sunlight.x*w:-1)
    ctx.fillStyle=['#bad6ed','#f5c99c','#a1b3c9'][k];ctx.fillRect(0,0,w,h)
    const sky=scene.background?.image
-   if(sky?.width){
+   if(sky?.width&&k===1){
+    paintSunset(ctx,sky,-cam.rotation.y,this.azimuth,.5*h*m[5],horizon,w)
+   }else if(sky?.width){
     const sw=Math.max(w*1.52,Math.PI*h*m[5]),sy=horizon-sw*.25
     const a=sw*(.5-(cam.rotation.y+scene.backgroundRotation.y)/(2*Math.PI))-w*.5
     const off=((a%sw)+sw)%sw

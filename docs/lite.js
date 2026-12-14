@@ -1,3 +1,4 @@
+import {paintSunset,bearing} from './cinema.js'
 import {gradient} from './terrain.js'
 import {skies} from './weather.js'
 import {npcImages,rears,loadTown} from './streetLite.js'
@@ -39,7 +40,8 @@ export function fallback(screen,mirror){
   const sky=panos[kind].width?panos[kind]:daylight
   let skyH=Math.max(w*.82,h*.87)
   x.fillStyle='#8cc6f4';x.fillRect(0,0,w,h)
-  if(sky.width){let off=mod((kind===1?1.193*skyH-w*.495:.54*skyH)+angle*skyH/PI,skyH*2)
+  if(sky.width&&kind===1)paintSunset(x,sky,angle,bearing(c),fc,hz,w)
+  else if(sky.width){let off=mod((kind===1?1.193*skyH-w*.495:.54*skyH)+angle*skyH/PI,skyH*2)
    for(let i=0;i<2;i++)x.drawImage(sky,-off+i*skyH*2,hz-skyH/2,skyH*2,skyH)}
   if(c.real)return lightTown(x,c,tx,car,{w,h,px,pz,fc,ey,hz,ax,az,chase,street})
   x.fillStyle='#5dabad';x.fillRect(0,hz,w,h)

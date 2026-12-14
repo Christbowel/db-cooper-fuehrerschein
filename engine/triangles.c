@@ -35,8 +35,8 @@ float *shadowM(void){return screenToSun;}
 U *begin(int w,int h,int weather,int sh){
  shadow=sh;W=sh?S:w;H=sh?S:h;mood=weather;
  if(W*H>MAXP||W<=0||H<=0)return 0;
- fogR=weather==1?243:weather?156:192;fogG=weather==1?202:weather?170:213;fogB=weather==1?166:weather?185:228;
- density=weather==1?.000025f:weather?.000042f:.000018f;
+ fogR=weather==1?243:weather?156:192;fogG=weather==1?190:weather?170:213;fogB=weather==1?142:weather?185:228;
+ density=weather==1?.000021f:weather?.000042f:.000018f;
  depth=sh?sunZ:depths;
  for(int k=0;k<W*H;k++)depth[k]=0;
  if(!sh)for(int k=0;k<W*H;k++){pixels[k]=0;road[k]=0;}
@@ -82,13 +82,13 @@ static inline void raster(V a,V b,V c){
     int sx=min(tw-1,(int)(u*tw)),sy=th-1-(int)min(th-1,(int)(v*th));
     col=tex[sx+sy*tw];
     if((col>>24)<cut)continue;
-    if((flags&32)&&sx<tw-1&&sy<th-1){
+    if(!shadow&&sx<tw-1&&sy<th-1&&(!(flags&2)||(col>>24)>240)){
      int l=sx+sy*tw;
      U a1=tex[l+1],a2=tex[l+tw],a3=tex[l+tw+1];
      float du=fract(u*tw),dv=1-fract(v*th);
      U noise=(U)(u*74000)+(U)(v*87000)*869981;
      noise^=noise>>11;noise*=3194887;
-     float f=1+(((noise>>20)&255)-127.f)*.00113f;
+     float f=(flags&32)?1+(((noise>>20)&255)-127.f)*.00057f:1;
      col=rgb(f*filter(col,a1,a2,a3,du,dv,0),f*filter(col,a1,a2,a3,du,dv,8),f*filter(col,a1,a2,a3,du,dv,16));
     }
    }
@@ -96,8 +96,8 @@ static inline void raster(V a,V b,V c){
    float red=col&255,green=(col>>8)&255,blue=(col>>16)&255;
    if(flags&1){
     float grain=tw?(.22f*red+.69f*green+.09f*blue):130;
-    grain=mix(grain,129,min(.905f,iw*.016f));
-    float g=(grain*.49f+10)*(mood==2?.70f:1);
+    grain=mix(grain,124,min(.955f,.32f+iw*.022f));
+    float g=(grain*.452f+9)*(mood==2?.70f:1);
     red=g*.931f;green=g;blue=g*1.093f;
    }else{
     red*=iw*(a.r*i+b.r*j+c.r*k);green*=iw*(a.g*i+b.g*j+c.g*k);blue*=iw*(a.b*i+b.b*j+c.b*k);
@@ -120,6 +120,17 @@ static inline void raster(V a,V b,V c){
    if(flags&2){
     float q=alpha*(col>>24)/255;
     U old=pixels[p];
+    if(q<.003f)continue;
+    if((old>>24)<255){
+     float oa=(old>>24)*(1-q)/255;
+     float a=oa+q;
+     pixels[p]=((U)(a*255)<<24)|(rgb(((old&255)*oa+red*q)/a,(((old>>8)&255)*oa+green*q)/a,(((old>>16)&255)*oa+blue*q)/a)&0xffffff);
+     continue;
+    }
+    if(flags&64){
+     pixels[p]=rgb((old&255)+red*q,((old>>8)&255)+green*q,((old>>16)&255)+blue*q);
+     continue;
+    }
     red=mix(old&255,red,q);green=mix((old>>8)&255,green,q);blue=mix((old>>16)&255,blue,q);
    }else{
     depth[p]=z;road[p]=flags&1;
@@ -183,20 +194,31 @@ static inline float shade(float x,float y,float w){
  float p=mix(sunZ[a]>z,sunZ[a+1]>z,fract(u)),q=mix(sunZ[a+S]>z,sunZ[a+S+1]>z,fract(u));
  return mix(p,q,fract(v))*min(1,(54-w)*.06667f);
 }
-void finish(int lit,float horizon){
+void finish(int lit,float horizon,float sunX){
  float ix=2.f/W,iy=2.f/H;
  for(int y=0;y<H;y++)for(int x=0,p=y*W;x<W;x++,p++){
   if(depths[p]==0)continue;
   float d=1/depths[p],s=lit&&d<54?shade(((x+.5f)*ix-1)*d,(1-(y+.5f)*iy)*d,d):0;
   U c=pixels[p];
   float r=(c&255)*(1-s*.34f),g=((c>>8)&255)*(1-s*.30f),b=((c>>16)&255)*(1-s*.235f);
+  if(mood==1&&road[p]&&sunX>=0){
+   float dx=(x-sunX)/W,dy=(y-horizon)/H;
+   float t=1/(1+dx*dx*149);
+   float lum=(.36f+((c&255)*.011f))*max(.34f,1-s*.72f);
+   float gold=lum*(8+t*(40+80*t)/(1+14*dy*dy));
+   r+=gold;g+=gold*.597f;b+=gold*.211f;
+  }
   if(mood==2&&road[p]){
    int yy=(int)(2*horizon-y)+((c&15)>>1);
    U rc=yy>0&&yy<y?pixels[yy*W+x]:0;
    float t=min(.30f,.11f+d*.012f);
    r=mix(r,rc?rc&255:fogR,t);g=mix(g,rc?(rc>>8)&255:fogG,t);b=mix(b,rc?(rc>>16)&255:fogB,t);
   }
-  float k=1/(1+d*d*density);
+  if(mood==1){
+   float warm=max(0,1-s);
+   r=r*(.973f+warm*.095f)+3;g=g*.992f+2;b=b*.965f+5;
+  }
+  float k=1/(1+d*d*density+(mood==1?.00175f:.0006f)*d);
   pixels[p]=rgb(mix(fogR,r,k),mix(fogG,g,k),mix(fogB,b,k));
  }
 }

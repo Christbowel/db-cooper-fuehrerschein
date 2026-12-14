@@ -1,3 +1,4 @@
+import {streetlights} from './avenue.js'
 import {furniture,figure,prop,deciduous,bike} from './coachwork.js'
 import {landscape,paintCrosswalk} from './land.js'
 import {ground,viaducts} from './terrain.js'
@@ -6,7 +7,7 @@ import {monuments} from './monuments.js'
 import {streetTrees,avenues,motorwayTrees,props,windows,locals} from './district.js'
 import * as T from './three.js'
 import {town,crossings} from './darmstadt-data.js'
-import {streets,paths,sample,lamps,lightColor} from './geo.js'
+import {nearest,streets,paths,sample,lamps,lightColor} from './geo.js'
 import {Batch,mesh,mat,raw,plane,cube,post,basic} from './world.js'
 import {board} from './city3.js'
 import {sign,textures} from './art.js'
@@ -135,6 +136,14 @@ export function actual(scene,radius=451){
      const eave=min(...p.filter(pt=>pt[2]>hi*.58).map(pt=>pt[2]))
      b.add(cube,x0,y+eave-.19-ground(x0,z0),z0,.39,.2,len+.15,0xaaa79c,basic,direction)
     }
+    if(lo<.2&&hi>5.6&&len>7&&len<52&&o.z>-1400&&o.x<740){
+     const mx=(x+u)/2,mz=(z+v)/2
+     const {r,d}=nearest(mx,mz)
+     if(r&&!r.fast&&Math.abs(d)<r.w+14&&Math.abs((u-x)*r.dx+(v-z)*r.dz)/len>.74){
+      for(const h of [.46,3.95])b.add(cube,mx,h,mz,.43,h<1?.37:.16,len+.04,h<1?0x8e8073:0xedd9be,basic,direction)
+      for(let f of [.024,.976])b.add(cube,x+f*(u-x),hi*.47,z+f*(v-z),.36,hi*.97,.31,0xc6b191,basic,direction)
+     }
+    }
     if(lo>.2||!sales(o,A,B))continue
     const retail=windows(A,B,h,k)
     if(!retail)continue
@@ -252,12 +261,40 @@ export function actual(scene,radius=451){
     if(len>46&&Math.floor(x)%3===0)bike(b,x+7*dx-dz*(w+1.12),z+7*dz+dx*(w+1.12),Math.atan2(dz,dx))
     for(let s of [6,len-6])furniture(b,1,x+s*dx-dz*(w+.68),z+s*dz+dx*(w+.68),0)
    }
-   if(!fast)for(let s=12;s<len;s+=35){
+   if(!fast&&len>=9&&z>-1500){
+    for(let s=Math.min(11,len*.51);s<len-2;s+=25){
+     const side=sin(x*21+s)>.44?-1:1
+     const ox=x+s*dx-dz*side*(w+1.24),oz=z+s*dz+dx*side*(w+1.24)
+     if(!nearest(ox,oz).inside)streetlights().lamp(b,ox,0,oz,-a)
+    }
+   }
+   if(!fast&&z<=-1500)for(let s=12;s<len;s+=35){
     const px=x+s*dx-dz*(w+1.1),pz=z+s*dz+dx*(w+1.1)
     b.add(post,px,3.55,pz,.106,7.1,.106,0x505961)
     b.add(cube,px+dz*1.1,7.09,pz-dx*1.1,2.38,.09,.11,0x434b54,basic,-a)
     b.add(cube,px+dz*2.39,7.05,pz-dx*2.39,.94,.18,.46,0x545e68,basic,-a)
    }
+  }
+  // The park along Olbrichweg has a clear promenade behind the kerb.
+  for(const t of bin.roads)if(t.name==='Olbrichweg'){
+   const {x,z,dx,dz,w,len,a}=t
+   for(let j=1.6;j<len-1;j+=2.6){
+    const side=dz>0?1:-1
+    const px=x+j*dx-dz*side*(w+2.52),pz=z+j*dz+dx*side*(w+2.52)
+    if(nearest(px,pz).inside)continue
+    b.add(post,px,.49,pz,.112,1.04,.112,0x303636)
+    if(j+2.6>=len-1)continue
+    const ang=Math.atan2(dx,-dz)
+    for(const h of [.21,.86])b.add(cube,px+1.3*dx,h,pz+1.3*dz,.065,.069,2.63,0x35423f,basic,-ang)
+    for(let k=1;k<10;k++)b.add(cube,px+dx*k*.26,.545,pz+dz*k*.26,.025,.75,.025,0x36413e)
+   }
+  }
+  for(const t of bin.roads)if(t.name==='Olbrichweg'&&t.z>1105&&t.z<1190&&t.len>20){
+   const f=t.dz>0?1:-1
+   const x=t.x+t.dx*9-t.dz*f*(t.w+1.66),z=t.z+t.dz*9+t.dx*f*(t.w+1.66)
+   if(!nearest(x,z).inside)figure(b,x,z,Math.floor(t.z)%6,t.a+.2)
+   const bx=x+3.45*t.dx,bz=z+3.45*t.dz
+   if(!nearest(bx,bz).inside)furniture(b,0,bx,bz,t.a+Math.PI*.5)
   }
   for(let [x,z,id,yaw] of bin.items){
    if(id===6){
@@ -280,7 +317,11 @@ export function actual(scene,radius=451){
    b.add(cube,(x+u)/2,5.6,(z+v)/2,.024,.024,len,0x292a30,basic,-a)
    if(len>18)b.add(post,x+cos(a)*2.34,3.31,z+sin(a)*2.34,.12,6.6,.12,0x42484a)
   }
-  for(let [x,z,h] of bin.plants)deciduous(b,x,0,z,h,trees,bark)
+  for(let [x,z,h] of bin.plants){
+   // Cut the canopy back over the uphill lane near the historic viewpoint.
+   const trimmed=x>542&&x<546&&z>1107&&z<1111
+   deciduous(b,x,0,z,trimmed?h*.78:h,trees,bark)
+  }
   for(let [mt,q] of sets)if(q.i.length)mesh(part,raw(q.p,q.uv,q.i,q.co),mt,mt===facade||mt===historic||mt===flats)
   b.flush()
  }
@@ -317,7 +358,7 @@ export function actual(scene,radius=451){
  b.flush()
  let prevX=Infinity,prevZ=Infinity
  function update(c){
-  storefront.emissiveIntensity=c.weather===1?.36:c.weather===2?.22:.07
+  storefront.emissiveIntensity=c.weather===1?.61:c.weather===2?.22:.07
   lit.color.setHex(c.weather?0xffdda4:0xf2eee6)
   if(hypot(c.x-prevX,c.z-prevZ)>16){
    prevX=c.x;prevZ=c.z

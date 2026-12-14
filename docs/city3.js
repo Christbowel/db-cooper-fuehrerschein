@@ -1,4 +1,5 @@
-import {deciduous} from './coachwork.js'
+import {streetlights} from './avenue.js'
+import {furniture,figure,deciduous} from './coachwork.js'
 import * as T from './three.js'
 import {Batch,mat,mesh,raw,plane,cube,post,roof,basic} from './world.js'
 import {rand,pick,tex,textures,sign} from './art.js'
@@ -22,6 +23,12 @@ export function board(label,blue=true){
 export function city3(scene){
  const group=new T.Group();scene.add(group)
  const b=new Batch(group),tx=textures()
+ const shops=Array.from({length:8},(_,i)=>{
+  const t=new T.TextureLoader().load('./shops.webp')
+  t.offset.set((i%2)*.5+.003,1-(Math.floor(i/2)+1)*.25+.003);t.repeat.set(.494,.244)
+  t.colorSpace=T.SRGBColorSpace;t.anisotropy=6
+  const m=mat(t,false,true);m.emissiveMap=t;m.emissive.setHex(0xffcb96);return m
+ })
  const matA=mat(new T.TextureLoader().load('./bitume.jpg'),false,true)
  matA.userData.street=true;matA.map.colorSpace=T.SRGBColorSpace;matA.map.wrapS=matA.map.wrapT=T.RepeatWrapping;matA.map.anisotropy=6;matA.color.set(0x8993a3)
  const pavement=mat(tx.paving,false,true)
@@ -94,9 +101,22 @@ export function city3(scene){
    for(let s=-78;s<533;s+=19.3){
     if(rows.some(y=>Math.abs(s-y)<21)||x===480&&s>420||x===0&&d>0&&s>385&&s<490)continue
     facade(x+17*d,-s,19.1,13+Math.floor(rand()*3)*3,PI/2,pick(windows))
-    if(s<465)tree(x+d*7,-s,5+rand()*3)
+    if(s<465)tree(x+d*7,-s,6.4+rand()*3.6)
+    const style=Math.abs(Math.floor(s*.82+x+d*11))
+    if(style%5!==3){
+     const px=x+d*10.4
+     for(const side of [-1,1]){
+      const zz=-s+side*4.68
+      b.add(plane,px,1.97,zz,9.23,3.86,1,0xffffff,shops[(style+side+1)%8],-d*PI/2)
+      b.add(cube,px-d*.68,3.51,zz,1.47,.098,9.23,[0x872b1e,0x254338,0xd5a66c,0x314454][style%4],basic,0,0,d*.21)
+     }
+     b.add(cube,px,4.11,-s,.4,.21,19.1,0xeacdac)
+     for(const a of [-9.36,0,9.36])b.add(cube,px,1.99,-s+a,.4,4,.34,0xb4a394)
+    }
+    if(style%3===0)figure(b,x+8.1*d,-s+2,style%6,-.38)
+    if(style%4===0)furniture(b,0,x+6.23*d,-s-3,d*PI/2)
    }
-   for(let s=-71;s<520;s+=36)if(!rows.some(y=>Math.abs(s-y)<13))pole(x+5.73*d,-s)
+   for(let s=-71;s<520;s+=36)if(!rows.some(y=>Math.abs(s-y)<13))streetlights().lamp(b,x+5.73*d,.1,-s)
   }
   flush()
  }
@@ -193,7 +213,7 @@ export function city3(scene){
   b.add(cube,t.x,7.36,t.z,66,.85,.25,0x505751,basic,-t.a)
  }
  flush()
- return {group,update(c){for(const {u,k,junction,vert} of lights){
+ return {group,update(c){for(const m of shops)m.emissiveIntensity=c.weather===1?.55:.1;for(const {u,k,junction,vert} of lights){
   u.visible=Math.hypot(u.position.x-c.x,u.position.z-c.z)<150
   u.material=lampM[['red','amber','green'][k]===phase(junction,vert,c.time)?k:3]
  }}}

@@ -1,7 +1,7 @@
 // The glass and rain layers are shared by the 3D and lightweight renderers.
 const {cos,sin,abs,PI,max,min,hypot}=Math
-export const skies=['azur.jpg','couchant.jpg','pluie.jpg']
-export const moods=['Jour','Soir','Pluie']
+export const skies=['azur.jpg','ambre.png','pluie.jpg']
+export const moods=['Jour','Heure dorée','Pluie']
 export function atmosphere(canvas){
  const g=canvas.getContext('2d')
  let w,h,kind=-1,lastTick=-100,past=0,drops=[],smears
@@ -54,7 +54,7 @@ export function atmosphere(canvas){
   w=canvas.width=innerWidth;h=canvas.height=innerHeight;kind=c.weather||0
   if(kind===2){smears=cacheDrops();drops=Array.from({length:Math.min(880,w*.57)},()=>{let d={};seed(d);return d})}
  }
- return function paint(c,mode,look){
+ return function paint(c,mode,look,sun){
   let t=c.time
   if(w!==innerWidth||h!==innerHeight||kind!==(c.weather||0)||t<past){resize(c);lastTick=-1}
   if(!kind)return
@@ -63,13 +63,13 @@ export function atmosphere(canvas){
   const dt=min(.08,max(0,t-past));past=t
   g.clearRect(0,0,w,h)
   if(kind===1){
-   const a=c.a-look+(mode===3?PI:0)+.095,frac=cos(a)
-   if(frac<.40)return
-   const ux=w*.5-sin(a)*max(w*.53,h*.76),uy=h*(mode===0?.296:mode===1?.193:.215)
+   const a=c.a-look+(mode===3?PI:0)+.135,frac=sun?sun.power:cos(a)
+   if(sun?!sun.visible:frac<.4)return
+   const ux=sun?sun.x*w:w*.5-sin(a)*max(w*.53,h*.76),uy=sun?sun.y*h:h*(mode===0?.296:mode===1?.193:.215)
    const R=max(w,h)*.47
    const glow=g.createRadialGradient(ux,uy,0,ux,uy,R)
    glow.addColorStop(0,'#fff6be73');glow.addColorStop(.105,'#ffb45730');glow.addColorStop(.43,'#ff963324');glow.addColorStop(1,'#ffb04900')
-   g.save();g.globalCompositeOperation='screen';g.globalAlpha=.58*frac**4;g.fillStyle=glow;g.fillRect(0,0,w,h)
+   g.save();g.globalCompositeOperation='screen';g.globalAlpha=.42*frac**2;g.fillStyle=glow;g.fillRect(0,0,w,h)
    for(let j=0;j<4;j++){
     const f=[1.36,1.51,1.58,2.4][j]
     g.beginPath();g.fillStyle=['#7bdfed10','#f3ad7a19','#ffdbb51c','#fff4cc0c'][j]

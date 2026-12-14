@@ -1,0 +1,99 @@
+/* The diagrams are independent of the GPU and scale with the dialog. */
+#box button.postcard{
+ width:100%;margin:12px auto 5px;padding:32px 16px 16px;flex-direction:column;align-items:flex-start;
+ color:#fff;border:1px solid #ffdb815c;border-radius:14px;gap:3px;text-align:left;
+ background:linear-gradient(88deg,#080b11f5 0%,#090c12c9 37%,#06090e15 86%),url(cover.png) 80% 58%/cover
+}
+#box .postcard strong{font-size:19px;color:var(--accent)}
+#box .postcard small{font-size:14px;color:#ffe8cf;text-shadow:0 1px 5px black}
+#box button.postcard:hover{border-color:var(--accent)}
+#modal.tutorial{
+ width:min(844px,95vw);background:linear-gradient(122deg,#202632,#10151c 70%);
+ border-color:#ffffff21;max-height:94dvh
+}
+#modal.tutorial #box{padding:clamp(18px,3vw,32px)}
+#modal.tutorial #box h2{font:italic 800 clamp(30px,4vw,48px)/1 BC,Barlow,sans-serif;letter-spacing:-.4px;margin:9px 36px 12px 0}
+#modal.tutorial .close{top:17px;right:17px;width:36px;height:36px;border-radius:50%;background:#ffffff0b}
+.lessonMeta,.tutorBar,.tutorOptions,.demoSteps,.practice{display:flex;align-items:center}
+.lessonMeta{gap:12px;flex-wrap:wrap;font-size:15px;color:#cad2de;row-gap:6px}
+.lessonMeta span+span{border-left:1px solid #ffffff44;padding-left:12px}
+.demoSteps{gap:6px;margin:22px 0}
+.demoSteps i{height:4px;border-radius:5px;background:#ffffff20;flex:1}
+.demoSteps .passed{background:var(--accent)}
+.tutorGrid{display:grid;grid-template-columns:42% 1fr;gap:26px;align-items:stretch}
+.demoStage{
+ display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #ffffff17;border-radius:16px;
+ background:linear-gradient(#ffffff04 1px,transparent 1px) center/23px 23px,linear-gradient(90deg,#ffffff04 1px,transparent 1px) center/23px 23px,radial-gradient(ellipse at 50% 40%,#293443,#090f17)
+}
+svg.demoDrawing{width:100%;height:auto;max-height:248px;display:block;font-family:Barlow,sans-serif}
+.demoDrawing .trace{stroke-dasharray:100;animation:drawGear 2.85s ease-in-out infinite}
+.demoDrawing .beacon{animation:lit 1.65s ease infinite}
+.demoDrawing .needle{transform-origin:180px 115px;animation:dialMove 3.8s ease-in-out infinite}
+.demoDrawing .pressFoot{transform-origin:50% 100%;transform-box:fill-box;animation:pedalMove 3.4s ease-in-out infinite}
+.demoDrawing .keyTurn{transform-origin:180px 104px;animation:keyMove 3.2s ease-in-out infinite}
+.demoDrawing .steerDemo{transform-origin:180px 104px;animation:steerMove 3.9s ease-in-out infinite}
+@keyframes lit{50%{opacity:.34}}
+@keyframes drawGear{0%,9%{stroke-dashoffset:100}55%,100%{stroke-dashoffset:0}}
+@keyframes dialMove{0%,10%{transform:rotate(0)}52%,92%{transform:rotate(var(--sweep))}}
+@keyframes pedalMove{0%,10%{height:2px;transform:translateY(68px)}55%,86%{height:var(--travel);transform:translateY(calc(70px - var(--travel)))}100%{height:2px;transform:translateY(68px)}}
+@keyframes keyMove{0%,100%{transform:rotate(-33deg)}45%,80%{transform:rotate(40deg)}}
+@keyframes steerMove{0%,100%{transform:rotate(0)}23%{transform:rotate(-26deg)}73%{transform:rotate(24deg)}}
+.stepNumber{font-size:12px;letter-spacing:1.55px;color:var(--accent);font-weight:700}
+.tutorText{padding:7px 0}
+#box .tutorText h3{margin:7px 0 0;font-size:clamp(23px,2.4vw,28px);line-height:1.04;letter-spacing:-.45px}
+#box .tutorText p{font-size:17px;line-height:1.37;margin:11px 0 15px;text-wrap:pretty}
+.practice{flex-wrap:wrap;gap:7px}
+.practice button{padding:7px 10px 7px 7px;font-size:14px;border:1px solid #ffffff31;border-radius:9px;background:#ffffff07;gap:7px}
+.practice kbd{font-weight:700;color:var(--accent);box-shadow:none;border-color:#ffdd7a62}
+.practice button.done{color:#86eec5;border-color:#52dea785}
+.practice .done kbd{background:#75efb4;color:#121820;border-color:transparent}
+.practice .done:after{content:'✓'}
+.trialNote{display:block;color:#a6b5c5;line-height:1.3;font-size:14px;margin-top:8px}
+.tutorBar{margin-top:25px;justify-content:space-between;gap:10px}
+.tutorBar button{background:#ffffff0d;min-height:48px;padding:10px 18px;font-size:16px;font-weight:700;border-radius:11px}
+.tutorBar button[data-next]{background:var(--accent);color:#10161b;min-width:45%;justify-content:space-between;gap:22px}
+.tutorBar [data-next] span{font-size:21px}
+.tutorOptions{margin-top:15px;flex-wrap:wrap;gap:0 21px}
+.tutorOptions button{font-size:14px;min-height:36px;color:#c3ceda}
+.tutorOptions button:hover,.practice button:hover{color:var(--accent)}
+.tutorOptions [data-skip]{margin-left:auto;color:#fff;text-decoration:underline;text-underline-offset:3px}
+#game[data-light="1"] #glass{background:linear-gradient(180deg,#100f2142,transparent 23%,transparent 60%,#0d0a163a),radial-gradient(ellipse at 50% 45%,transparent 46%,#18132365 112%)}
+#game[data-light="1"] #road{filter:saturate(1.055) contrast(1.045)}
+#game[data-light="0"] #road{filter:saturate(1.075)}
+@media(max-width:650px) and (orientation:portrait){
+ #modal.tutorial #box{padding:17px}
+ .lessonMeta{font-size:13px;gap:8px}.lessonMeta span+span{padding-left:8px}
+ .tutorGrid{grid-template-columns:1fr;gap:11px}
+ .demoSteps{margin:14px 0}
+ svg.demoDrawing{height:clamp(100px,20dvh,185px)}
+ .tutorBar{margin-top:12px}
+ .tutorBar button{font-size:15px;padding:9px 12px}
+ .tutorBar button[data-next]{gap:7px}
+ .tutorOptions{margin-top:7px;column-gap:13px}
+ .tutorOptions button{font-size:13px}
+ #box .tutorText p{font-size:16px;margin:8px 0 12px}
+ .tutorOptions [data-skip]{margin-left:0}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #modal.tutorial #box{padding:13px 20px}
+ .tutorial .lessonMeta{font-size:13px}
+ #modal.tutorial #box h2{font-size:26px;margin:4px 35px 5px 0}
+ .demoSteps{margin:9px 0}
+ .tutorGrid{grid-template-columns:34% 1fr;gap:16px}
+ .tutorText{padding:0}
+ #box .tutorText h3{font-size:20px;margin-top:4px}
+ #box .tutorText p{font-size:15px;line-height:1.25;margin:6px 0}
+ .trialNote{font-size:13px;margin-top:4px}
+ .tutorBar,.tutorOptions{margin-top:8px}
+ .tutorBar button{min-height:37px;padding:6px 14px;font-size:15px}
+ .tutorOptions button{min-height:27px}
+ .practice button{padding:4px 7px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .demoDrawing *{animation:none!important}
+ .demoDrawing .needle{transform:rotate(var(--sweep))}
+ .demoDrawing .pressFoot{height:var(--travel);transform:translateY(calc(70px - var(--travel)))}
+}
+
+#bootError:not([hidden]){position:fixed;inset:auto 4vw 4vh;z-index:90;background:#20212a;color:white;border:1px solid #ffc538;padding:16px;border-radius:14px;text-align:center}
+#bootError button{display:inline;color:#ffdc52;text-decoration:underline}
