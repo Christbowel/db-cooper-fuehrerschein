@@ -1,3 +1,9 @@
+import {setupKeyboard} from './keyboard.js'
+import {assessment,objectives} from './assessment.js'
+import {mountTheory} from './academy.js'
+const driving=assessment((()=>{try{return localStorage}catch{}})())
+const uiText=str=>str.split('|')[({fr:0,en:1,de:2})[document.documentElement.lang]||0]
+const goal=n=>uiText(objectives[n-1])
 import {tr,localize,installLanguages} from './language.js'
 import {guides,inputs} from './lessons.js'
 import {tutorSheet} from './demonstration.js'
@@ -34,8 +40,8 @@ const icons={
 const icon=id=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[id]+'</svg>'
 document.querySelectorAll('[data-icon]').forEach(n=>n.insertAdjacentHTML('afterbegin',icon(n.dataset.icon)))
 const sound=new Engine(),modal=$('modal'),box=$('box'),keys=new Set,coarse=matchMedia('(pointer:coarse)').matches
-let pausedClutch=false, c=new Car,mode=0,look=0,steer=0,reverseAuto=false,paused=false,view,completed=[],held=false,helping=false,hasBite=false
-try{completed=JSON.parse(localStorage.getItem('embraye-v1')||'[]')}catch{}
+let pausedClutch=false, c=new Car,mode=0,look=0,steer=0,reverseAuto=false,paused=false,view,held=false,helping=false,hasBite=false
+
 const touch={gas:0,brake:0,clutch:0,left:0,right:0}
 const slots=[...document.querySelectorAll('[data-g]')]
 const short=(label)=>'<kbd>'+label+'</kbd>'
@@ -46,6 +52,8 @@ slots.forEach((b,i)=>{
  b.onclick=()=>shift(+b.dataset.g)
 })
 installLanguages($('language'),[$('home'),$('game'),$('bootError')])
+const keyboard=setupKeyboard($('keyboard'))
+const keyOf=e=>keyboard.read(e)
 const add=(id,f)=>$(id).onclick=f
 function note(t,sec=1.6){c.notify(t,sec)}
 function clutchDown(){return keys.has('e')||touch.clutch>.89}
@@ -110,7 +118,7 @@ try{vehicle=fleet[Number(localStorage.getItem('bb-auto'))]||fleet[0]}catch{}
 function labelCar(){
  $('currentAuto').innerHTML='<i style="background:'+vehicle.color+'"></i>'+vehicle.title
  $('selectedModel').textContent=vehicle.name
- $('count').textContent=completed.length+' / '+catalog.length
+ $('count').textContent=driving.solo.size+' / '+catalog.length
 }
 function welcome(){
  tutorialKey=null
@@ -125,13 +133,14 @@ function resume(){
  if(pausedClutch){held=true;touch.clutch=1;note('Embrayage maintenu. Touche-le pour le relâcher.')}
  pausedClutch=false
 }
-function reset(i=c.i,n=c.lesson||0,spawn=c.startIndex||0){
- clear();c=new Car(i,vehicle,spawn);prepare(c,n);applyWeather();setMode(0);reverseAuto=false
+function reset(i=c.i,n=c.lesson||0,spawn=c.startIndex||0,solo=arguments.length===0&&c.independent){
+ clear();c=new Car(i,vehicle,spawn);prepare(c,n);driving.start(c,solo);applyWeather();setMode(0);reverseAuto=false
  modal.close();home=false;document.body.classList.remove('home');$('game').inert=false
  $('game').classList.toggle('urban',i===6);$('game').classList.toggle('survey',!!c.real);paused=helping=pausedClutch=false
  lastAdvice='';lastFeedback='';$('feedback').textContent='';dtBank=0;mapTick=0
  $('lessonId').textContent=tr(n?'LEÇON '+num(n)+' / '+catalog.length:i===5?'LIBRE   /   RIVIERA':'LIBRE   /   DARMSTADT')
  $('lesson').textContent=tr(n?catalog[n-1].name:vehicle.title)
+ phaseLabel()
  slots.forEach(b=>b.disabled=Number(b.dataset.g)>vehicle.max)
  lastTime=performance.now();hud()
 }
@@ -154,13 +163,14 @@ const tips=[
 ]
 let tutorialKey=null
 function lesson(n,step=0,replay=false){
+ if(replay)assist()
  const data=catalog[n-1],list=guides[n-1],keys=list[step][3]
  const content=tutorSheet(n,step,vehicle,lessonSky,coarse,replay,matchMedia('(prefers-reduced-motion: reduce)').matches)
  dialog(data.name,content,[],true,'TUTORIEL  /  LEÇON '+num(n)+' SUR '+catalog.length)
  modal.className='tutorial'
  const ui=q=>box.querySelector(q),go=j=>lesson(n,j,replay)
  const exit=()=>replay?pause():menu()
- const run=()=>{tutorialKey=closeGarage=null;replay?resume():reset(data.world,n,0)}
+ const run=()=>{if(step===list.length-1)driving.tutorial(n);tutorialKey=closeGarage=null;replay?resume():reset(data.world,n,0)}
  const next=()=>step+1<list.length?go(step+1):run()
  const back=()=>step?go(step-1):exit()
  closeGarage=exit
@@ -181,7 +191,7 @@ function lesson(n,step=0,replay=false){
    index=0
   }
   if(k!==keys[index]||slot!==undefined&&slot!==index){
-   txt.textContent=tr('Commande attendue · '+inputs[keys[index]][1]+' ('+inputs[keys[index]][0]+').')
+   txt.textContent=keyboard.label(tr('Commande attendue · '+inputs[keys[index]][1]+' ('+inputs[keys[index]][0]+').'))
    return
   }
   keysUI[index++].classList.add('done')
@@ -211,7 +221,7 @@ function dialog(title,content,actions=[],close=true,tag='D.B. COOPER  /  FÜHRER
  actions.forEach(([label,action,style],i)=>{
   let b=document.createElement('button');b.className=style||(i?'secondary':'primary');b.innerHTML=label;b.onclick=action;box.append(b)
  })
- localize(box)
+ localize(box);keyboard.annotate(box)
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
@@ -219,21 +229,40 @@ function about(){
  dialog('D.B. Cooper Führerschein','<div class="heroSmall"><img class="crest" src="./logo.webp" alt="DB"></div><p><strong>Created by Christ Bowel</strong></p><p>Une école de conduite virtuelle. Progresse à travers 15 exercices, choisis ton véhicule ou explore Darmstadt et la Riviera à ton rythme.</p><p>Le circuit d’école est condensé. À Darmstadt, le terrain suit les relevés laser du Land de Hesse. Les rues sont adaptées du plan OpenStreetMap. Les murs et les toits viennent du modèle LoD2, avec des compléments simplifiés. Les façades, les monuments, les pentes des ouvrages routiers et la signalisation sont reconstitués. Les silhouettes, les sons et les réglages mécaniques sont des interprétations simplifiées des véhicules.</p><p class="note">Simulation pédagogique indépendante, sans affiliation avec les constructeurs. Le jeu et son examen blanc ne remplacent ni une formation en auto-école ni un examen officiel.</p><p class="note">Moteur 3D Three.js · Ciels de jour et de pluie Poly Haven · Routes et enrobé créés dans Blender · Barlow · Ciel doré, logo, couverture, garage, volants, circulation, végétation, devantures et mobilier illustrés par IA.</p><p class="note">Relief DGM1, bâtiments LoD2 et orthophotos DOP20, <a href="https://hvbg.hessen.de/open-data" target="_blank" rel="noopener">HVBG · Hesse</a>. Données reprojetées, filtrées et simplifiées. Façades historiques illustrées par IA. Plan © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>. <a href="./darmstadt-data.js" download>Base adaptée</a> sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.</p>',[['Retour',resume]])
 }
 function instructions(){
+ assist()
  dialog(catalog[c.lesson-1].name,'<p>'+tips[c.lesson-1]+'</p>',[['Reprendre',resume],['Revoir le tutoriel',()=>lesson(c.lesson,0,true)],['Recommencer',()=>reset()]])
 }
+function phaseLabel(){
+ $('game').classList.toggle('solo',!!c.independent)
+ if(c.lesson)$('lessonId').textContent=(c.independent?uiText('AUTONOME|SOLO|ALLEIN'):uiText('ASSISTÉE|GUIDED|GEFÜHRT'))+' · '+num(c.lesson)+' / 15'
+}
+function assist(){
+ if(!home&&c.independent){driving.assist(c);phaseLabel();lastAdvice='';hud()}
+}
+function challenge(n){
+ const run=solo=>()=>reset(catalog[n-1].world,n,0,solo)
+ dialog(catalog[n-1].name,'<p>'+goal(n)+'</p><p class="note">'+uiText('Seule une réussite sans aide valide la leçon. Consulter une aide remet la conduite en mode assisté.|Only an unaided pass counts. Opening help returns you to guided driving.|Nur eine Fahrt ohne Hilfe zählt. Hilfe schaltet zurück zur geführten Fahrt.')+'</p>',
+ [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),run(true)],[uiText('Conduite assistée|Guided drive|Geführte Fahrt'),run(false)],['Revoir le tutoriel',()=>lesson(n)],['Les 15 leçons',menu]],true,uiText('MISSION AUTONOME|SOLO MISSION|SELBSTSTÄNDIGE FAHRT'))
+ closeGarage=menu
+}
 function pause(){
- dialog('Pause','<p>'+vehicle.title+' · '+Math.round(c.dist)+' m · '+Math.floor(c.time-c.begin)+' s</p><p class="note">Embrayage · '+(c.heat>155?'en surchauffe':c.heat>95?'chaud':'normal')+' · Usure simulée '+c.wear.toFixed(1)+' %</p>',[
+
+ dialog('Pause',(c.independent?'<p class="note">'+uiText('Le tutoriel, les consignes ou l’aide repassent la conduite en mode assisté.|Tutorial, tips or help will switch to guided driving.|Einführung, Tipps oder Hilfe wechseln zur geführten Fahrt.')+'</p>':'')+'<p>'+vehicle.title+' · '+Math.round(c.dist)+' m · '+Math.floor(c.time-c.begin)+' s</p><p class="note">Embrayage · '+(c.heat>155?'en surchauffe':c.heat>95?'chaud':'normal')+' · Usure simulée '+c.wear.toFixed(1)+' %</p>',[
   ['Reprendre',resume],...(c.lesson?[['Revoir le tutoriel',()=>lesson(c.lesson,0,true)],['Consignes de la leçon',instructions]]:[]),['Garage · '+vehicle.name,garage],...(!c.lesson?[['Météo · '+moods[sky],conditions]]:[]),['Recommencer',()=>reset()],['Les 15 leçons',menu],['Conduite libre',roam],['Commandes et réglages',help],['À propos',about],['Accueil',welcome]
  ])
 }
 function menu(){
- dialog('Leçons de conduite','<p class="note">'+completed.length+' / 15 réussies · '+vehicle.title+'</p>')
+ dialog('Leçons de conduite','<p class="note">'+driving.solo.size+' / 15 réussies · '+vehicle.title+'</p>')
  let prev=-1
  catalog.forEach(({name,task,stage},i)=>{
   if(prev!==stage){const h=document.createElement('h3');h.className='smallhead';h.textContent=tr(stages[stage]);box.append(h);prev=stage}
   const b=document.createElement('button');b.className='item'
-  b.innerHTML='<span>'+num(i+1)+'</span><div><b>'+name+(completed.includes(i)?' ✓':'')+'</b><small>'+task+'</small></div>'
-  localize(b);b.onclick=()=>lesson(i+1);box.append(b)
+  b.innerHTML='<span>'+num(i+1)+'</span><div><b>'+name+(driving.solo.has(i+1)?' ✓':'')+'</b><small>'+task+'</small></div>'
+  localize(b)
+  const badge=document.createElement('small');badge.className='driveState'
+  badge.textContent=driving.solo.has(i+1)?uiText('✓ Autonome validée|✓ Solo passed|✓ Alleinfahrt bestanden'):driving.guided.has(i+1)?uiText('✓ Assistée · Passer en autonomie|✓ Guided · Try solo|✓ Geführt · Jetzt allein'):driving.seen.has(i+1)?uiText('✓ Tutoriel · Conduite assistée|✓ Tutorial · Guided drive|✓ Einführung · Geführte Fahrt'):uiText('01 Tutoriel   /   02 Assistée   /   03 Autonome|01 Tutorial   /   02 Guided   /   03 Solo|01 Einführung   /   02 Geführt   /   03 Allein')
+  b.querySelector('div').append(badge)
+  b.onclick=()=>driving.guided.has(i+1)?challenge(i+1):lesson(i+1);box.append(b)
  })
  const f=document.createElement('button');f.className='secondary';f.textContent='Conduite libre';f.onclick=roam;localize(f);box.append(f)
 }
@@ -316,16 +345,29 @@ function mapView(local=true){
  }
 }
 function end(){
- let success=c.done&&!c.error,n=c.lesson
- if(success&&n&&!completed.includes(n-1)){
-  completed.push(n-1);try{localStorage.setItem('embraye-v1',JSON.stringify(completed))}catch{}
+ const n=c.lesson,success=driving.finish(c)
+ if(n&&success&&!c.independent){
+  labelCar()
+  dialog(uiText('Conduite assistée réussie|Guided drive complete|Geführte Fahrt geschafft'),'<p>'+uiText('Refais la même mission sans aide pour valider la leçon.|Repeat the mission without help to pass the lesson.|Wiederhole die Aufgabe ohne Hilfe, um die Fahrstunde zu bestehen.')+'</p><p class="note">'+goal(n)+'</p>',
+   [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),()=>reset(catalog[n-1].world,n,0,true)],[uiText('Rejouer avec aide|Retry with help|Mit Hilfe wiederholen'),()=>reset()],['Les 15 leçons',menu],['Accueil',welcome]],false,'02 / 03 · '+tr(catalog[n-1].name))
+  return
  }
+ const stats='<p class="status">'+Math.round(c.dist)+' m · '+Math.floor(c.time-c.begin)+' s · '+c.stalls+' calage(s) · '+c.faults+' faute(s) · '+c.jolts+' '+uiText('à-coup(s)|jolt(s)|Ruckler')+'</p>'
+ if(n&&c.independent&&!success){
+  dialog(uiText('Épreuve à refaire|Try the solo test again|Alleinfahrt wiederholen'),'<p>'+(c.error||goal(n))+'</p>'+stats,[
+   [uiText('Réessayer sans aide|Retry solo|Ohne Hilfe wiederholen'),()=>reset()],
+   [uiText('Conduite assistée|Guided drive|Geführte Fahrt'),()=>reset(catalog[n-1].world,n,0,false)],
+   ['Revoir le tutoriel',()=>lesson(n)],['Les 15 leçons',menu],['Accueil',welcome]],false,'03 / 03 · '+tr(catalog[n-1].name))
+  return
+ }
+ if(success)labelCar()
  const feedback=['Tu as coordonné l’embrayage et les gaz sur les 20 premiers mètres.','La deuxième est engagée et ta vitesse est stable.','Tu as immobilisé la voiture avant la ligne et engagé le point mort.','Tu as franchi la pente sans reculer de plus de 50 cm.','Tu as garé la voiture en marche arrière et serré le frein à main.','Deuxième engagée et allure stabilisée.','Tu as tenu ta voie sur 70 mètres.','Tu as réagi au signal et immobilisé la voiture.','Arrêt au rouge et départ au vert réussis.','Tu as annoncé et effectué le virage à droite.','Tu as annoncé et effectué le virage à gauche.','Contrôle et changement de voie réussis.','Tu as rejoint la voie principale en contrôlant ton insertion.','Tu as réduit ta vitesse avant le retour en ville.','Tu as terminé le trajet entre le centre-ville et l’autoroute.']
- dialog(success?n===15?'Examen blanc réussi':'Leçon réussie':'Nouvel essai','<p>'+(success?feedback[n-1]:c.error)+'</p><p class="status">'+Math.round(c.dist)+' m · '+Math.floor(c.time-c.begin)+' s · '+c.stalls+' calage(s) · '+c.faults+' faute(s)</p><p class="note">'+(c.m.extra||'')+' Usure simulée de l’embrayage · '+c.wear.toFixed(1)+' %</p>',[
+ dialog(success?n===15?'Examen blanc réussi':'Leçon réussie':'Nouvel essai','<p>'+(success?feedback[n-1]:c.error)+'</p>'+stats+'<p class="note">'+(c.m.extra||'')+' Usure simulée de l’embrayage · '+c.wear.toFixed(1)+' %</p>',[
   ...(success?[[n===15?'Conduite libre':'Leçon suivante',()=>n===15?roam():lesson(n+1)]]:[]),['Recommencer',()=>reset()],...(!success&&n?[['Revoir le tutoriel',()=>lesson(n)]]:[]),['Choisir une leçon',menu],['Accueil',welcome]
  ],false,tr(n?catalog[n-1].name:lessons[c.i][0]).toUpperCase())
 }
 function help(){
+ assist()
  helping=true
  const rows=[['G','Garage'],['W / X','Regard à gauche / à droite'],['M','Mettre ou couper le contact'],['E','Pédale d’embrayage (maintenir)'],['B','Actionner le démarreur'],['1 à 6 · N · R','Rapport · point mort · marche arrière'],['Espace','Frein de stationnement (frein à main)'],['Z ou ↑','Pédale d’accélérateur'],['S ou ↓','Pédale de frein'],['Q / D · ← / →','Volant · braquer à gauche / à droite'],['A / F','Clignotants gauche / droit'],['C','Changer de caméra'],['Maj','Accélérer à fond / embrayer vite'],['Ctrl','Relâcher très lentement'],['T · Échap','Recommencer · pause']]
  let list=rows.map(([key,label])=>'<div class="row">'+label+short(key)+'</div>').join('')
@@ -336,16 +378,13 @@ function help(){
 }
 modal.oncancel=e=>{e.preventDefault();if(closeGarage)return closeGarage();if(home||!c.done&&!c.error)resume()}
 for(let [id,fn] of Object.entries({study:menu,roam,showroom:garage,currentAuto:garage,about,garage,navmap:()=>mapView(true),exercises:menu,help,reset:()=>reset(),pause,camera,audio,contact,motor,parking:brake,blinkL:()=>blink(-1),blinkR:()=>blink(1)}))add(id,fn)
-function keyOf(e){
- if(/^(Digit|Numpad)[0-6]$/.test(e.code))return e.code.slice(-1)
- return e.key.toLowerCase()
-}
 const commands={g:garage,m:contact,b:motor,' ':brake,n:()=>shift(0),r:()=>shift(-1),a:()=>blink(-1),f:()=>blink(1),c:camera,t:()=>reset(),h:help,escape:pause,u:audio}
 window.addEventListener('keydown',e=>{
  if(paused){if(tutorialKey)tutorialKey(e);return}
  if(e.metaKey||e.altKey||e.ctrlKey&&e.key!=='Control')return
  if(e.target.tagName==='BUTTON'&&e.key==='Enter')return
  const k=keyOf(e)
+ if(!k)return
  if(k in commands||/^arrow/.test(k)||'eqzsd0123456'.includes(k))e.preventDefault()
  if(e.repeat)return
  sound.init();keys.add(k)
@@ -400,7 +439,7 @@ function controls(){
  const l=keys.has('q')||keys.has('arrowleft')||touch.left,r=keys.has('d')||keys.has('arrowright')||touch.right
  const input={clutch:down,gas,brake:keys.has('s')||keys.has('arrowdown')?(full||c.lesson===8?1:.55):touch.brake,steer:steer||(r?1:0)-(l?1:0),drop:full,fine:keys.has('control'),full}
  // A training detent in hill practice gives time to operate the lever.
- if(c.i===3&&c.hand&&c.gear===1&&c.clutch>=.467&&down===0&&!full&&gas)input.clutch=.47
+ if(!c.independent&&c.i===3&&c.hand&&c.gear===1&&c.clutch>=.467&&down===0&&!full&&gas)input.clutch=.47
  return input
 }
 function guidance(){
@@ -474,17 +513,17 @@ function guidance(){
 let lastAdvice='',lastFeedback='',lastTime=performance.now(),dtBank=0,lastPaint=0,lastBlink=0
 function hud(){
  $('game').classList.toggle('cornering',Math.abs(c.steer)>.046)
- const [p,str]=guidance()
- if(c.lesson===15)$('lessonId').textContent=tr('EXAMEN · '+c.faults+' / 3 FAUTES')
+ const [p,str]=c.independent?[0,goal(c.lesson)]:guidance()
+ if(c.lesson===15&&!c.independent)$('lessonId').textContent=tr('EXAMEN · '+c.faults+' / 3 FAUTES')
  if(c.i===6){
   if(mapTick++%3===0)drawMap($('mini'),c)
   $('lim').textContent=c.street.limit
   $('lim').classList.toggle('excess',c.v*3.6>c.street.limit)
  }
- slots[0].classList.toggle('suggest',c.gear===0&&c.clutch>.86&&c.i!==4&&c.lesson===1)
+ slots[0].classList.toggle('suggest',!c.independent&&c.gear===0&&c.clutch>.86&&c.i!==4&&c.lesson===1)
  if(lastAdvice!==str){
-  $('advice').innerHTML=str;localize($('advice'))
-  $('prog').innerHTML=!c.lesson?'':Array.from({length:6},(_,i)=>'<i class="'+(i<=p?'lit':'')+'"></i>').join('')
+  $('advice').innerHTML=str;localize($('advice'));keyboard.annotate($('advice'))
+  $('prog').innerHTML=!c.lesson||c.independent?'':Array.from({length:6},(_,i)=>'<i class="'+(i<=p?'lit':'')+'"></i>').join('')
   lastAdvice=str
  }
  for(const name of ['clutch','gas','brake']){
@@ -496,7 +535,7 @@ function hud(){
  $('contact').classList.toggle('on',c.ignition)
  $('contact').setAttribute('aria-pressed',String(c.ignition))
  $('contact').title=tr(c.ignition?'Couper le contact (M)':'Mettre le contact (M)')
- $('motor').classList.toggle('ready',c.ignition&&!c.run&&c.clutch>=.9)
+ $('motor').classList.toggle('ready',!c.independent&&c.ignition&&!c.run&&c.clutch>=.9)
  $('motor').classList.toggle('turning',!!c.crank)
  $('motor').setAttribute('aria-pressed',String(!!c.crank))
  $('parking').title=tr(c.hand?'Desserrer le frein à main':'Serrer le frein à main')
@@ -505,7 +544,7 @@ function hud(){
  const blink=c.blink!==0&&c.time%.8<.42
  if(blink&&!lastBlink)sound.beep(990,.048,.12)
  lastBlink=blink
- let message=c.lesson===8&&c.m.alert?'FREINE ET DÉBRAYE !':c.wt>0?c.warn:issue(c)
+ let message=c.independent?(c.lesson===8&&c.m.alert?'●  !  ●':''):c.lesson===8&&c.m.alert?'FREINE ET DÉBRAYE !':c.wt>0?c.warn:issue(c)
  if(message!==lastFeedback){
   $('feedback').textContent=tr(message);$('feedback').classList.toggle('bad',!!c.stall||c.rpm>5000);lastFeedback=message
  }
@@ -519,12 +558,12 @@ function frame(t){
  if(!paused){
   dtBank+=passed
   while(dtBank>=1/120){
-   const running=c.run,alarm=c.m.alert
+   const running=c.run,alarm=c.m.alert,prevRough=c.rough
    if(c.pendingStarter){
     if(!clutchDown()||!c.ignition)c.pendingStarter=false
     else if(c.clutch>=.9){c.pendingStarter=false;c.motor()}
    }
-   c.tick(1/120,controls());view.simulate(c,1/120);evaluate(c,1/120,head())
+   c.tick(1/120,controls());view.simulate(c,1/120);evaluate(c,1/120,head());driving.check(c,prevRough)
    if(!alarm&&c.m.alert)sound.beep(920,.47,.45,'square',570)
    if(c.stall&&running)sound.beep(100,.27,.25,'sawtooth',24)
    dtBank-=1/120
@@ -542,6 +581,7 @@ function loseFocus(){if(view&&!paused&&c.time>1&&c.run)pause();clear()}
 window.addEventListener('blur',loseFocus)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)loseFocus()})
 welcome()
+mountTheory({drive:n=>driving.guided.has(n)?challenge(n):lesson(n),driving})
 async function init(){
  try{
   view=initView($('road'),$('mirror'))

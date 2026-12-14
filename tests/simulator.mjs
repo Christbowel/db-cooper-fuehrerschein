@@ -1,18 +1,20 @@
+import {assessment} from '../docs/assessment.js'
+const driving=assessment()
 import {Car,clamp} from '../docs/sim.js'
 import {fleet} from '../docs/fleet.js'
 import {axis,lanes,locate,probe,end} from '../docs/stadt.js'
 import {catalog,prepare,evaluate} from '../docs/course.js'
 import assert from 'node:assert/strict'
 const dt=1/120
-function practice(n,id=0){
- const c=new Car(catalog[n-1].world,fleet[id]);prepare(c,n)
- function step(opts={}){if(c.done||c.error)return;c.tick(dt,{gas:0,clutch:0,steer:0,brake:0,...opts});evaluate(c,dt,opts.look||0)}
+function practice(n,id=0,solo=false){
+ const c=new Car(catalog[n-1].world,fleet[id]);prepare(c,n);driving.start(c,solo)
+ function step(opts={}){if(c.done||c.error)return;c.tick(dt,{gas:0,clutch:0,steer:0,brake:0,...opts});evaluate(c,dt,opts.look||0);driving.check(c,0)}
  function wait(t,opts={}){for(let j=0;j<t*120;j++)step(opts)}
  function until(pred,t,opts){for(let j=0;j<t*120&&!pred()&&!c.done&&!c.error;j++)step(opts)}
  let down={clutch:1},gas={gas:.42*Math.min(1.42,c.car.mass/1280/c.car.power)}
  if([1,4,5].includes(n)){
   c.contact();wait(.3,down);c.motor();wait(.85,down);c.shift(n===5?-1:1)
-  if(n===4){wait(1,{...down,...gas});wait(1,{...gas,clutch:.47})}
+  if(n===4){wait(1,{...down,...gas});if(solo)wait(.73,gas);else wait(1,{...gas,clutch:.47})}
   c.park()
   if(n===5){
    until(()=>c.s<150.25,19);wait(1,{...down,brake:.6});c.shift(0);c.park();wait(1)
@@ -72,7 +74,13 @@ function practice(n,id=0){
  else if(!id)console.log('PASS',n,c.time.toFixed(2))
  return c
 }
-for(let n=1;n<=15;n++)assert.ok(practice(n).done,'Leçon '+n)
+for(let n=1;n<=15;n++){
+ const guided=practice(n)
+ assert(driving.finish(guided)&&!driving.solo.has(n),'Assistée '+n)
+ const solo=practice(n,0,true)
+ assert(solo.independent&&driving.finish(solo)&&driving.solo.has(n),'Autonome '+n)
+}
+console.log('PASS 15 guided and 15 independent runs')
 for(let i=1;i<12;i++)for(let n of [1,2,4,5])assert.ok(practice(n,i).done,'Départ '+i+' '+n)
 for(const car of fleet){
  const c=new Car(0,car)

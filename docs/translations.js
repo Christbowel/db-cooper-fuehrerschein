@@ -555,4 +555,7 @@ export const translations = new Map([
  ["à gauche", ["to the left", "nach links"]],
  ["ALLEMAGNE", ["GERMANY", "DEUTSCHLAND"]],
  ["vitesses.", ["gears.", "Gänge."]],
+ ["Le moteur a calé.",["The engine stalled.","Motor abgewürgt."]],
+ ["Clavier",["Keyboard","Tastatur"]],
+ ["Ma progression",["My progress","Mein Fortschritt"]],
 ])

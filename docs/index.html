@@ -5,6 +5,7 @@
 <link rel="icon" type="image/webp" href="./logo.webp">
 <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./cooper.css">
 <link rel="stylesheet" href="./tutorial.css">
+<link rel="stylesheet" href="./academy.css">
 </head>
 <body class="home">
 <main id="game" data-mode="0">
@@ -41,8 +42,8 @@
  <button class="pedal" id="gas" aria-label="Pédale d’accélérateur (Z)"><kbd>Z</kbd><span class="pad"></span><span class="meter"><em></em></span><b>Accélérateur</b></button>
 </div>
 <div id="steering">
- <button id="left" class="turn" aria-label="Tourner à gauche" data-icon="left"><kbd>Q</kbd></button>
- <button id="right" class="turn" aria-label="Tourner à droite" data-icon="right"><kbd>D</kbd></button>
+ <button id="left" class="turn" aria-label="Tourner à gauche" data-icon="left"><b>Gauche</b><kbd>Q</kbd></button>
+ <button id="right" class="turn" aria-label="Tourner à droite" data-icon="right"><b>Droite</b><kbd>D</kbd></button>
 </div>
 <div id="blinkers">
  <button id="blinkL" aria-label="Clignotant gauche" title="Clignotant gauche (A)" data-icon="blink"></button>
@@ -76,13 +77,16 @@
  <h1>D.B. Cooper <span>Führerschein</span></h1>
  <p>Created by Christ Bowel</p>
  <div id="launch">
+  <button id="learn"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><b>Learn die Theorie</b><span id="learnCount">0 / 28</span></button>
+  <button id="exam"><svg viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l3 3 5-5"/></svg><b>Theorieprüfung</b></button>
   <button id="study"><i data-icon="school"></i><b>Leçons de conduite</b><span id="count">0 / 15</span></button>
   <button id="roam"><i data-icon="route"></i><b>Conduite libre</b></button>
   <button id="showroom"><i data-icon="garage"></i><b>Garage</b><span id="selectedModel">Golf</span></button>
+ <button id="myProgress" aria-label="Ma progression"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/></svg><b>Ma progression</b></button></div>
  </div>
- </div>
- <footer><button id="currentAuto" aria-label="Ouvrir le garage"></button><span class="manual">BOÎTE MANUELLE</span></footer>
+ <footer><button id="currentAuto" aria-label="Ouvrir le garage"></button><label class="keyPicker"><span>Clavier</span><select id="keyboard" aria-label="Clavier"><option value="auto">Auto</option><option value="AZERTY">AZERTY</option><option value="QWERTZ">QWERTZ</option><option value="QWERTY">QWERTY</option></select></label><span class="manual">BOÎTE MANUELLE</span></footer>
 </section>
+<dialog id="academy" aria-label="Learn die Theorie"></dialog>
 <dialog id="modal"><div id="box"></div></dialog>
 <div id="bootError" hidden role="alert">Chargement incomplet. Vérifie ta connexion puis <button onclick="location.reload()">réessaie</button>.</div>
 <script type="module" src="./app.js" onerror="document.getElementById('bootError').hidden=false"></script>

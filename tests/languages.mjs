@@ -27,6 +27,7 @@ assert.equal(tr('ÉTAPE 2 / 4'),'SCHRITT 2 / 4')
 assert.equal(tr('Maintiens '),'Halte ')
 assert.equal(setLanguage('es'),'fr')
 const memory=new Map()
+Object.defineProperty(globalThis,'navigator',{value:{language:'fr-FR'},configurable:true})
 global.document={documentElement:{}}
 global.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)}
 const select={value:'de',options:['fr','en','de'].map(value=>({value}))}

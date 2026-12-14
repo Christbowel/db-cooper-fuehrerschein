@@ -1,6 +1,6 @@
 # D.B. Cooper Führerschein
 
-Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 10 comprend 15 leçons, 53 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
+Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 12 comprend 15 leçons, 53 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
 
 **[Publier sur GitHub Pages avec ton sous-domaine IONOS](PUBLICATION.md)**
 
@@ -14,9 +14,40 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Ouvre [le simulateur](http://127.0.0.1:8000/) dans un navigateur récent. Utilise le mode paysage sur téléphone pour profiter des rétroviseurs latéraux.
 
+## Vérifier le programme du permis B
+
+Ouvre **Learn die Theorie → Programme du permis B**. Les filtres séparent le tronc commun, le complément B et les rubriques partielles. Ouvre un chapitre pour accéder à ses cours ou pratiquer les questions associées. La V12 conserve les enregistrements locaux de la V11 sur la même origine et le même navigateur.
+
+[Consulter les 65 correspondances et les limites de cette évaluation](COUVERTURE.md). Le chiffre de 92,3 % correspond aux 60 rubriques traitées dans cette grille interne. Il n’indique pas une proportion de questions de l’examen officiel.
+
+## Apprendre la théorie du permis B
+
+**Learn die Theorie** propose 28 modules. Chaque cours présente une règle, une décision à prendre et des exemples illustrés. Explique ton choix à voix haute avant de répondre, puis compare ton raisonnement à la correction. Les fiches donnent aussi le vocabulaire allemand. Réussis chaque cas du module et ses deux ou trois questions de synthèse pour le valider. Les séries supplémentaires de dix exercices privilégient ceux qui restent à réussir.
+
+Les 1 500 exercices utilisent 215 cas de base, des combinaisons de propositions, la reconnaissance de panneaux, des calculs de distance et de masses. Les traductions ne sont pas comptées comme des exercices supplémentaires. Il s’agit d’un entraînement indépendant. Le jeu ne reproduit pas tout le catalogue d’examen, ses vidéos ou une proportion certifiée du programme. Certains schémas sont communs à plusieurs situations. Appuie-toi sur les précisions de l’énoncé.
+
+**Theorieprüfung** tire 20 questions générales et 10 de spécialité B pour 110 points. La classification et les poids individuels sont propres à ce simulateur. Une réponse partielle ou manquante coûte tous les points de la question. Un total supérieur à 10 points de faute ou deux erreurs à 5 points entraînent l’échec. Tu peux reprendre un examen interrompu et consulter le corrigé après la remise de la copie.
+
+**Ma progression** réunit le carnet d’erreurs, les révisions espacées, les 20 derniers résultats d’examen et les deux compteurs de conduite. Révision après 10 minutes en cas d’erreur, puis à 1, 3, 7, 14 et 30 jours selon les réussites. Une réponse déclarée incertaine revient le lendemain si elle est juste.
+
+Les cours fonctionnent localement. Les liens externes nécessitent Internet. Les documents anciens servent d’exemples. Vérifie les règles et le programme avec ton auto-école.
+
+- [Démonstration officielle TÜV / DEKRA en français](https://fahrerlaubnis.tuev-dekra.de/demos/F/B/)
+- [Barème du permis allemand, FeV, annexe 7](https://www.gesetze-im-internet.de/fev_2010/anlage_7.html)
+- [Règles de circulation, StVO](https://www.gesetze-im-internet.de/stvo_2013/)
+- [Panneaux allemands, ADAC, PDF](https://assets.adac.de/image/upload/v1741011782/ADAC-eV/KOR/Text/PDF/verkehrszeichen-adac-bro_gf82m1.pdf)
+- [Exemple de cahier d’exercices DEGENER, PDF](https://www.degener.de/fileadmin/medien/Produkte/Leseproben/11137-leseprobe-degener-workbook-360.pdf)
+- [Extrait d’annales d’entraînement Markt + Technik de 2022, PDF](https://static.mut.de/media/catalog/product/file/2211-LP_Fuehrerscheinboegen_Klasse-B-2.pdf)
+
+## Valider une leçon de conduite
+
+Termine le parcours assisté, puis recommence depuis le début en autonomie. Seul le deuxième passage réussi compte dans les 15 validations. L’objectif, les instruments, les panneaux et le signal de freinage d’urgence restent disponibles. Les suggestions de commande et la pause pédagogique de l’embrayage disparaissent. Ouvrir l’aide, les consignes ou le tutoriel repasse en conduite assistée. Tu peux recommencer l’épreuve autonome après un échec.
+
+Sur la même adresse et le même navigateur, les leçons déjà réussies en V10 donnent directement accès à l’épreuve autonome. La sauvegarde dépend du stockage local du navigateur. Les adresses de GitHub Pages et du domaine personnel, HTTP et HTTPS, ainsi que l’édition hors ligne ont des sauvegardes distinctes. En mode fichier, la persistance dépend du navigateur et du chemin du fichier.
+
 ## Langue du jeu
 
-Le sélecteur en haut à droite de l’accueil propose **Français**, **English** et **Deutsch**. Au premier lancement le jeu utilise le français. Le navigateur conserve la langue choisie si le stockage local est autorisé. En cours de conduite, ouvre **Pause → Accueil** pour revenir au sélecteur. Les noms de rues et la signalisation locale restent dans leur langue d’origine. Les raccourcis ne changent pas.
+Le sélecteur en haut à droite de l’accueil propose **Français**, **English** et **Deutsch**. Le jeu détecte la langue du navigateur au premier lancement. Une langue non prise en charge donne l’allemand. Le navigateur conserve la langue choisie si le stockage local est autorisé. En cours de conduite, ouvre **Pause → Accueil** pour revenir au sélecteur. Les noms de rues et la signalisation locale restent dans leur langue d’origine. Le choix manuel est prioritaire. Le réglage du clavier reste indépendant de cette langue.
 
 ## Routes de la version 10
 
@@ -32,19 +63,32 @@ Ouvre une leçon pour observer le geste, puis teste les touches ou appuie sur le
 
 Depuis la conduite, utilise **Pause → Revoir le tutoriel**. **Reprendre** te ramène au même point. Pour un départ en journée, utilise **Lumière** avant la leçon. Sur écran tactile, les essais du tutoriel servent à repérer les commandes. En conduite, garde les pédales de frein et d’accélérateur enfoncées le temps voulu.
 
+## Clavier
+
+Les commandes utilisent les positions physiques des touches. Le sélecteur au bas de l’accueil permet de corriger les libellés si la détection automatique est indisponible ou incorrecte. Les flèches restent utilisables. Le sélecteur change les libellés sans déplacer les commandes physiques.
+
+| Commande | QWERTZ | QWERTY | AZERTY |
+| --- | --- | --- | --- |
+| Accélérer | W | W | Z |
+| Braquer à gauche | A | A | Q |
+| Freiner | S | S | S |
+| Braquer à droite | D | D | D |
+| Clignotants gauche et droit | Q et F | Q et F | A et F |
+| Regard gauche et droit | Y et X | Z et X | W et X |
+
 ## Premiers mètres
 
 Mets le contact avec **M**, maintiens **E** pour débrayer et actionne le démarreur avec **B**. Attends le ralenti, garde **E** enfoncée et passe la première avec **1**. Le jeu te guide ensuite pour desserrer le frein de stationnement et atteindre le point de patinage.
 
 | Commande | Touche |
 | --- | --- |
-| Direction | Q / D ou flèches gauche / droite |
-| Accélérateur | Z ou flèche haut |
+| Direction | Flèches gauche / droite ou touches ci-dessus |
+| Accélérateur | W ou Z selon clavier, ou flèche haut |
 | Frein | S ou flèche bas |
 | Embrayage | E |
 | Rapports, point mort, marche arrière | 1 à 6, N, R |
 | Frein de stationnement | Espace |
-| Clignotants | A / F |
+| Clignotants | Voir les touches du clavier ci-dessus |
 | Caméra | C |
 | Garage | G |
 | Aide | H |

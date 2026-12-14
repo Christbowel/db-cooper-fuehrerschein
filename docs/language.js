@@ -44,6 +44,10 @@ export function localize(root,remember){
  if(current||remember)visit(root)
 }
 
+export function languageFor(language){
+ const code=String(language||'').toLowerCase().split(/[-_]/)[0]
+ return locales.includes(code)?code:'de'
+}
 export function installLanguages(select,roots){
  const labels=[]
  for(const root of roots)localize(root,labels)
@@ -53,8 +57,8 @@ export function installLanguages(select,roots){
   for(const option of select.options)option.selected=option.value===lang
   for(const apply of labels)apply()
  }
- let initial='fr'
- try{initial=localStorage.getItem(storageKey)||'fr'}catch{}
+ let initial=languageFor(globalThis.navigator?.language)
+ try{const saved=localStorage.getItem(storageKey);if(locales.includes(saved))initial=saved}catch{}
  show(initial)
  select.onchange=()=>{
   const code=select.value
