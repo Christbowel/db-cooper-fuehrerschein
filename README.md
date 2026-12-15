@@ -1,6 +1,6 @@
 # D.B. Cooper Führerschein
 
-Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 12 comprend 15 leçons, 53 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
+Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 13 comprend 15 leçons, 53 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
 
 **[Publier sur GitHub Pages avec ton sous-domaine IONOS](PUBLICATION.md)**
 
@@ -13,6 +13,16 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
 Ouvre [le simulateur](http://127.0.0.1:8000/) dans un navigateur récent. Utilise le mode paysage sur téléphone pour profiter des rétroviseurs latéraux.
+
+## Nouveautés de la V13
+
+Dans **Conduite libre**, sélectionne **Darmstadt après la pluie**. Le jeu conserve le véhicule choisi et te place sur la Rheinstraße, côté Luisenplatz. Change de caméra avec C. Pour les autres points de départ, choisis **Heure bleue**. Les conditions humides réduisent l’adhérence. Les feux avant se déclenchent au contact dans ce mode.
+
+Les rues de Darmstadt conservent le relief et les volumes géographiques de la V12. Les profils de fenêtres, les balcons, les roues et les détails de voirie viennent de Blender. Les types de façade, la lumière et les matériaux sont des interprétations. La maquette ne reproduit pas toutes les façades réelles et ne contient aucune image Google Earth. Le niveau de détail varie avec la distance. WebGL utilise les reflets planaires sur chaussée humide à Darmstadt. Le moteur de secours WebAssembly utilise les pixels visibles à l’écran et peut réduire sa résolution pendant le trajet.
+
+Dans **Learn die Theorie**, ouvre **Apprendre les panneaux** ou **Reconnaître les voyants**. Cherche un nom dans les trois langues, par exemple « céder », « Vorfahrt » ou « give way », puis lis les fiches et essaie le quiz visuel. La lecture audio allemande dépend du navigateur et des voix installées. L’avancement des fiches est conservé séparément de celui des examens et des 15 leçons.
+
+Les 46 panneaux et 18 témoins sont des illustrations pédagogiques locales. Les liens externes permettent de comparer des exemples. Les résultats Google Images peuvent changer et ne font pas autorité. Pour ton véhicule, suis sa notice. Les symboles, couleurs et consignes peuvent varier selon le modèle.
 
 ## Vérifier le programme du permis B
 
@@ -126,6 +136,7 @@ Pour reconstruire les autres modèles et le moteur logiciel, utilise Blender 4.3
 
 ```sh
 blender -b -t 2 -P engine/coachwork.py
+blender -b -t 2 --python-exit-code 1 -P engine/quartier.py
 sh engine/build.sh
 ```
 

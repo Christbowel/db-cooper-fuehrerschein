@@ -146,7 +146,7 @@
 #game[data-light="1"] #wheel{filter:sepia(.14) brightness(.93) drop-shadow(0 8px 8px #0007)}
 #game[data-light="2"] #wheel{filter:brightness(.78) drop-shadow(0 10px 6px #02041388)}
 #game[data-light="2"] #glass{background:linear-gradient(#15213c5c,#39568914 32%,#0a1a2c38 69%,#080e1b77),radial-gradient(ellipse at center,transparent 35%,#1018314a)}
-.climates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.climates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
 #box .skyPick{height:clamp(58px,9vh,84px);justify-content:flex-start;align-items:end;position:relative;font-size:16px;font-weight:700;text-shadow:0 2px 5px #000;background-image:linear-gradient(0deg,#0d1324e6,transparent 80%),var(--scene);background-size:cover,290% auto;background-position:center,65% 42%;border-radius:11px;border:2px solid #ffffff36;padding:8px 10px}
 #box .skyPick[data-weather="0"]{--scene:url(azur.jpg);background-position:center,17% 36%}
 #box .skyPick[data-weather="1"]{--scene:url(ambre.png);background-position:center,64% 45%}

@@ -1,6 +1,6 @@
-# Couverture pédagogique de la V12
+# Couverture pédagogique de la V13
 
-La V12 aborde 60 des 65 rubriques de notre grille, soit 92,3 %. Les cinq rubriques partielles ne gagnent aucun point.
+La V13 aborde 60 des 65 rubriques de notre grille, soit 92,3 %. Les cinq rubriques partielles ne gagnent aucun point.
 
 Référentiel consulté le 14 décembre 2026. La grille reprend les subdivisions lettrées des annexes 1 et 2.2 de la Fahrschüler-Ausbildungsordnung. Le chapitre 5 du tronc commun, sans subdivision lettrée, compte pour une rubrique. Les 53 rubriques générales et les 12 rubriques spécifiques ont le même poids.
 

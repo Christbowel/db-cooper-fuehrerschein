@@ -43,17 +43,36 @@ export function cameraLight(renderer,scene,camera){
   dome.frustumCulled=false;dome.renderOrder=-1000;dome.visible=false;scene.add(dome)
  }
  function setup(){
-  target=new T.WebGLRenderTarget(1,1,{colorSpace:T.SRGBColorSpace,depthBuffer:true,samples:Math.min(2,renderer.capabilities?.maxSamples||0)})
+  target=new T.WebGLRenderTarget(1,1,{colorSpace:T.SRGBColorSpace,depthBuffer:true,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType),samples:0})
   screen=new T.Scene();skyCam=new T.OrthographicCamera(-1,1,1,-1,0,1)
-  fx={frame:{value:target.texture},pixel:{value:new T.Vector2()},sunPos:{value:new T.Vector2()},power:{value:0},gold:{value:0},rain:{value:0}}
+  fx={depthMap:{value:target.depthTexture},blue:{value:0},clipRange:{value:new T.Vector2(camera.near,camera.far)},frame:{value:target.texture},pixel:{value:new T.Vector2()},sunPos:{value:new T.Vector2()},power:{value:0},gold:{value:0},rain:{value:0}}
   // Highlight diffusion in linear light. The four short taps ease contrast
   // on thin edges while keeping signs, paint and the instrument overlay sharp.
   quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
    depthTest:false,depthWrite:false,uniforms:fx,
    vertexShader:`varying vec2 coord;
     void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-   fragmentShader:`uniform sampler2D frame;
-    uniform vec2 pixel,sunPos;
+   fragmentShader:`uniform sampler2D frame,depthMap;
+    uniform vec2 clipRange,pixel;
+    uniform float blue;
+    float metric(vec2 q){
+     float d=texture2D(depthMap,q).r;
+     return clipRange.x*clipRange.y/(clipRange.y-d*(clipRange.y-clipRange.x));
+    }
+    float contact(vec2 q){
+     float z=metric(q);
+     if(z>58.||z<.8)return 1.;
+     float ao=0.;
+     for(int j=0;j<5;j++){
+      float a=float(j)*1.885;
+      vec2 v=pixel*vec2(cos(a),sin(a))*clamp(36./z,2.,14.);
+      float l=z-metric(q+v), r=z-metric(q-v);
+      float rim=smoothstep(.019,.22,l+r)*(1.-smoothstep(.46,1.8,max(l,r)));
+      ao+=rim;
+     }
+     return 1.-.107*ao*(1.-smoothstep(26.,58.,z));
+    }
+    uniform vec2 sunPos;
     uniform float power,gold,rain;
     varying vec2 coord;
     float luma(vec3 x){return dot(x,vec3(.2126,.7152,.0722));}
@@ -66,7 +85,9 @@ export function cameraLight(renderer,scene,camera){
      vec3 src=texture2D(frame,q).rgb;
      vec3 avg=.25*(texture2D(frame,q+dd).rgb+texture2D(frame,q-dd).rgb+
        texture2D(frame,q+vec2(dd.x,-dd.y)).rgb+texture2D(frame,q+vec2(-dd.x,dd.y)).rgb);
-     src=mix(src,avg,.118);
+     float contrast=abs(luma(src)-luma(avg));
+     src=mix(src,avg,.095+.26*smoothstep(.08,.47,contrast));
+     src*=contact(q);
      vec3 bloom=vec3(0.);
      for(int j=0;j<8;j++){
       float t=float(j)*2.39996;
@@ -85,7 +106,12 @@ export function cameraLight(renderer,scene,camera){
      }
      float haze=power*(.16+.84*occlusion);
      src+=vec3(1.,.51,.165)*haze*(.138/(1.+sunDot*34.)+.088/(1.+sunDot*370.));
-     src+=bloom*(.008+gold*.009);
+     src+=bloom*(.008+gold*.009+blue*.054);
+     if(blue>.0){
+      float vignette=dot(q-.5,q-.5);
+      src*=vec3(1.06,1.115,1.10)*(1.08-vignette*.4);
+      src+=vec3(.011,.021,.036)*exp(-9.*abs(q.y-.58))*smoothstep(12.,110.,metric(q));
+     }
      float y=luma(src);
      src=mix(vec3(y),src,1.095-.1*rain);
      src*=mix(vec3(1.03,1.02,1.01),vec3(1.078,1.012,.98),gold);
@@ -120,6 +146,7 @@ export function cameraLight(renderer,scene,camera){
    if(!w||!h)return
    if(target.width!==w||target.height!==h)target.setSize(w,h)
    fx.pixel.value.set(1/w,1/h);fx.sunPos.value.set(data.x,1-data.y)
+   fx.blue.value=+(c.weather===3);fx.depthMap.value=target.depthTexture
    fx.power.value=data.visible?data.power:0;fx.gold.value=+(c.weather===1);fx.rain.value=+(c.weather===2)
    renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(null)
    renderer.render(screen,skyCam)

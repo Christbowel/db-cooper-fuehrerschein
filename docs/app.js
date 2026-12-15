@@ -275,6 +275,7 @@ function roam(){
  const entry=(i,k)=>['<span>0'+k+'</span><div><b>'+places[i].name+' · '+Math.round(altitude(places[i].x,places[i].z))+' m</b><small>'+places[i].desc+'</small></div>',()=>reset(6,0,i),'item']
  dialog('Conduite libre','<p>'+vehicle.title+' · '+vehicle.max+' rapports</p><div class="climates" aria-label="Météo et lumière">'+moods.map((v,i)=>'<button data-weather="'+i+'" aria-pressed="'+(i===sky)+'" class="skyPick">'+v+'</button>').join('')+'</div><h3 class="smallhead">Darmstadt · Plan de la ville</h3><p class="note">Suis la ligne jaune jusqu’à l’A5 ou explore les rues alentour. Les hauteurs indiquent l’altitude du départ. Relief et bâti HVBG adaptés · © contributeurs OpenStreetMap</p>',[
   ['<strong>Comme sur la couverture</strong><small>Porsche 911 · Mathildenhöhe · Heure dorée</small>',postcard,'postcard'],
+  ['<strong>Darmstadt après la pluie</strong><small>Luisenplatz · '+vehicle.title+' · Chaussée humide · vue extérieure</small>',()=>{season(3);reset(6,0,9);c.postcard=true;setMode(1);hud()},'postcard evening'],
   ...[3,7,8,9,4,5,6].map((i,n)=>entry(i,n+1)),
   ['Changer de véhicule',()=>garage(roam),'secondary'],
   ['Circuit d’école · Darmstadt',training,'secondary'],

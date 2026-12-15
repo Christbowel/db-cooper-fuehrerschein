@@ -1,7 +1,7 @@
 // The glass and rain layers are shared by the 3D and lightweight renderers.
 const {cos,sin,abs,PI,max,min,hypot}=Math
-export const skies=['azur.jpg','ambre.png','pluie.jpg']
-export const moods=['Jour','Heure dorée','Pluie']
+export const skies=['azur.jpg','ambre.png','pluie.jpg','blau.jpg']
+export const moods=['Jour','Heure dorée','Pluie','Heure bleue']
 export function atmosphere(canvas){
  const g=canvas.getContext('2d')
  let w,h,kind=-1,lastTick=-100,past=0,drops=[],smears
@@ -57,7 +57,7 @@ export function atmosphere(canvas){
  return function paint(c,mode,look,sun){
   let t=c.time
   if(w!==innerWidth||h!==innerHeight||kind!==(c.weather||0)||t<past){resize(c);lastTick=-1}
-  if(!kind)return
+  if(!kind||kind===3)return
   if(t>lastTick&&t-lastTick<.025)return
   lastTick=t
   const dt=min(.08,max(0,t-past));past=t

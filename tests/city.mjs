@@ -1,12 +1,15 @@
 import {Car} from '../docs/sim.js'
 import {fleet} from '../docs/fleet.js'
-import {geoTick,paths,sample,lamps} from '../docs/geo.js'
+import {geoTick,paths,sample,lamps,nearest} from '../docs/geo.js'
 import assert from 'node:assert/strict'
 for(const car of fleet)for(let start=3;start<=9;start++){
  const c=new Car(6,car,start)
  assert(c.real&&c.street&&c.flow.cars.length>20)
  assert.equal(c.car.id,car.id)
  assert.equal(c.startIndex,start)
+ const {r,d}=nearest(c.x,c.z)
+ const lane=(d+r.w)*r.n/(2*r.w)
+ assert(Math.abs(lane-Math.floor(lane)-.5)<.065,'Off centre at '+start+' '+lane)
  assert(!c.error)
 }
 for(let n=3;n<10;n++){

@@ -97,3 +97,12 @@ svg.demoDrawing{width:100%;height:auto;max-height:248px;display:block;font-famil
 
 #bootError:not([hidden]){position:fixed;inset:auto 4vw 4vh;z-index:90;background:#20212a;color:white;border:1px solid #ffc538;padding:16px;border-radius:14px;text-align:center}
 #bootError button{display:inline;color:#ffdc52;text-decoration:underline}
+
+#box .skyPick[data-weather="3"]{--scene:url(blau.jpg);background-position:center,56% 43%}
+#box button.postcard.evening{background:linear-gradient(85deg,#060e1ae6,#0b2b4d18),url(luisenplatz.jpg) 55% 54%/cover;border-color:#94cfff55}
+#box .evening strong{color:#acdeff}
+#box .evening small{color:#d8e7f2}
+#game[data-light="3"] #wheel{filter:brightness(.72) drop-shadow(0 10px 6px #02041388)}
+#game[data-light="3"] #glass{background:radial-gradient(ellipse at 50% 40%,transparent 49%,#040c1f3a)}
+@media(max-width:620px){.climates{grid-template-columns:1fr 1fr}}
+

@@ -1,5 +1,8 @@
 // French source text → English, German. Keep the game state independent of locale.
 export const translations = new Map([
+ ["Heure bleue",["Blue hour","Blaue Stunde"]],
+ ["Darmstadt après la pluie",["Darmstadt after the rain","Darmstadt nach dem Regen"]],
+ ["Chaussée humide · vue extérieure",["Wet road · chase camera","Nasse Straße · Außenansicht"]],
  ["© contributeurs OpenStreetMap", ["© OpenStreetMap contributors", "© OpenStreetMap-Mitwirkende"]],
  ["Premier démarrage", ["First start", "Zum ersten Mal anfahren"]],
  ["Embrayage", ["Clutch", "Kupplung"]],

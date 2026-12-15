@@ -204,3 +204,61 @@
 }
 #academy .further{border-left:2px solid #769fbc;padding-left:12px;margin:12px 0 0;color:#d4dfeb;font-size:16px;line-height:1.4}
 #academy .concept:has(.further){align-items:start}
+
+/* Symbols and case illustrations */
+#academy .beginners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px auto 26px}
+#academy .beginners.single{display:block}
+#academy .guideEntry,#academy .symbolCard{display:flex;align-items:center;text-align:left;justify-content:flex-start;gap:21px;padding:20px;border:1px solid #405367;background:linear-gradient(110deg,#1d3043,#131e2c);border-radius:16px;min-width:0;width:100%}
+#academy .guideEntry strong{display:block;font-size:clamp(18px,1.8vw,23px);line-height:1.16;margin-top:6px;overflow-wrap:anywhere}
+#academy .guideCover{display:flex;padding-left:9px}
+#academy .guideCover .glyph{margin-left:-9px;filter:drop-shadow(0 3px 4px #0008)}
+#academy .glyph,#academy .symbolCard .glyph{display:block;width:52px;flex-shrink:0}
+#academy .glyph svg{display:block;width:100%;height:auto}
+#academy .catalogSearch{display:flex;align-items:center;gap:12px;color:#b9c9d4;font-size:15px;margin:24px 0 15px}
+#academy .catalogSearch input{background:#0b141f;color:white;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;width:min(500px,80%);min-width:0;user-select:text;touch-action:auto}
+#academy .libraryTop h1{font-size:clamp(30px,5vw,56px);margin:7px 0 12px}
+#academy .libraryTop p{max-width:76ch;color:#d0dae5;font-size:18px}
+#academy .libraryTop .eduBtns{margin-top:16px}
+#academy .symbolGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,257px),1fr));gap:12px}
+#academy .symbolCard{align-items:center;gap:17px;padding:16px;background:var(--panel);overflow-wrap:anywhere}
+#academy .symbolCard b,#academy .symbolCard small{display:block;margin-top:5px}
+#academy .symbolCard small,#academy .visualText b[lang]{color:#a6cbea;font-size:15px}
+#academy [hidden]{display:none!important}
+#academy .sheet{margin:22px auto;max-width:866px}
+#academy .symbolHero,#academy .compare{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:26px;padding:clamp(18px,4vw,36px);border:1px solid #3c5269;border-radius:20px;margin:14px auto 20px;background:linear-gradient(140deg,#172e44,#151e29 76%)}
+#academy .symbolHero .glyph{width:min(100%,213px);margin:auto;filter:drop-shadow(0 4px 10px #0006)}
+#academy .visualText{overflow-wrap:anywhere;line-height:1.47}
+#academy .visualText h2{margin:8px 0;font-size:clamp(24px,3vw,34px)}
+#academy .visualText p{font-size:18px;color:#dae4ef;margin:14px 0}
+#academy .visualLinks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+#academy .visualLinks a{display:inline-flex;align-items:center;min-height:32px;color:#87c8ef;padding:0}
+#academy .visualText .say{background:none;color:var(--accent);border:0;font-size:14px;margin:0;padding:4px 10px;display:inline-flex;min-height:34px}
+#academy .sheet .compare{margin-top:24px;grid-template-columns:90px minmax(0,1fr);background:#121c26;gap:18px;padding:20px}
+#academy .compare strong{display:block;margin:4px auto;font-size:20px}
+#academy .compare p{margin:0;color:#cedbe5}
+#academy .compare .glyph{width:85px}
+#academy .explainSymbol{margin-top:8px;font-size:16px;line-height:1.42;color:#d3dfea}
+#academy .illustrated button>span:nth-child(2){flex:1}
+#academy .miniScene{display:block;float:left;width:122px;margin-right:17px;flex-shrink:0;text-align:center}
+#academy .answer .miniScene svg,#academy .rule .miniScene svg{width:100%;height:64px;border-radius:7px}
+#academy .rule>svg{flex-shrink:0}
+#academy .illustrated .answer{overflow-wrap:anywhere}
+@media(max-width:860px){
+ #academy .beginners{grid-template-columns:1fr}
+ #academy .symbolHero{grid-template-columns:1fr;gap:16px}
+ #academy .symbolHero .glyph{width:min(40vw,155px)}
+ #academy .guideCover .glyph{width:43px}
+}
+@media(max-width:550px){
+ #academy .guideEntry{gap:15px;padding:15px 11px}
+ #academy .guideCover .glyph{width:36px}
+ #academy .miniScene{width:82px;margin-right:10px}
+ #academy .sheet .compare{grid-template-columns:53px minmax(0,1fr);padding:14px}
+ #academy .compare .glyph{width:53px}
+ #academy .rule{align-items:start;gap:7px}
+ #academy .rule>svg{width:46px;height:46px}
+ #academy .rule .miniScene{width:65px;margin-right:0}
+ #academy .libraryTop .eduBtns{gap:6px}
+ #academy .libraryTop button{padding:9px 11px}
+}
+

@@ -1,3 +1,5 @@
+import {visualGuide} from './guide.js'
+import {symbolIndex} from './symbols.js'
 import {notes} from './notes.js'
 import {outline,covered,percentage,framework} from './curriculum.js'
 import {furtherSources} from './sources.js'
@@ -82,6 +84,12 @@ export function mountTheory({drive,driving}){
   el.querySelector('.eduPage').setAttribute('tabindex','-1')
   el.querySelector('.eduPage').focus({preventScroll:true})
  }
+ const guide=visualGuide({state,save,t,locale,btn,shell,eyebrow,source,link,overview,lesson:n=>lesson(program[n-1])})
+ function context(c,m){
+  const symbol=symbolIndex.get(c.scene)
+  if(!symbol||!(m.id===2||m.id===14))return ''
+  return '<div class="explainSymbol"><b>'+t(symbol.title)+'</b> · '+t(symbol.hint)+guide.tools(symbol)+'</div>'
+ }
  const coreCount=m=>learned(m.core)
  const resume=()=>program.find(m=>m.id===state.last&&!complete(m))||program.find(m=>!complete(m))||program[0]
  const card=m=>btn('<div class="miniArt">'+diagram(m.scene)+'</div><div class="unitBody">'+eyebrow((complete(m)?'✓ ':'')+two(m.id)+' / 28')+'<strong>'+t(m.title)+'</strong>'+meter(coreCount(m),m.core.length)+'<div class="eduMeta"><span>'+coreCount(m)+' / '+m.core.length+' '+t('acquis|passed|gelöst')+'</span><span>'+m.items.length+' '+t('exercices|exercises|Übungen')+'</span></div></div>',()=>lesson(m),'unit')
@@ -92,7 +100,7 @@ export function mountTheory({drive,driving}){
    '<div class="eduBtns">'+btn((state.last?t('Reprendre|Continue|Weiter'):t('Commencer|Start|Starten'))+' · '+two(m.id)+' →',()=>lesson(m),'primary')+
    (reps.length?btn(t('À revoir|Due|Fällig')+' · '+reps.length,()=>start(reps.slice(0,10))):btn(t('10 questions mixtes|10 mixed questions|10 gemischte Fragen'),()=>start(shuffle(bank).slice(0,10))))+btn(planName()+' ↗',()=>plan(),'openScope')+'</div></div>'+
    '<div class="eduStat">'+eyebrow(t('Modules|Modules|Module'))+'<strong>'+count()+' <small>/ 28</small></strong>'+meter(count(),program.length)+'<p>'+learned(bank)+' / 1 500 '+t('exercices réussis|exercises passed|Übungen gelöst')+'</p></div></div>'+
-   '<div class="catalogue">'+program.map(card).join('')+'</div><div class="footnote">'+disclosure()+resources()+'</div>')
+   '<div class="beginners">'+guide.entry(0)+guide.entry(1)+'</div><div class="catalogue">'+program.map(card).join('')+'</div><div class="footnote">'+disclosure()+resources()+'</div>')
  }
   const planName=()=>t('Programme du permis B|Class B syllabus|Lehrplan Klasse B')
  function plan(filter='all'){
@@ -142,7 +150,7 @@ export function mountTheory({drive,driving}){
   const challenge=()=>start(done?m.core:missing,m,'core')
   shell('<div class="eduBtns">'+btn('‹ '+t('Tous les modules|All modules|Alle Module'),overview,'back')+eyebrow(two(m.id)+' / 28')+'</div>'+
    '<div class="reader"><div><h1>'+t(m.title)+'</h1>'+msg(m.intro)+'</div><aside class="goal">'+eyebrow(t('Objectif du module|Module goal|Modulziel'))+'<b>'+coreCount(m)+' / '+m.core.length+' '+t('acquis|passed|gelöst')+'</b>'+meter(coreCount(m),m.core.length)+msg('Réussis chaque cas et les questions de synthèse pour valider le module.|Pass each case and the review questions to complete the module.|Löse jeden Fall und die Vertiefungsfragen für den Modulabschluss.')+btn(done?t('Refaire le test|Repeat test|Test wiederholen'):t('Tester ma compréhension|Check understanding|Verständnis testen')+' →',challenge,'primary')+'</aside></div>'+
-   decision(m)+title(t('Situations à retenir|Key situations|Wichtige Situationen'))+'<div class="concepts">'+m.cases.map((c,i)=>'<article class="concept">'+diagram(c.scene)+'<div>'+eyebrow((log[m.items[i].id]?.ok?'✓ ':'')+two(i+1)+(m.id===2?' · Zeichen '+c.cue:''))+(m.id===2?'':'<strong>'+t(c.cue)+'</strong>')+'<p>'+t(c.yes)+'</p>'+(locale()!=='de'?'<small lang="de">'+c.yes.split('|')[2]+'</small>':'')+source(c.ref)+insight(m,c)+'</div></article>').join('')+'</div>'+
+   (m.id===2||m.id===14?'<div class="beginners single">'+guide.entry(m.id===14?1:0)+'</div>':'')+decision(m)+title(t('Situations à retenir|Key situations|Wichtige Situationen'))+'<div class="concepts">'+m.cases.map((c,i)=>'<article class="concept">'+diagram(c.scene)+'<div>'+eyebrow((log[m.items[i].id]?.ok?'✓ ':'')+two(i+1)+(m.id===2?' · Zeichen '+c.cue:''))+(m.id===2?'':'<strong>'+t(c.cue)+'</strong>')+'<p>'+t(c.yes)+'</p>'+(locale()!=='de'?'<small lang="de">'+c.yes.split('|')[2]+'</small>':'')+(context(c,m)||source(c.ref))+insight(m,c)+'</div></article>').join('')+'</div>'+
    '<div class="finish">'+title(done?t('Module acquis|Module complete|Modul geschafft'):t('À toi de décider|Your turn|Du entscheidest'))+'<div class="eduBtns">'+btn(t('Test du module|Module test|Modultest')+' · '+(missing.length||m.core.length),challenge,'primary')+
    btn(m.items.length===m.core.length?t('Série mélangée|Shuffled set|Gemischte Runde')+ ' · '+learned(m.items)+' / '+m.items.length:t('Exercices supplémentaires|Extra practice|Weiter üben')+' · '+learned(m.items)+' / '+m.items.length,()=>drill(m))+btn(t('Conduite|Driving lesson|Fahrstunde')+' '+two(m.lesson)+' ↗',()=>goDrive(m))+'</div></div>')
  }
@@ -184,7 +192,7 @@ export function mountTheory({drive,driving}){
   const cases=q.c?[q.c]:q.options?.map(o=>o.c)
   const m=program[q.module-1]
   return '<div class="explain">'+(q.type==='number'?'<strong>'+q.why+' = '+String(q.result).replace('.',locale()==='en'?'.':',')+' '+q.unit+'</strong> '+source(q.ref):
-   cases.map(c=>'<div class="rule">'+(m.id===2||m.id===14?badge(c.scene):'')+'<div><b>'+(m.id===2?'Zeichen '+c.cue:t(c.cue))+'</b> · '+t(c.yes)+' '+source(c.ref)+insight(m,c)+'</div></div>').join(''))+msg(m.intro)+'</div>'
+   cases.map(c=>'<div class="rule">'+(m.id===2||m.id===14?badge(c.scene):'<span class="miniScene">'+diagram(c.scene)+'</span>')+'<div><b>'+(m.id===2?'Zeichen '+c.cue:t(c.cue))+'</b> · '+t(c.yes)+' '+(context(c,m)||source(c.ref))+insight(m,c)+'</div></div>').join(''))+msg(m.intro)+'</div>'
  }
  function ask(scroll=true){
   const z=quiz,{items,i,assessment:isExam,answers,flags,checked}=z,q=items[i],m=program[q.module-1],a=answers[q.id]||'',isNum=q.type==='number',multi=q.type==='many',match=q.type==='match',review=z.kind==='review'
@@ -193,7 +201,7 @@ export function mountTheory({drive,driving}){
   const wordNext=i+1<items.length?t('Suite|Next|Weiter')+' →':t('Bilan|Results|Ergebnis')
   const phrase=isNum?t('Calcule avec la règle du cours|Use the course rule|Mit der Kursregel berechnen'):match?t('Quel panneau correspond ?|Which sign matches?|Welches Zeichen passt?'):multi?t('Quelles affirmations sont exactes ?|Which statements are correct?|Welche Aussagen sind richtig?'):q.type==='judge'?t('Cette affirmation est-elle correcte ?|Is this statement correct?|Stimmt diese Aussage?'):t('Quelle réponse est correcte ?|Which answer is correct?|Welche Antwort stimmt?')
   const lead=isNum?t(q.title)+' · '+q.value:match?t(q.c.yes):multi?'':(m.id===2?t('Ce panneau|This sign|Dieses Zeichen'):t(q.c.cue))+(q.type==='judge'?' — '+t(q.truth?q.c.yes:q.c.no):'')
-  const options=q.type==='judge'?[t('Vrai|True|Richtig'),t('Faux|False|Falsch')]:q.options?.map(o=>match?badge(o.c.scene):(multi?'<strong>'+(m.id===2?badge(o.c.scene):t(o.c.cue))+'</strong>':'')+t(o.yes?o.c.yes:o.c.no))
+  const options=q.type==='judge'?[t('Vrai|True|Richtig'),t('Faux|False|Falsch')]:q.options?.map(o=>match?badge(o.c.scene):(multi?'<span class="miniScene">'+(m.id===2||m.id===14?badge(o.c.scene):diagram(o.c.scene))+'</span><strong>'+(m.id===2?t('Panneau|Sign|Zeichen'):t(o.c.cue))+'</strong>':'')+t(o.yes?o.c.yes:o.c.no))
   function answer(value){
    if(value)answers[q.id]=value
    else delete answers[q.id]
@@ -212,7 +220,7 @@ export function mountTheory({drive,driving}){
    el.querySelector('.response').scrollIntoView({block:'nearest'})
   }
   const opts=isNum?'<label class="quantity"><input id="eduNumber" type="text" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0" aria-label="'+q.unit+'" value="'+(/^[0-9.,]+$/.test(a)?a:'')+'" '+(locked?'disabled':'')+'>'+q.unit+'</label>':
-   '<div class="options '+(match?'signs':'')+'">'+options.map((o,j)=>{
+   '<div class="options '+(match?'signs':multi?'illustrated':'')+'">'+options.map((o,j)=>{
     const on=a.includes(String(j)),valid=expected(q).includes(String(j))
     const color=locked?(valid?' right':on?' wrong':''):on?' active':''
     return btn('<span class="letter">'+(locked&&valid?'✓':locked&&on?'×':'ABC'[j])+'</span><span>'+o+'</span>',()=>toggle(j),'answer'+color,(locked?'disabled ':'')+'aria-pressed="'+on+'"')

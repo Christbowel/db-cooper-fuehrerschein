@@ -57,6 +57,12 @@ export function sample(index,s,offset=0){
  const r=list[lo],t=(s-r.s)/r.len
  return {x:r.x+(r.u-r.x)*t+cos(r.a)*offset,z:r.z+(r.v-r.z)*t+sin(r.a)*offset,a:r.a,r}
 }
+// Blender draws lane boundaries at -w + j * 2w/n. Use the centre of
+// the rightmost lane on two-way roads, including four-lane approaches.
+function laneOffset(r,two=r.two){
+ const n=Math.max(1,r.n)
+ return two?r.w*(n-1)/n:n%2?0:r.w/n
+}
 export const realPlaces=[
  ['Stadtmitte','Mathildenplatz · itinéraire de 4,2 km vers l’A5',0,76],
  ['Rheinstraße','Grande avenue vers l’ouest et l’A 672',0,790],
@@ -64,7 +70,7 @@ export const realPlaces=[
  ['A 672','Échangeur de Darmstadt vers l’A5',0,2840]
 ].map(([name,desc,path,m])=>{
  const {r}=sample(path,m)
- const {x,z,a}=sample(path,m,r.two?r.w*.62:r.n%2?0:r.w/r.n)
+ const {x,z,a}=sample(path,m,laneOffset(r))
  return {name,desc,x,z,a,real:true}
 })
 // Keep the additional viewpoints exactly on their respective street centrelines.
@@ -79,7 +85,7 @@ for(const [name,desc,street,px,pz,reverse] of [
   const x=r.x+u*r.dx,z=r.z+u*r.dz,d=hypot(px-x,pz-z)
   if(d>=dist||(street==='Rheinstraße'&&r.dz<0))continue
   dist=d
-  const side=(reverse?-1:1)*(r.one?(r.n%2?0:r.w/r.n):r.w*.49)
+  const side=(reverse?-1:1)*(laneOffset(r,!r.one))
   best={name,desc,x:x-side*r.dz,z:z+side*r.dx,a:r.a+(reverse?Math.PI:0),real:true}
  }
  realPlaces.push(best)
@@ -101,14 +107,14 @@ export function geoFlow(c){
   const path=paths[k]
   for(let s=[96,39,62][k];s<path.l;s+=k===0?119:k===1?138:134){
    const t=sample(k,s)
-   if(hypot(t.x-c.x,t.z-c.z)>14)cars.push({s,k,offset:t.r.two?t.r.w*.61:t.r.n%2?0:t.r.w/t.r.n,id:cars.length,v:6,...t})
+   if(hypot(t.x-c.x,t.z-c.z)>14)cars.push({s,k,offset:laneOffset(t.r),id:cars.length,v:6,...t})
   }
  }
  function update(c,dt){
   for(const t of cars){
    const path=paths[t.k]
    const {r}=sample(t.k,t.s)
-   const preferred=r.two?r.w*.61:r.n%2?0:r.w/r.n
+   const preferred=laneOffset(r)
    t.offset+=clip(preferred-t.offset,-dt*1.72,dt*1.72)
    const offset=clip(t.offset,0,r.w-1.11)
    const p=sample(t.k,t.s,offset),f=sample(t.k,t.s+1,offset)

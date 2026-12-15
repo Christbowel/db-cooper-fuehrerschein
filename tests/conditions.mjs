@@ -17,6 +17,7 @@ for(const model of fleet){
  const day=stoppingDistance(model,0)
  assert.equal(stoppingDistance(model,1),day)
  assert(stoppingDistance(model,2)>day)
+ assert.equal(stoppingDistance(model,3),stoppingDistance(model,2))
 }
 for(const [x,z] of [...locals,...props,...streetTrees,...avenues,...motorwayTrees])assert(!nearest(x,z).inside)
 console.log('OK',fleet.length,'cars, dry/dusk/rain. Off-road placements:',props.length,'objects and',locals.length,'groups.')

@@ -159,7 +159,9 @@ export function fallback(screen,mirror){
    const w=screen.width,h=screen.height
    ctx.save()
    const mood=ctx.createLinearGradient(0,0,0,h)
-   if(c.weather===1){
+   if(c.weather===3){
+    mood.addColorStop(0,'#0c204b44');mood.addColorStop(1,'#0d1d39a1')
+   }else if(c.weather===1){
     mood.addColorStop(0,'#c7a6ab24');mood.addColorStop(.37,'#ffb84e40');mood.addColorStop(.62,'#563c4921');mood.addColorStop(1,'#30365d21')
     ctx.globalCompositeOperation='soft-light';ctx.fillStyle='#ff902f';ctx.globalAlpha=.06;ctx.fillRect(0,0,w,h)
     ctx.globalAlpha=1

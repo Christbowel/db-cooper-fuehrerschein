@@ -71,7 +71,7 @@ export function software(screen){
   controls[23]=Math.sqrt(c.g+(em?em.g*amount:0))
   controls[24]=Math.sqrt(c.b+(em?em.b*amount:0))*(lighting&&fog===1?.87:1)
   const finish=m.userData.finish||(!m.map&&m.envMap&&m.isMeshPhongMaterial)
-  const flags=(m.userData.street?1:0)|(m.transparent?2:0)|(lighting?0:4)|(m.side===T.DoubleSide?8:0)|(finish?16:0)|(m.userData.terrain?32:0)|(m.blending===T.AdditiveBlending?64:0)
+  const flags=(m.userData.stores?128:0)|(m.userData.body?256:0)|(m.userData.street?1:0)|(m.transparent?2:0)|(lighting?0:4)|(m.side===T.DoubleSide?8:0)|(finish?16:0)|(m.userData.terrain?32:0)|(m.blending===T.AdditiveBlending?64:0)
   if(finish){
    controls[25]=renderer.reflectLine
    controls[26]=renderer.heading
@@ -150,8 +150,14 @@ export function software(screen){
    inverse.premultiply(cam.matrixWorld).premultiply(sunVP)
    new Float32Array(memory.buffer,api.shadowM(),16).set(inverse.elements)
    const horizon=h*this.reflectLine
+   const params=new Float32Array(memory.buffer,api.uniforms(),64)
+   const a=this.car?.a||0,px=this.car?.x||0,pz=this.car?.z||0
+   const frame=new T.Matrix4().makeRotationY(a).multiply(new T.Matrix4().makeTranslation(-px,-this.floor,-pz))
+   frame.multiply(cam.matrixWorld)
+   params.set(frame.elements,0)
+   params.set([m[0],m[5],m[8],m[9],this.car?.run||this.car?.ignition?1:0,this.car?.brake>.03||this.car?.hand?1:0,this.car?.car.length||4],16)
    api.finish(!rear&&k!==2,horizon,!rear&&this.sunlight?.visible?this.sunlight.x*w:-1)
-   ctx.fillStyle=['#bad6ed','#f5c99c','#a1b3c9'][k];ctx.fillRect(0,0,w,h)
+   ctx.fillStyle=['#bad6ed','#f5c99c','#a1b3c9','#273857'][k];ctx.fillRect(0,0,w,h)
    const sky=scene.background?.image
    if(sky?.width&&k===1){
     paintSunset(ctx,sky,-cam.rotation.y,this.azimuth,.5*h*m[5],horizon,w)
@@ -165,6 +171,22 @@ export function software(screen){
    if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}
    layer.getContext('2d').putImageData(new ImageData(buffer,w,h),0,0)
    ctx.drawImage(layer,0,0)
+   if(k===3&&!rear){
+    // Soft diffusion from luminous windows and brake lamps only.
+    const mw=Math.max(2,w>>3),mh=Math.max(2,h>>3)
+    const glint=this.glint??=canvas()
+    if(glint.width!==mw||glint.height!==mh){glint.width=mw;glint.height=mh}
+    const gx=glint.getContext('2d',{willReadFrequently:true})
+    gx.drawImage(out,0,0,mw,mh)
+    const b=gx.getImageData(0,0,mw,mh),raw=b.data
+    for(let i=0;i<raw.length;i+=4){
+     const f=Math.max(0,Math.min(1,(Math.max(raw[i],raw[i+1],raw[i+2])-91)/100))
+     for(let j=0;j<3;j++)raw[i+j]*=f
+    }
+    gx.putImageData(b,0,0)
+    ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.43
+    ctx.filter='blur(7px)';ctx.drawImage(glint,0,0,w,h);ctx.restore()
+   }
    if(!rear){
     const ms=performance.now()-start
     this.average=.88*(this.average||30)+.12*Math.min(90,ms)

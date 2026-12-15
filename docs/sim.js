@@ -119,7 +119,7 @@ export class Car{
    c.run=false;c.stall=true;c.faults++;c.stalls++;c.gas=0;c.wt=0
   }
   let force=clamp(c.run?trans*rate*.93:0,-mass*6.2,mass*6.2)-.4*c.v*speed-mass*9.81*c.grade
-  const grip=c.weather===2?.78:1
+  const grip=c.weather>=2?.78:1
   const resistance=((c.hand?8250:0)+11620*grip*c.brake+153)*inert+(c.run?0:Math.abs(rate)*65*load)
   const old=c.v
   c.v=step(c.v+force*dt/mass,0,resistance*dt/mass)

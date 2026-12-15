@@ -29,8 +29,8 @@ export function streetlights(){
   for(const a of [yaw,yaw+Math.PI/2])b.add(plane,x,y+4.46,z,3.36,3.36,1,0xffffff,glow,a)
  }
  function set(k){
-  glass.color.setHex(k===1?0xffefb5:k===2?0xffdb94:0xeee9cd)
-  glow.visible=!!k;glow.opacity=k===1?.94:.49
+  glass.color.setHex(k===1?0xffefb5:k>=2?0xffdb94:0xeee9cd)
+  glow.visible=!!k;glow.opacity=k===3?1:k===1?.94:.49
  }
  return fixtures={lamp,set}
 }

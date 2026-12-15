@@ -37,6 +37,7 @@ U *begin(int w,int h,int weather,int sh){
  if(W*H>MAXP||W<=0||H<=0)return 0;
  fogR=weather==1?243:weather?156:192;fogG=weather==1?190:weather?170:213;fogB=weather==1?142:weather?185:228;
  density=weather==1?.000021f:weather?.000042f:.000018f;
+ if(mood==3){fogR=64;fogG=84;fogB=111;density=.000035f;}
  depth=sh?sunZ:depths;
  for(int k=0;k<W*H;k++)depth[k]=0;
  if(!sh)for(int k=0;k<W*H;k++){pixels[k]=0;road[k]=0;}
@@ -132,7 +133,7 @@ static inline void raster(V a,V b,V c){
     }
     red=mix(old&255,red,q);green=mix((old>>8)&255,green,q);blue=mix((old>>16)&255,blue,q);
    }else{
-    depth[p]=z;road[p]=flags&1;
+    depth[p]=z;road[p]=(flags&1)|((flags&4)?2:0)|((flags&128)?4:0)|((flags&256)?8:0)|((flags&16)?16:0);
    }
    pixels[p]=rgb(red,green,blue);
   }
@@ -200,18 +201,66 @@ void finish(int lit,float horizon,float sunX){
   float d=1/depths[p],s=lit&&d<54?shade(((x+.5f)*ix-1)*d,(1-(y+.5f)*iy)*d,d):0;
   U c=pixels[p];
   float r=(c&255)*(1-s*.34f),g=((c>>8)&255)*(1-s*.30f),b=((c>>16)&255)*(1-s*.235f);
-  if(mood==1&&road[p]&&sunX>=0){
+  if(mood==1&&(road[p]&1)&&sunX>=0){
    float dx=(x-sunX)/W,dy=(y-horizon)/H;
    float t=1/(1+dx*dx*149);
    float lum=(.36f+((c&255)*.011f))*max(.34f,1-s*.72f);
    float gold=lum*(8+t*(40+80*t)/(1+14*dy*dy));
    r+=gold;g+=gold*.597f;b+=gold*.211f;
   }
-  if(mood==2&&road[p]){
+  if(mood==2&&(road[p]&1)){
    int yy=(int)(2*horizon-y)+((c&15)>>1);
    U rc=yy>0&&yy<y?pixels[yy*W+x]:0;
    float t=min(.30f,.11f+d*.012f);
    r=mix(r,rc?rc&255:fogR,t);g=mix(g,rc?(rc>>8)&255:fogG,t);b=mix(b,rc?(rc>>16)&255:fogB,t);
+  }
+  // Depth differences paired across both sides of a pixel suppress halos
+  // on a continuous slope while shading recesses and the base of walls.
+  if(!(road[p]&2)&&d<60&&d>1.3f){
+   int q=d<9?5:3;
+   if(x>q&&x<W-q&&y>q&&y<H-q){
+    float px=depths[p],ao=0;
+    for(int j=0;j<4;j++){
+     int delta=j==0?q:j==1?q*W:j==2?q*W+q:q*W-q;
+     float a=(depths[p+delta]-px)*d*d, b=(depths[p-delta]-px)*d*d;
+     float hi=max(a,b),lo=min(a,b);
+     if(hi>0&&hi<1.38f)ao+=min(1,max(0,(hi+max(lo,-.28f)-.025f)*6))*(1-hi*.64f);
+    }
+    float att=1-.093f*ao;
+    r*=att;g*=att;b*=att;
+   }
+  }
+  if(mood==3){
+   float X=((x+.5f)*ix-1+matrix[18])*d/matrix[16],Y=(1-(y+.5f)*iy+matrix[19])*d/matrix[17];
+   float lateral=matrix[0]*X+matrix[4]*Y-matrix[8]*d+matrix[12];
+   float z=matrix[2]*X+matrix[6]*Y-matrix[10]*d+matrix[14];
+   if(road[p]&1){
+    float ax=__builtin_fabsf(lateral);
+    float rad=.89f+max(0,-z)*.24f;
+    float beam=max(0,1-(ax-.55f)*(ax-.55f)/(rad*rad));
+    beam=beam*beam*max(0,min(1,(-z-1.6f)*.42f))*matrix[20]*max(0,min(1,1.36f+z*.035f));
+    float tail=1/(1+18*(ax-.61f)*(ax-.61f)+1.4f*(z-.55f*matrix[22])*(z-.55f*matrix[22]));
+    float rough=(c&255)*.012f;
+    float k=max(0,min(.95f,.48f+.31f*rough+(float)(c&7)*.021f));
+    float reflR=0,reflG=0,reflB=0;
+    int yy=(int)(2*horizon-y+((int)(c&15)-7)*.68f);
+    int rx=x+(int)((c>>9)&3)-1;
+    for(int j=-1;j<2;j++){
+     int v=yy+j*3;
+     U rc=v>0&&v<y&&rx>=0&&rx<W?pixels[v*W+rx]:0;
+     reflR+=rc?(rc&255):53;reflG+=rc?((rc>>8)&255):72;reflB+=rc?((rc>>16)&255):102;
+    }
+    float f=.155f*k;
+    r=r*(.24f+beam*.73f)+reflR*f+tail*(matrix[21]*95+27)*rough;
+    g=g*(.34f+beam*.84f)+reflG*f+tail*7;
+    b=b*(.424f+beam*.93f)+reflB*f+tail*4;
+   }else if(road[p]&4){
+    r*=.96f;g*=.83f;b*=.69f;
+   }else if(!(road[p]&2)){
+    float sky=(road[p]&8)?.62f:(road[p]&16)?.68f:.39f;
+    float rear=road[p]&8?max(0,r-max(g,b)*1.25f):0;
+    r=r*sky+rear*.8f;g*=sky+.078f;b*=sky+.216f;
+   }
   }
   if(mood==1){
    float warm=max(0,1-s);

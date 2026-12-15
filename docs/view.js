@@ -1,3 +1,5 @@
+import {lightSpill} from './optics.js'
+import {part} from './quartier.js'
 import {ground,gradient} from './terrain.js'
 import {trim} from './coachwork.js'
 import {cameraLight} from './cinema.js'
@@ -11,11 +13,13 @@ import {makeWorld} from './world.js'
 import {clamp,road,height,parked,mod,TOTAL} from './sim.js'
 import {tex} from './art.js'
 const {cos,sin,PI}=Math
-function model(scene,paint,carType=null){
+function model(scene,paint,carType=null,clearcoat=true){
  const car=new T.Group();scene.add(car)
  const phong=(c,k=32,s=0x535456)=>new T.MeshPhongMaterial({color:c,shininess:k,specular:s,side:T.DoubleSide})
- const main=phong(paint,55,0xdbeeff),windowM=phong(0x182b3a,22,0x829caf),rubber=phong(0x151519,9,0x171719),chrome=phong(0xa6acb4),red=phong(0xbb1009),head=phong(0xe4eeed),amber=phong(0xaf5031)
- for(const m of [main,windowM,chrome]){m.envMap=scene.background;m.reflectivity=m===main?.17:m===windowM?.47:.42;m.combine=T.MixOperation}
+ const main=clearcoat?new T.MeshPhysicalMaterial({color:paint,metalness:.39,roughness:.27,clearcoat:1,clearcoatRoughness:.145,side:T.DoubleSide,envMap:scene.background,envMapIntensity:.91}):phong(paint,55,0xdbeeff),windowM=phong(0x182b3a,22,0x829caf),rubber=phong(0x151519,9,0x171719),chrome=phong(0xa6acb4),red=phong(0xbb1009),head=phong(0xe4eeed),amber=phong(0xaf5031)
+ if(!clearcoat){main.envMap=scene.background;main.reflectivity=.17;main.combine=T.MixOperation}
+ main.userData.finish=true
+ for(const m of [windowM,chrome]){m.envMap=scene.background;m.reflectivity=m===windowM?.47:.42;m.combine=T.MixOperation}
  function add(g,m,x=0,y=0,z=0){
   const u=new T.Mesh(g,m);u.position.set(x,y,z);u.castShadow=u.receiveShadow=true;car.add(u);return u
  }
@@ -25,7 +29,8 @@ function model(scene,paint,carType=null){
  if(carType){
   const n=carType.id
   if(n<5){
-   rows[6][0]=1.10;rows[7][0]=1.57;rows[7][3]=1.36;rows[7][4]=1.43;rows[8][0]=1.92
+   rows[6][0]=1.10;rows[7][0]=1.57;rows[7][3]=1.32;rows[7][4]=1.391;rows[8][0]=1.92
+   rows[7][1]=.787;rows[6][3]=1.325;rows[6][4]=1.431
   }else if(n<8){
    rows[6][0]=.62;rows[7][0]=.74;rows[8][0]=1.38;rows[8][3]=.92;rows[8][4]=.96
   }else{
@@ -37,8 +42,8 @@ function model(scene,paint,carType=null){
  }
  const p=[],g=new T.BufferGeometry(),indices=[]
  for(const [z,w,h,t,u] of rows){
-  const f=t-h>.22?.82:.94
-  for(const [x,y] of [[-.94,.18],[-1,.32],[-1,h*.91],[-.975,h],[-f,t],[-f+.045,u-.03],[-.41,u],[0,u+.012],[.41,u],[f-.045,u-.03],[f,t],[.975,h],[1,h*.91],[1,.32],[.94,.18]])p.push(x*w,y,z)
+  const f=t-h>.22?.763:.94
+  for(const [x,y] of [[-.94,.18],[-1,.32],[-1,h*.91],[-.975,h],[-f,t],[-f+.08,u-.043],[-.41,u-.003],[0,u+.017],[.41,u-.003],[f-.08,u-.043],[f,t],[.975,h],[1,h*.91],[1,.32],[.94,.18]])p.push(x*w,y,z)
  }
  for(let j=0;j<rows.length-1;j++)for(let i=0;i<14;i++){
   const a=j*15+i,k=(j===3||j===7)&&i>=4&&i<10||j>=3&&j<=7&&(i===3||i===10)?1:i===0||i===13?2:0
@@ -52,13 +57,14 @@ function model(scene,paint,carType=null){
  box(0,.41,2,1.48,.47,.12,main);box(0,.69,2.025,1.45,.24,.062,main)
  box(0,.4,-2.015,1.42,.43,.128,main);box(0,.387,-2.09,1.04,.22,.036,rubber)
  box(0,.256,2.067,1.45,.142,.037,rubber);box(0,.65,2.077,1.44,.05,.028,rubber)
- if(!carType||carType.id<5){box(0,1.436,1.58,1.44,.055,.27,main);box(0,1.41,1.72,.56,.035,.014,red)}
+ 
  if(carType){
   car.scale.set(carType.width/1.82,carType.high/1.48,carType.length/4.14)
 
   const id=carType.id
   const bodyMap=new T.TextureLoader().load('./rears.webp');bodyMap.colorSpace=T.SRGBColorSpace;bodyMap.anisotropy=6
   const skin=new T.MeshPhongMaterial({map:bodyMap,alphaTest:.47,side:T.DoubleSide,specular:0x434a58,shininess:62,envMap:scene.background,combine:T.MixOperation,reflectivity:.043})
+  skin.userData.body=true
   const shell=new T.BufferGeometry(),pts=[],uv=[],faces=[]
   const zRoof=id<5?1.635:id===8?.83:id<8?.81:.91
   const zHatch=id<5?1.997:id===8?1.37:id<8?1.62:1.885
@@ -82,6 +88,7 @@ function model(scene,paint,carType=null){
    if(roundLamp)pair.push(add(new T.CircleGeometry(.065,20),glow,f*.44,y,2.164))
   }
   car.stops=pair
+  car.halo=lightSpill(car,0xff2914,.83,pair.map(p=>[p.position.x,p.position.y,2.185]))
   car.reverseLamps=[-1,1].map(f=>box(f*.508,.721,2.16,.116,.032,.01,new T.MeshBasicMaterial({color:0xfff6df})))
  }
  for(let s of [-1,1]){
@@ -91,23 +98,24 @@ function model(scene,paint,carType=null){
   box(s*.783,1.121,.295,.052,.5,.092,rubber).rotation.z=s*.28
   // The curved trim already contains both mirror housings.
   for(const z of [-1.34,1.32]){
-   const wheel=add(new T.CylinderGeometry(.343,.343,.215,40),rubber,s*.819,.34,z);wheel.rotation.z=PI/2
-   const rim=add(new T.CylinderGeometry(.221,.221,.218,16),chrome,s*.821,.34,z);rim.rotation.z=PI/2
-   const disc=add(new T.CylinderGeometry(.209,.209,.231,28),rubber,s*.821,.34,z);disc.rotation.z=PI/2
-   const hub=add(new T.CylinderGeometry(.061,.061,.245,18),chrome,s*.821,.34,z);hub.rotation.z=PI/2
-   const group=new T.Group();car.add(group);group.position.set(s*.941,.34,z);(car.spokes??=[]).push(group)
-   const rays=carType.id>6?10:7
-   for(let j=0;j<rays;j++){
-    let q=j*2*PI/rays
-    const spoke=box(0,sin(q)*.136,cos(q)*.136,.012,.024,.17,chrome)
-    spoke.rotation.x=-q+.09;group.add(spoke)
+   const mount=new T.Group(),group=new T.Group()
+   car.add(mount);mount.add(group)
+   mount.position.set(s*.823,.339,z)
+   if(z<0)(car.steering??=[]).push(mount)
+   ;(car.spokes??=[]).push(group)
+   for(const [name,mt] of [['tyre',rubber],['disc',phong(0x515762)],['rim',chrome],['hub',chrome],['spokes',carType.id>6?phong(0x6a717b,71):chrome]]){
+    const piece=new T.Mesh(part(name),mt)
+    piece.scale.x=s
+    piece.castShadow=piece.receiveShadow=true;group.add(piece)
    }
   }
   box(s*.886,.782,.06,.02,.036,.158,chrome)
  }
  const shade=new T.MeshBasicMaterial({map:tex(64,128,c=>{c.filter='blur(5px)';c.fillStyle='rgba(12,9,18,.75)';c.fillRect(7,8,50,112)},false),transparent:true,depthWrite:false})
  const sh=add(new T.PlaneGeometry(2.42,4.92),shade,0,.03,0);sh.rotation.x=-PI/2;sh.castShadow=false
- car.lights=(brk,rev)=>{for(let p of car.stops||[])p.visible=brk;for(let p of car.reverseLamps||[])p.visible=rev;red.emissive.setHex(brk?0xee1500:0x230000);amber.emissive.setHex(rev?0xfffedd:0)}
+ car.lights=(brk,rev)=>{
+  car.halo.visible=brk||car.dusk;car.halo.opacity=car.dusk?(brk?.91:.42):(brk?.19:0)
+  for(let p of car.stops||[]){p.visible=brk||car.dusk;p.material.color.setHex(brk?0xff3527:0xd71812)};for(let p of car.reverseLamps||[])p.visible=rev;red.emissive.setHex(brk?0xee1500:0x230000);amber.emissive.setHex(rev?0xfffedd:0)}
  return car
 }
 function pose(o,x,z,a,flat=false,real=false){
@@ -169,10 +177,10 @@ export function initView(screen,mirror,override=null){
   if(chosen!==c.car.id){
    if(player){
     scene.remove(player);const mats=new Set()
-    player.traverse(n=>{if(n.isMesh){n.geometry.dispose();for(let m of [].concat(n.material))mats.add(m)}})
+    player.traverse(n=>{if(n.isMesh){if(!n.geometry.userData.shared)n.geometry.dispose();for(let m of [].concat(n.material))mats.add(m)}})
     mats.forEach(m=>{m.map?.dispose();m.dispose()})
    }
-   player=model(scene,c.car.color,c.car);chosen=c.car.id;ox=-1111
+   player=model(scene,c.car.color,c.car,!!renderer.extensions?.has('EXT_color_buffer_float'));chosen=c.car.id;ox=-1111
   }
   if(urban&&c.real&&!real){
    real=actual(scene,renderer.software?340:451)
@@ -200,13 +208,14 @@ export function initView(screen,mirror,override=null){
      if(Math.hypot(t.x-c.x,t.z-c.z)>215)continue
      const key=t.id??j,v=flowPool[key]??(flowPool[key]=npc(scene,key))
      v.visible=true;pose(v,t.x,t.z,t.a,true,c.real)
-     v.brakeLights.visible=!!t.braking
+     v.lighting(c.weather,!!t.braking)
     }
    }
   }
+  lights.headlights(c)
   if(lights.prepare(c))ox=-1111
   if(w!==innerWidth||h!==innerHeight)resize()
-  traffic.forEach(t=>{let o=road(t.s,-1.9);t.mesh.visible=c.i===5;if(t.mesh.visible)pose(t.mesh,o.x,o.z,o.a+PI)})
+  traffic.forEach(t=>{let o=road(t.s,-1.9);t.mesh.visible=c.i===5;if(t.mesh.visible)t.mesh.lighting(c.weather,false);if(t.mesh.visible)pose(t.mesh,o.x,o.z,o.a+PI)})
   marks.visible=c.i===4
   water.uniforms.time.value=time
   const postcard=mode===1&&c.postcard&&asp>1.08?Math.max(0,1-Math.abs(c.v)/15):0
@@ -235,15 +244,19 @@ export function initView(screen,mirror,override=null){
   }
   camera.rotation.set(rearview?-camPitch-.265:camPitch+(third?-.186+.115*postcard:driver?-.053:-.098)+nod+c.rough*.014*sin(time*31),-a+(rearview?PI:glance-.092*postcard),camRoll,'YXZ')
   camera.setViewOffset(w,h,0,driver?h*(asp<1?.095:.055):0,w,h)
-  pose(player,x,z,a,urban,c.real);player.lights(c.brake>.03||c.hand,c.gear<0)
+  pose(player,x,z,a,urban,c.real);player.dusk=c.weather===3;player.lights(c.brake>.03||c.hand,c.gear<0)
   player.visible=third
+  if(third)for(let wheel of player.steering||[])wheel.rotation.y=-.44*c.steer
   if(third)for(let spoke of player.spokes||[])spoke.rotation.x=-c.dist/.342
   if(Math.hypot(x-ox,z-oz)>6||tick===1||(third||c.i>=5)&&tick%5===1){
    ox=x;oz=z;sun.target.position.set(x+dx*16,up,z+dz*16)
    lights.sunPosition();renderer.shadowMap.needsUpdate=true
   }
   film.position(c)
-  if(renderer.software)renderer.weather=c.weather||0
+  if(renderer.software){
+   renderer.weather=c.weather||0
+   renderer.car=c;renderer.floor=up
+  }
   if(driver&&(tick%4===1||tick<3||snap)){
    interior.group.visible=false
    rear.position.set(x-1.6*dx,glHeight(z-1.6*dz,x-1.6*dx)+1.4,z-1.6*dz)

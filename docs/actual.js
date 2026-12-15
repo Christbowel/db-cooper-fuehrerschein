@@ -1,3 +1,4 @@
+import {streetscape} from './quartier.js'
 import {pavementLoader,districtTiles} from './pavement.js'
 import {streetlights} from './avenue.js'
 import {furniture,figure,prop,deciduous,bike} from './coachwork.js'
@@ -25,9 +26,11 @@ export function bitmap(name,repeat=false){
 }
 export function actual(scene,radius=451){
  const group=new T.Group();scene.add(group)
+ const detail=streetscape()
  const facade=mat(bitmap('wallsA.webp'),false,true)
  const storefront=mat(bitmap('shops.webp'),false,true)
  storefront.polygonOffset=true;storefront.polygonOffsetUnits=-2;storefront.polygonOffsetFactor=-2
+ storefront.userData.stores=true
  storefront.emissiveMap=storefront.map;storefront.emissive.setHex(0xf7cb91)
  const items=mat(bitmap('urban.webp'),true,true)
  const bark=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
@@ -45,7 +48,7 @@ export function actual(scene,radius=451){
   b.add=(g,x,y,z,...rest)=>add(g,x,y+ground(x,z),z,...rest)
   return b
  }
- const bins=new Map
+ const bins=new Map,wards=new Map
  function add(x,z,type,it){
   const u=floor(x/142),v=floor(z/142),k=u*10000+v
   if(!bins.has(k))bins.set(k,{k,x:u*142+71,z:v*142+71,architecture:[],special:[],marks:[],roads:[],houses:[],plants:[],items:[],rail:[],parks:[],used:0})
@@ -61,6 +64,13 @@ export function actual(scene,radius=451){
  for(let t of [...streetTrees,...avenues,...motorwayTrees])add(t[0],t[1],'plants',t)
  for(let t of town.green)add(...t[0],'parks',t)
  for(let track of town.tracks)for(let j=1;j<track.length;j++)add(...track[j-1],'rail',[track[j-1],track[j]])
+ for(const o of buildings){
+  if(o.h<7||o.k>=9||o.z< -2200)continue
+  const k=floor(o.x/58)*10000+floor(o.z/58)
+  if(!wards.has(k))wards.set(k,{x:floor(o.x/58)*58+29,z:floor(o.z/58)*58+29,homes:[],roads:[]})
+  wards.get(k).homes.push(o)
+ }
+ for(const r of streets)wards.get(floor(r.x/58)*10000+floor(r.z/58))?.roads.push(r)
  const flats=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
  for(let m of [facade,trees,asphalt,sidewalk,storefront,items])m.vertexColors=true
 
@@ -244,7 +254,10 @@ export function actual(scene,radius=451){
     for(let s=Math.min(11,len*.51);s<len-2;s+=25){
      const side=sin(x*21+s)>.44?-1:1
      const ox=x+s*dx-dz*side*(w+1.24),oz=z+s*dz+dx*side*(w+1.24)
-     if(!nearest(ox,oz).inside)streetlights().lamp(b,ox,0,oz,-a)
+     if(!nearest(ox,oz).inside){
+      streetlights().lamp(b,ox,0,oz,-a)
+      detail.glow(b,ox+dz*side*1.72,oz-dx*side*1.72,a)
+     }
     }
    }
    if(!fast&&z<=-1500)for(let s=12;s<len;s+=35){
@@ -337,10 +350,23 @@ export function actual(scene,radius=451){
  b.flush()
  let prevX=Infinity,prevZ=Infinity
  function update(c){
-  storefront.emissiveIntensity=c.weather===1?.61:c.weather===2?.22:.07
+  detail.set(c.weather||0)
+  storefront.emissiveIntensity=c.weather===3?.92:c.weather===1?.61:c.weather===2?.22:.07
   lit.color.setHex(c.weather?0xffdda4:0xf2eee6)
   if(hypot(c.x-prevX,c.z-prevZ)>16){
    prevX=c.x;prevZ=c.z
+   for(const ward of wards.values()){
+    const reach=hypot(ward.x-c.x,ward.z-c.z)
+    if(reach<115&&!ward.group){
+     ward.group=new T.Group();group.add(ward.group)
+     ward.faces??=ward.homes.flatMap(o=>geometry(o).walls.map(w=>detail.front(o,w)).filter(Boolean))
+     detail.build(ward.group,ward.faces,ward.roads)
+    }else if(ward.group&&reach>151){
+     group.remove(ward.group)
+     for(const g of ward.group.children)g.geometry.dispose()
+     ward.group=null
+    }
+   }
    for(let bin of bins.values()){
     const dist=hypot(c.x-bin.x,c.z-bin.z)
     if(dist<radius&&!bin.part)compile(bin)

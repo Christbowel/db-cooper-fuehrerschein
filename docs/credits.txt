@@ -29,3 +29,14 @@ https://www.gds-srv.hessen.de/cgi-bin/lika-services/ogc-free-images.ows?language
 
 Version 9 · Heure dorée
 Panorama de ciel doré ambre.png généré par IA pour le simulateur. Éclairage et reflets du jeu calculés en temps réel. Relief de l’Olbrichweg adapté pour la conduite. Décor de rue, vue de couverture et exercices pédagogiques interprétés pour le jeu. Les conditions de validation et seuils chiffrés s’appliquent aux exercices du simulateur.
+
+V13 · Darmstadt après la pluie
+Géométrie de précision, ciel de l’heure bleue et pièces de roue générés dans Blender 4.3.2 par engine/quartier.py. Schémas vectoriels pédagogiques originaux, simplifiés. Le jeu embarque ces illustrations sans requête vers Google. Les liens externes ne sont ouverts qu’à la demande.
+Signes et règles de référence
+https://www.gesetze-im-internet.de/stvo_2013/anlage_1.html
+https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html
+https://www.gesetze-im-internet.de/stvo_2013/anlage_3.html
+https://www.gesetze-im-internet.de/stvo_2013/__17.html
+https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/ausstattung/kontrollleuchten-auto/
+https://www.volkswagen.de/de/besitzer-und-service/ueber-ihr-auto/warn-und-kontrollleuchten/warn-und-kontrollleuchten-verbrennerfahrzeuge.html
+

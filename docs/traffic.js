@@ -1,3 +1,4 @@
+import {lightSpill} from './optics.js'
 import * as T from './three.js'
 import {Batch,cube,plane,raw,mesh} from './world.js'
 import {bitmap} from './actual.js'
@@ -44,7 +45,7 @@ function construct(scene,id){
   mesh(core,raw(p,null,ix,co),material)
  }
  if(!sheet)sheet=bitmap('carsA.webp')
- const skin=new T.MeshBasicMaterial({map:sheet,alphaTest:.47,side:T.DoubleSide})
+ const skin=new T.MeshLambertMaterial({map:sheet,alphaTest:.47,side:T.DoubleSide})
  for(let f of [-1,1]){
   const u0=f<0?.555:.108,u1=f<0?.894:.432,y1=1-(id*.25+.002),y0=1-((id+1)*.25-.002)
   const p=[],uv=[],ix=[]
@@ -88,6 +89,19 @@ export function npc(scene,n){
  const top=mesh(light,new T.BoxGeometry(.4,.026,.018),stop,false)
  top.position.set(0,h*.957,l*forms[id][4]*.51+.073)
  car.add(light);light.visible=false;car.brakeLights=light
+ const beams=new T.Group()
+ const bulb=new T.MeshBasicMaterial({color:0xfff6d5})
+ for(const f of [-1,1]){
+  const lamp=mesh(beams,new T.BoxGeometry(w*.13,.041,.016),bulb,false)
+  lamp.position.set(f*w*.352,h*.43,-l*.511-.032)
+ }
+ lightSpill(beams,0xfff5dd,1.12,[-1,1].map(f=>[f*w*.352,h*.43,-l*.511-.048]))
+ beams.visible=false;car.add(beams)
+ car.lighting=(weather,brake)=>{
+  beams.visible=weather>=2
+  light.visible=brake||weather===3
+  top.visible=brake;stop.color.setHex(brake?0xff280b:0xc31b09)
+ }
  const plate=tex(190,46,c=>{
   c.fillStyle='#fefefe';c.fillRect(0,0,190,46);c.fillStyle='#0c43a0';c.fillRect(0,0,16,46)
   c.fillStyle='#191e23';c.font='bold 34px Arial';c.fillText('DA '+['RF','AX','TL','KB'][id]+' '+(124+n*23),22,35,162)
