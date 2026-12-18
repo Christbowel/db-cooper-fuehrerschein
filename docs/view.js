@@ -7,6 +7,7 @@ import {lighting} from './light.js'
 import {actual} from './actual.js'
 import {nearest,streets} from './geo.js'
 import {npc,parkedFleet} from './traffic.js'
+import {useModels,modelsOn,carModel,playerLook} from './models.js'
 import {nearby as parkedNear} from './parking.js'
 import {walkers} from './walkers.js'
 import * as T from './three.js'
@@ -124,6 +125,16 @@ function model(scene,paint,carType=null,clearcoat=true){
  car.lights=(brk,rev)=>{
   car.halo.visible=brk||car.dusk;car.halo.opacity=car.dusk?(brk?.91:.42):(brk?.19:0)
   for(let p of car.stops||[]){p.visible=brk||car.dusk;p.material.color.setHex(brk?0xff3527:0xd71812)};for(let p of car.reverseLamps||[])p.visible=rev;red.emissive.setHex(brk?0xee1500:0x230000);amber.emissive.setHex(rev?0xfffedd:0)}
+ if(carType&&modelsOn()){
+  const lamps=new Set([...(car.stops||[]),...(car.reverseLamps||[]),...flash.flat(),sh])
+  carModel(scene,playerLook(carType)).then(({root,wheels,shape})=>{
+   for(const o of car.children)if(!(lamps.has(o)||o.material===car.halo))o.visible=false
+   const holder=new T.Group();holder.scale.set(1.82/shape.W,1.48/shape.H,4.14/shape.L);holder.add(root);car.add(holder)
+   for(const o of [...(car.stops||[]),...(car.reverseLamps||[])])o.position.z=2.085
+   car.steering=wheels.filter(k=>k.front).map(k=>k.hub)
+   car.spokes=wheels.map(k=>k.o)
+  })
+ }
  return car
 }
 function pose(o,x,z,a,flat=false,real=false){
@@ -139,6 +150,7 @@ function pose(o,x,z,a,flat=false,real=false){
 }
 export function initView(screen,mirror,override=null){
  const renderer=override||new T.WebGLRenderer({canvas:screen,antialias:true,powerPreference:'high-performance',alpha:false})
+ useModels(!renderer.software)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.065,1250),rear=new T.PerspectiveCamera(23,3.8,.15,820)
  const ambient=new T.HemisphereLight(0xfff7f0,0xd2c7d0,1.86),sun=new T.DirectionalLight(0xffeed3,2.42)

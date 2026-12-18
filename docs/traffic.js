@@ -3,6 +3,7 @@ import * as T from './three.js'
 import {Batch,cube,plane,raw,mesh} from './world.js'
 import {bitmap} from './actual.js'
 import {tex} from './art.js'
+import {modelsOn,carModel,carBatches,traffic} from './models.js'
 // Width, height, length and curvature of pillars and hatch for each traffic vehicle.
 const forms=[
  [1.81,1.46,4.27,.14,.79,.92,0xb7bdc2],
@@ -119,7 +120,7 @@ export function npc(scene,n){
   }
   last={s,a}
   pitch+=((braking?.022:0)-pitch)*Math.min(1,dt*5)
-  body.rotation.x=-pitch
+  car.body.rotation.x=-pitch
  }
  const [w,h,l]=forms[id]
  const stop=new T.MeshBasicMaterial({color:0xff280b})
@@ -148,17 +149,23 @@ export function npc(scene,n){
   c.fillStyle='#fefefe';c.fillRect(0,0,190,46);c.fillStyle='#0c43a0';c.fillRect(0,0,16,46)
   c.fillStyle='#191e23';c.font='bold 34px Arial';c.fillText('DA '+['RF','AX','TL','KB'][id]+' '+(124+n*23),22,35,162)
  })
- const plateM=new T.MeshBasicMaterial({map:plate})
+ const plateM=new T.MeshBasicMaterial({map:plate}),plates=[]
  for(let f of [-1,1]){
   const face=mesh(car,plane,plateM,false)
   face.position.set(0,h*(f===1?[.292,.47,.42,.3][id]:.277),f*(l*.51+.04))
   face.rotation.y=f<0?Math.PI:0;face.scale.set(.56,.142,1)
+  plates.push(face)
  }
+ if(modelsOn())carModel(scene,traffic[id]).then(({root,wheels,shape})=>{
+  car.remove(car.body);for(const k of car.wheels)car.remove(k.hub);for(const f of plates)f.visible=false
+  root.scale.set(w/shape.W,h/shape.H,l/shape.L)
+  car.add(root);car.body=root;car.wheels=wheels
+ })
  scene.add(car)
  return car
 }
 export function parkedFleet(scene,nearby,ground,gradient){
- const group=new T.Group(),parts=[],cap=420
+ const group=new T.Group(),parts=[],cap=420,near=8
  const m=new T.Matrix4,base=new T.Matrix4,q=new T.Quaternion,e=new T.Euler,p=new T.Vector3,one=new T.Vector3(1,1,1)
  for(let id=0;id<4;id++){
   if(!templates[id])templates[id]=construct(scene,id)
@@ -176,24 +183,36 @@ export function parkedFleet(scene,nearby,ground,gradient){
   }
   for(const [g,mt,local] of list){
    const im=new T.InstancedMesh(g,mt,cap);im.count=0;im.frustumCulled=false
-   group.add(im);parts.push({id,im,local})
+   group.add(im);parts.push({id,im,local,far:true})
   }
  }
+ if(modelsOn())Promise.all(forms.flatMap(([w,h,l],id)=>[false,true].map(far=>carBatches(scene,traffic[id],far,[w,h,l]).then(list=>list.map(([g,mt,local])=>({id,far,g,mt,local})))))).then(all=>{
+  for(const part of parts)group.remove(part.im)
+  parts.length=0
+  for(const {id,far,g,mt,local} of all.flat()){
+   const im=new T.InstancedMesh(g,mt,far?cap:near);im.count=0;im.frustumCulled=false
+   im.castShadow=!far;im.receiveShadow=false
+   group.add(im);parts.push({id,im,local,far})
+  }
+  lx=Infinity
+ })
  let lx=Infinity,lz=Infinity
  function update(c){
-  if(Math.hypot(c.x-lx,c.z-lz)<20)return
+  if(Math.hypot(c.x-lx,c.z-lz)<8)return
   lx=c.x;lz=c.z
-  const near=nearby(c.x,c.z,190).sort((a,b)=>Math.hypot(a.x-c.x,a.z-c.z)-Math.hypot(b.x-c.x,b.z-c.z))
-  const counts=[0,0,0,0]
-  for(const o of near){
-   if(counts[o.id]>=cap)continue
-   const j=counts[o.id]++
+  const list=nearby(c.x,c.z,190).sort((a,b)=>Math.hypot(a.x-c.x,a.z-c.z)-Math.hypot(b.x-c.x,b.z-c.z))
+  const counts=[0,0,0,0,0,0,0,0],lod=parts.some(p=>!p.far)
+  for(const o of list){
+   const close=lod&&Math.hypot(o.x-c.x,o.z-c.z)<28&&counts[o.id+4]<near
+   const k=o.id+(close?4:0)
+   if(counts[k]>=cap)continue
+   const j=counts[k]++
    p.set(o.x,ground(o.x,o.z)+.045,o.z)
    q.setFromEuler(e.set(Math.atan(gradient(o.x,o.z,o.a,1.42)),-o.a,Math.atan(gradient(o.x,o.z,o.a+Math.PI/2,.83)),'YXZ'))
    base.compose(p,q,one)
-   for(const part of parts)if(part.id===o.id)part.im.setMatrixAt(j,m.multiplyMatrices(base,part.local))
+   for(const part of parts)if(part.id===o.id&&part.far!==close)part.im.setMatrixAt(j,m.multiplyMatrices(base,part.local))
   }
-  for(const part of parts){part.im.count=counts[part.id];part.im.instanceMatrix.needsUpdate=true}
+  for(const part of parts){part.im.count=counts[part.id+(part.far?0:4)];part.im.instanceMatrix.needsUpdate=true}
  }
  return {group,update}
 }
