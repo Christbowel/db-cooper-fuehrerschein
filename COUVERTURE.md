@@ -95,3 +95,21 @@ Dans Learn die Theorie, sélectionne Programme du permis B puis une rubrique. Un
 | B2g | Atteler, contrôler et manœuvrer | Traité | 26.3, 26.4, 26.5, 26.6, 18.7 |
 | B2h | Règles sociales et restrictions | Partiel | 28.6, 28.7 |
 | B2i | Distinguer B, B96 et BE | Traité | 18.3, 26.1, 26.2 |
+
+## Cours de la V14 et catalogue officiel
+
+Le cours en 14 leçons rattache chaque question à un sous-chapitre du catalogue officiel de la classe B (par exemple 1.2.22 pour le chargement). 70 sous-chapitres sont travaillés par au moins une question, sur les thèmes 1.1 à 1.6 du tronc commun et 2.1 à 2.7 du complément B.
+
+| Partie du catalogue | Questions |
+|---|---|
+| 1.1 Danger et comportement | 139 |
+| 1.2 Règles de circulation | 144 |
+| 1.3 Priorités | 128 |
+| 1.4 Panneaux | 36 |
+| 1.5 Environnement | 11 |
+| 1.6 Technique | 11 |
+| 2.1 à 2.5 Complément B | 38 |
+| 2.6 Remorque et masses | 49 |
+| 2.7 Technique B | 21 |
+
+Ce tableau indique où porte l'entraînement. Il ne garantit pas d'avoir vu chaque question officielle : le catalogue en compte plus de 1 100, dont des questions vidéo que le jeu ne reproduit pas. Avant l'examen, fais au moins une série sur un logiciel agréé avec le catalogue officiel.

@@ -7,6 +7,7 @@ import {discussions} from './discussion.js'
 import {program,bank,byID,correct,expected,score,record,mastered,due,shuffle,exam} from './questions.js'
 import {diagram,badge} from './diagrams.js'
 import {campus} from './campus.js'
+import {classroom} from './classroom.js'
 const law='https://www.gesetze-im-internet.de/',adac='https://www.adac.de/'
 const references={...furtherSources,
  B:['FeV § 6',law+'fev_2010/__6.html'],T:['StVZO § 36',law+'stvzo_2012/__36.html'],C:['StVG § 24c',law+'stvg/__24c.html'],R:['BABRiGeschwV § 1',law+'babrigeschwv_1978/__1.html'],
@@ -54,8 +55,9 @@ export function mountTheory({drive,driving}){
  const errors=()=>bank.filter(q=>log[q.id]?.ok===false)
  const learned=items=>items.filter(q=>log[q.id]?.ok).length
  const count=()=>program.filter(complete).length
+ const course=classroom({t,locale,btn,shell,eyebrow,title,msg,meter,two,badge,legacy:()=>overview()})
  const refresh=()=>{
-  $('learnCount').textContent=count()+' / 28'
+  $('learnCount').textContent=course.validated()+' / 14'
   $('count').textContent=driving.solo.size+' / 20'
  }
  function save(){
@@ -67,7 +69,7 @@ export function mountTheory({drive,driving}){
  function btn(label,on,style='',attrs=''){
   return '<button class="'+style+'" data-act="'+(actions.push(on)-1)+'" '+attrs+'>'+label+'</button>'
  }
- const route=[overview,examPage,progress,()=>rooms.home()]
+ const route=[()=>course.home(),()=>course.exam(),progress,()=>rooms.home()]
  function shell(html,area=0,scroll=true){
   section=area
   const top='<div class="eduTop"><div class="eduRow">'+btn('‹ '+t('Accueil|Home|Start'),'close','back')+'<nav>'+[0,3,1,2].map(i=>btn(sectionNames()[i],route[i],section===i?'current':'')).join('')+'</nav><span class="eduBrand">D.B. <em>COOPER</em></span></div></div>'
@@ -163,7 +165,7 @@ export function mountTheory({drive,driving}){
  const stat=(n,label)=>'<div class="tile"><b>'+n+'</b>'+t(label)+'</div>'
  function progress(){
   const err=errors(),reps=due(log)
-  shell(eyebrow('D.B. COOPER / B')+'<h1>'+sectionNames()[2]+'</h1><div class="tiles">'+
+  shell(eyebrow('D.B. COOPER / B')+'<h1>'+sectionNames()[2]+'</h1>'+course.stats()+title(t('Cas pratiques et conduite|Practice cases and driving|Praxisfälle und Fahren'))+'<div class="tiles">'+
    stat(count()+' / 28','Modules validés|Modules complete|Module geschafft')+stat(learned(bank)+' / 1 500','Exercices réussis|Exercises passed|Übungen gelöst')+stat(driving.guided.size+' / 20','Conduites assistées|Guided drives|Geführte Fahrten')+stat(driving.solo.size+' / 20','Épreuves autonomes|Solo passes|Alleinfahrten bestanden')+stat(rooms.stats().rooms+' / '+rooms.stats().total,'Rooms terminées|Rooms complete|Rooms abgeschlossen')+stat(rooms.stats().xp+' XP',rooms.stats().rank+'|'+rooms.stats().rank+'|'+rooms.stats().rank)+'</div>'+
    title(t('Carnet de révision|Review notebook|Wiederholung'))+msg('Revois tes erreurs après 10 minutes. Une réponse incertaine revient le lendemain. Les réussites s’espacent sur 1, 3, 7, 14 puis 30 jours.|Review mistakes after 10 minutes. Uncertain answers return tomorrow. Correct answers recur after 1, 3, 7, 14 then 30 days.|Fehler nach 10 Minuten wiederholen, unsichere Antworten am nächsten Tag. Richtige Antworten nach 1, 3, 7, 14 und 30 Tagen.')+
    '<div class="eduBtns">'+btn(t('Mes erreurs|My mistakes|Meine Fehler')+' · '+err.length,()=>start(err.slice(0,10)),'primary',err.length?'':'disabled')+
@@ -285,7 +287,7 @@ export function mountTheory({drive,driving}){
    (z.filter?btn(planName(),()=>plan(z.filter)):m?btn(t('Retour au cours|Back to lesson|Zum Kurs'),()=>lesson(m))+btn(t('Au volant|Drive|Fahren')+' →',()=>goDrive(m)):btn(wasExam?'Theorieprüfung':sectionNames()[2],wasExam?examPage:progress))+'</div>'+
    bad.map(q=>'<div class="mistake">'+eyebrow(two(full.indexOf(q)+1)+' · '+t(program[q.module-1].title))+(q.type==='number'?'<p>'+t(q.title)+' · '+q.value+'</p>':'')+correction(q)+'</div>').join('')+'</div>',wasExam?1:0)
  }
- $('learn').onclick=overview
- $('exam').onclick=examPage
+ $('learn').onclick=()=>course.home()
+ $('exam').onclick=()=>course.exam()
  $('myProgress').onclick=progress
 }

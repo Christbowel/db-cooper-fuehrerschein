@@ -42,9 +42,11 @@ Ouvre **Learn die Theorie → Programme du permis B**. Les filtres séparent le 
 
 ## Apprendre la théorie du permis B
 
-**Learn die Theorie** propose 28 modules. Chaque cours présente une règle, une décision à prendre et des exemples illustrés. Explique ton choix à voix haute avant de répondre, puis compare ton raisonnement à la correction. Les fiches donnent aussi le vocabulaire allemand. Réussis chaque cas du module et ses deux ou trois questions de synthèse pour le valider. Les séries supplémentaires de dix exercices privilégient ceux qui restent à réussir.
+**Learn die Theorie → Cours** suit le programme officiel en 14 leçons (aptitude, facteur humain, permis et points, routes, priorités, panneaux, usagers vulnérables, vitesse et distances, dépassement, arrêt et panne, éclairage et accident, aides à la conduite, technique, physique et remorque). Chaque leçon donne ses objectifs, un cours par section, les points clés à retenir, une vérification par section et un test final.
 
-Les 1 500 exercices utilisent 215 cas de base, des combinaisons de propositions, la reconnaissance de panneaux, des calculs de distance et de masses. Les traductions ne sont pas comptées comme des exercices supplémentaires. Il s’agit d’un entraînement indépendant. Le jeu ne reproduit pas tout le catalogue d’examen, ses vidéos ou une proportion certifiée du programme. Certains schémas sont communs à plusieurs situations. Appuie-toi sur les précisions de l’énoncé.
+Le cours contient 377 questions rédigées et 200 questions générées : 120 carrefours dessinés (priorité à droite, panneaux 205, 206, 301, 306, tourne-à-gauche), 50 calculs de distance d'arrêt et 30 cas de remorque. Chaque question porte la référence du sous-chapitre du catalogue officiel qu'elle travaille. Les textes sont originaux, pas ceux du catalogue.
+
+La maîtrise est mesurée, pas seulement la lecture. Une question ratée revient après 10 minutes, une question réussie après 1, 3, 7, 16 puis 35 jours. Elle est acquise à partir du troisième palier. Tu es prêt quand chaque leçon est maîtrisée à 90 %, 80 % des questions sont acquises et les 5 derniers examens blancs sont réussis.
 
 **Theorieprüfung** tire 20 questions générales et 10 de spécialité B pour 110 points. La classification et les poids individuels sont propres à ce simulateur. Une réponse partielle ou manquante coûte tous les points de la question. Un total supérieur à 10 points de faute ou deux erreurs à 5 points entraînent l’échec. Tu peux reprendre un examen interrompu et consulter le corrigé après la remise de la copie.
 
