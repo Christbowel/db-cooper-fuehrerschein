@@ -12,6 +12,8 @@ Cette estimation interne mesure la présence des thèmes. Elle ne garantit ni le
 
 ## Points partiels
 
+Les rooms du **Parcours** (V14) traitent 3d, 3e, 10d et 12b sous forme de cours et d'études de cas. Elles n'ajoutent pas de cas d'examen, le score de la grille reste donc inchangé.
+
 - **3d** Assurance des occupants et protection juridique à approfondir.
 
 - **3e** Justificatifs de transformations, d’émissions et d’assurance à compléter.

@@ -1,6 +1,6 @@
 # D.B. Cooper Führerschein
 
-Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 13 comprend 15 leçons, 53 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
+Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 14 comprend 20 leçons, 73 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
 
 **[Publier sur GitHub Pages avec ton sous-domaine IONOS](PUBLICATION.md)**
 
@@ -14,13 +14,23 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Ouvre [le simulateur](http://127.0.0.1:8000/) dans un navigateur récent. Utilise le mode paysage sur téléphone pour profiter des rétroviseurs latéraux.
 
+## Nouveautés de la V14
+
+Dans **Learn die Theorie → Parcours**, la théorie est organisée en 3 parcours et 11 rooms. Chaque room commence par un syllabus (objectifs, lectures, vocabulaire allemand), puis propose des tâches à réponse libre. Une réponse juste rapporte des points, un indice divise le gain par deux. Chaque room se termine par une étude de cas : écris ton analyse avant de lire celle du moniteur. L'**Appel à froid** pose 5 questions, avec 30 secondes pour chacune. Un certificat imprimable récapitule les rooms terminées.
+
+Cinq leçons de perfectionnement s'ajoutent au circuit d'école : partir du bord, Stop en zone 30, s'arrêter au bord, distance de sécurité sur l'A5 et montée des rapports à bas régime.
+
+La minicarte montre les bâtiments, trottoirs, marquages, feux et noms de rues. À Darmstadt, elle dessine les toitures, parcs, arbres et voies ferrées du modèle. Sur la grande carte du circuit d'école, **Zoom sur le quartier** et **Voir toute la ville** alternent entre les deux échelles.
+
+Le quartier du circuit d'école a des trottoirs jusqu'aux façades, une place autour de la colonne au bout de la Rheinstraße, des carrefours en T fermés, des abribus, potelets et arceaux à vélo modélisés dans Blender (`engine/coachwork.py`).
+
 ## Nouveautés de la V13
 
 Dans **Conduite libre**, sélectionne **Darmstadt après la pluie**. Le jeu conserve le véhicule choisi et te place sur la Rheinstraße, côté Luisenplatz. Change de caméra avec C. Pour les autres points de départ, choisis **Heure bleue**. Les conditions humides réduisent l’adhérence. Les feux avant se déclenchent au contact dans ce mode.
 
 Les rues de Darmstadt conservent le relief et les volumes géographiques de la V12. Les profils de fenêtres, les balcons, les roues et les détails de voirie viennent de Blender. Les types de façade, la lumière et les matériaux sont des interprétations. La maquette ne reproduit pas toutes les façades réelles et ne contient aucune image Google Earth. Le niveau de détail varie avec la distance. WebGL utilise les reflets planaires sur chaussée humide à Darmstadt. Le moteur de secours WebAssembly utilise les pixels visibles à l’écran et peut réduire sa résolution pendant le trajet.
 
-Dans **Learn die Theorie**, ouvre **Apprendre les panneaux** ou **Reconnaître les voyants**. Cherche un nom dans les trois langues, par exemple « céder », « Vorfahrt » ou « give way », puis lis les fiches et essaie le quiz visuel. La lecture audio allemande dépend du navigateur et des voix installées. L’avancement des fiches est conservé séparément de celui des examens et des 15 leçons.
+Dans **Learn die Theorie**, ouvre **Apprendre les panneaux** ou **Reconnaître les voyants**. Cherche un nom dans les trois langues, par exemple « céder », « Vorfahrt » ou « give way », puis lis les fiches et essaie le quiz visuel. La lecture audio allemande dépend du navigateur et des voix installées. L’avancement des fiches est conservé séparément de celui des examens et des leçons.
 
 Les 46 panneaux et 18 témoins sont des illustrations pédagogiques locales. Les liens externes permettent de comparer des exemples. Les résultats Google Images peuvent changer et ne font pas autorité. Pour ton véhicule, suis sa notice. Les symboles, couleurs et consignes peuvent varier selon le modèle.
 
@@ -51,7 +61,7 @@ Les cours fonctionnent localement. Les liens externes nécessitent Internet. Les
 
 ## Valider une leçon de conduite
 
-Termine le parcours assisté, puis recommence depuis le début en autonomie. Seul le deuxième passage réussi compte dans les 15 validations. L’objectif, les instruments, les panneaux et le signal de freinage d’urgence restent disponibles. Les suggestions de commande et la pause pédagogique de l’embrayage disparaissent. Ouvrir l’aide, les consignes ou le tutoriel repasse en conduite assistée. Tu peux recommencer l’épreuve autonome après un échec.
+Termine le parcours assisté, puis recommence depuis le début en autonomie. Seul le deuxième passage réussi compte dans les 20 validations. L’objectif, les instruments, les panneaux et le signal de freinage d’urgence restent disponibles. Les suggestions de commande et la pause pédagogique de l’embrayage disparaissent. Ouvrir l’aide, les consignes ou le tutoriel repasse en conduite assistée. Tu peux recommencer l’épreuve autonome après un échec.
 
 Sur la même adresse et le même navigateur, les leçons déjà réussies en V10 donnent directement accès à l’épreuve autonome. La sauvegarde dépend du stockage local du navigateur. Les adresses de GitHub Pages et du domaine personnel, HTTP et HTTPS, ainsi que l’édition hors ligne ont des sauvegardes distinctes. En mode fichier, la persistance dépend du navigateur et du chemin du fichier.
 
