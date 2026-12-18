@@ -1,4 +1,5 @@
 import {realPlaces,guide,geoTick} from './geo.js'
+import {parked} from './parking.js'
 // Plan de jeu à échelle réduite. Axe local -Z vers l’ouest, +X vers le nord.
 const PI=Math.PI, {sin,cos,hypot}=Math
 const clip=(v,l=0,h=1)=>Math.max(l,Math.min(v,h))
@@ -80,7 +81,11 @@ export function probe(c){
  return {road,near,against,forward:f>0}
 }
 export function cityTick(c,dt){
- if(c.real)return geoTick(c,dt)
+ if(c.real){
+  geoTick(c,dt)
+  if(dt&&parked(c.x,c.z,c.a,c.car.length||4.3))c.bump('Choc contre une voiture garée. Garde plus de distance latérale.')
+  return
+ }
  const r=locate(c.x,c.z);c.s=r.s;c.d=r.d;c.street=r
  const dx=sin(c.a),dz=-cos(c.a)
  let off=!r.inside

@@ -1,4 +1,5 @@
 import {visualGuide} from './guide.js'
+import {vehicleIntro} from './intro.js'
 import {symbolIndex} from './symbols.js'
 import {notes} from './notes.js'
 import {outline,covered,percentage,framework} from './curriculum.js'
@@ -55,7 +56,7 @@ export function mountTheory({drive,driving}){
  const errors=()=>bank.filter(q=>log[q.id]?.ok===false)
  const learned=items=>items.filter(q=>log[q.id]?.ok).length
  const count=()=>program.filter(complete).length
- const course=classroom({t,locale,btn,shell,eyebrow,title,msg,meter,two,badge,legacy:()=>overview()})
+ const course=classroom({t,locale,btn,shell,eyebrow,title,msg,meter,two,badge,legacy:()=>overview(),intro:()=>intro.entry()})
  const refresh=()=>{
   $('learnCount').textContent=course.validated()+' / 14'
   $('count').textContent=driving.solo.size+' / 20'
@@ -89,6 +90,7 @@ export function mountTheory({drive,driving}){
  }
  const rooms=campus({t,locale,btn,shell,eyebrow,link,title,msg:s=>msg(s),meter})
  const guide=visualGuide({state,save,t,locale,btn,shell,eyebrow,source,link,overview,lesson:n=>lesson(program[n-1])})
+ const intro=vehicleIntro({state,save,t,btn,shell,eyebrow,overview:()=>course.home(),locale})
  function context(c,m){
   const symbol=symbolIndex.get(c.scene)
   if(!symbol||!(m.id===2||m.id===14))return ''

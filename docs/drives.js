@@ -101,6 +101,7 @@ export function drive(c,dt,look,t,fail){
   if(c.acc< -4.6&&v>8){if(!m.braked){m.braked=true;fault('Freinage brusque')}}else if(c.acc> -2)m.braked=false
   if(c.jolts>m.jolts){m.jolts=c.jolts;fault('À-coup à l’embrayage')}
  }
+ if(c.weather>=2&&c.lamps===3&&Math.abs(c.v)>2&&!m.dark){m.dark=true;fault('Feux éteints alors que la visibilité baisse (L)')}
  if(R.eco){
   m.high=c.rpm>2500&&c.clutch<.2&&c.gear>0?m.high+dt:0
   if(m.high>1.5&&!m.revving){m.revving=true;fault('Régime trop élevé')}else if(m.high===0)m.revving=false

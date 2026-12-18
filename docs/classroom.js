@@ -2,7 +2,7 @@ import {chapters,items,byId,answerKey,isRight,remember,known,solid,share,dueNow,
 import {picture} from './junction.js'
 import {symbolIndex} from './symbols.js'
 
-export function classroom({t,locale,btn,shell,eyebrow,title,msg,meter,two,badge,legacy}){
+export function classroom({t,locale,btn,shell,eyebrow,title,msg,meter,two,badge,legacy,intro}){
  const key='db-kurs-v1'
  let data={},quiz=null
  try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
@@ -34,7 +34,7 @@ export function classroom({t,locale,btn,shell,eyebrow,title,msg,meter,two,badge,
    '<div class="eduStat">'+eyebrow(z.ok?t('Prêt pour l’examen|Ready for the test|Prüfungsreif'):t('Préparation à l’examen|Test readiness|Prüfungsreife'))+'<strong>'+pct(z.r.known)+'</strong>'+meter(z.r.known,1)+
    '<p>'+items.filter(q=>known(log,q)).length+' / '+items.length+' '+t('questions réussies|questions answered right|Fragen richtig')+' · '+pct(z.r.solid)+' '+t('maîtrisées|mastered|sicher')+'</p></div></div>'+
    title(t('Critères de préparation|Readiness criteria|Kriterien der Prüfungsreife'))+z.html+
-   '<div class="catalogue">'+chapters.map(card).join('')+'</div>'+
+   '<div class="beginners single">'+intro()+'</div><div class="catalogue">'+chapters.map(card).join('')+'</div>'+
    '<div class="eduBtns">'+btn(t('Cas pratiques illustrés (28 fiches)|Illustrated practice cases (28 sheets)|Illustrierte Praxisfälle (28 Blätter)')+' →',legacy)+'</div>')
  }
  function card(c){

@@ -212,7 +212,7 @@ function live(c,p,disks,rpm,speed,g,blink,parked,stall){
  if(parked)txt(c,'(P)',-49,-193,15,'#ff453d')
  if(stall)txt(c,'!',49,-193,18,'#ff6844')
  for(const d of [-1,1]){
-  c.save();c.translate(88*d,-197);c.scale(d,1);path(c,'M-9 -3 L0 -3 L0 -8 L10 0 L0 8 L0 3 L-9 3 Z',blink===d?'#58ff99':'#384143');c.restore()
+  c.save();c.translate(88*d,-197);c.scale(d,1);path(c,'M-9 -3 L0 -3 L0 -8 L10 0 L0 8 L0 3 L-9 3 Z',blink===d||blink===2?'#58ff99':'#384143');c.restore()
  }
 }
 export function previewCabin(canvas,p){
@@ -296,7 +296,7 @@ export function instruments(canvas,steer,main){
  document.fonts.ready.then(setup)
  return function draw(s,mode){
   if(w!==innerWidth||h!==innerHeight||s.car!==profile){profile=s.car;setup()}
-  const speed=Math.round(Math.abs(s.v)*3.6),g=s.gear===-1?'R':s.gear||'N',blink=s.blink&&s.time%.8<.42?s.blink:0
+  const speed=Math.round(Math.abs(s.v)*3.6),g=s.gear===-1?'R':s.gear||'N',blink=(s.hazard||s.blink)&&s.time%.8<.42?(s.hazard?2:s.blink):0
   if(wheel){if(!mode)wheel.draw(s)}else steer.style.transform='translate(-50%,-50%) perspective(1400px) rotateX(-9deg) rotate('+s.steer*460+'deg)'
   const state=[mode,Math.round(s.rpm/10),speed,blink,g,s.hand,s.run,s.ignition,!!s.crank,s.stall].join()
   if(state===last)return

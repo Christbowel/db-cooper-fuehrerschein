@@ -19,6 +19,9 @@ export class Engine{
   src.connect(band);band.connect(rain);rain.gain.value=0;rain.connect(out)
   const tone=this.traffic=ctx.createOscillator(),level=this.passing=ctx.createGain()
   tone.type='triangle';level.gain.value=0;tone.connect(level);level.connect(out);tone.start()
+  const horn=this.horn=ctx.createGain(),shape=ctx.createBiquadFilter()
+  shape.type='lowpass';shape.frequency.value=1900;horn.gain.value=0;shape.connect(horn);horn.connect(out)
+  for(const hz of [415,523]){const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.connect(shape);o.start()}
  }
  beep(hz=750,d=.06,v=.13,type='sine',end=hz){
   const c=this.ctx;if(!c||!this.enabled)return
@@ -47,6 +50,7 @@ export class Engine{
   this.osc.forEach((v,i)=>v.frequency.setTargetAtTime(Math.max(8,(c.rpm+Math.sin(c.time*35)*8)*[1,c.car.cyl*.5,c.car.cyl,c.car.cyl*1.5,c.car.cyl*2,11,13][i]/60),t,.021))
   this.filter.frequency.setTargetAtTime((c.crank?630:135)+c.car.cyl*25+c.rpm*.103+c.gas*430,t,.05)
   this.motor.gain.setTargetAtTime(c.run?.18+c.gas*.24:c.crank?.31+.08*Math.sin(c.time*60):0,t,.051)
+  this.horn.gain.setTargetAtTime(c.horn&&!paused?.11:0,t,.012)
   this.rain.gain.setTargetAtTime(c.weather===2?.095+.001*Math.abs(c.v):0,t,.19)
   let vol=0,pitch=80
   if(c.flow)for(let other of c.flow.cars){

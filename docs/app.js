@@ -36,6 +36,10 @@ const icons={
  parking:'<circle cx="12" cy="12" r="7"/><path d="M4.2 4.7a11 11 0 000 14.6M19.8 4.7a11 11 0 010 14.6M10.5 15.5v-7H13a2.1 2.1 0 010 4.2h-2.5"/>',
  power:'<path d="M12 2.5v10M6.5 5.2a9 9 0 1011 0"/>',
  blink:'<path d="M3 12l8-7v4h10v6H11v4z" fill="currentColor" stroke-width="1"/>',
+ beam:'<path d="M10 6c-3.5 0-5 2.7-5 6s1.5 6 5 6c1.4 0 2-1 2-6s-.6-6-2-6z"/><path d="M15 8h6M15 12h6M15 16h6"/>',
+ hazard:'<path d="M12 4l9 15H3z"/><path d="M12 9.5l4.2 7H7.8z"/>',
+ horn:'<path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9a4 4 0 010 6"/>',
+ wiper:'<path d="M3.5 17a10 10 0 0117 0"/><path d="M12 17l5-8"/>',
  left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',
 }
 const icon=id=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[id]+'</svg>'
@@ -83,6 +87,10 @@ function motor(){
 }
 function brake(){c.park();sound.beep(244,.12,.17,'triangle',70)}
 function blink(dir){c.blink=c.blink===dir?0:dir;c.turn=0}
+function hazard(){c.hazard=!c.hazard;note(c.hazard?'Feux de détresse allumés':'Feux de détresse éteints',1.2)}
+function beams(){c.lamps=((c.lamps||0)+1)%4;note(['Feux automatiques','Feux de croisement','Feux de route','Feux éteints'][c.lamps],1.4)}
+function wipe(){c.wiper=((c.wiper||0)+1)%3;note(['Essuie-glaces automatiques','Essuie-glaces en marche','Essuie-glaces arrêtés'][c.wiper],1.4)}
+function honk(on){c.horn=on}
 function setMode(m){mode=m;$('game').dataset.mode=m}
 function camera(){
  reverseAuto=false;setMode((mode+1)%4)
@@ -376,7 +384,7 @@ function end(){
 function help(){
  assist()
  helping=true
- const rows=[['G','Garage'],['W / X','Regard à gauche / à droite'],['M','Mettre ou couper le contact'],['E','Pédale d’embrayage (maintenir)'],['B','Actionner le démarreur'],['1 à 6 · N · R','Rapport · point mort · marche arrière'],['Espace','Frein de stationnement (frein à main)'],['Z ou ↑','Pédale d’accélérateur'],['S ou ↓','Pédale de frein'],['Q / D · ← / →','Volant · braquer à gauche / à droite'],['A / F','Clignotants gauche / droit'],['C','Changer de caméra'],['Maj','Accélérer à fond / embrayer vite'],['Ctrl','Relâcher très lentement'],['T · Échap','Recommencer · pause']]
+ const rows=[['G','Garage'],['W / X','Regard à gauche / à droite'],['M','Mettre ou couper le contact'],['E','Pédale d’embrayage (maintenir)'],['B','Actionner le démarreur'],['1 à 6 · N · R','Rapport · point mort · marche arrière'],['Espace','Frein de stationnement (frein à main)'],['Z ou ↑','Pédale d’accélérateur'],['S ou ↓','Pédale de frein'],['Q / D · ← / →','Volant · braquer à gauche / à droite'],['A / F','Clignotants gauche / droit'],['V','Feux de détresse'],['L','Feux : automatiques, croisement, route, éteints'],['K','Klaxon (maintenir)'],['P','Essuie-glaces : automatiques, marche, arrêt'],['C','Changer de caméra'],['Maj','Accélérer à fond / embrayer vite'],['Ctrl','Relâcher très lentement'],['T · Échap','Recommencer · pause']]
  let list=rows.map(([key,label])=>'<div class="row">'+label+short(key)+'</div>').join('')
  dialog('Commandes','<p><b>Contact</b> allume le combiné d’instruments. Enfonce l’embrayage à fond et touche <b>Démarreur</b>. Garde l’embrayage enfoncé jusqu’au ralenti. À l’arrêt, touche de nouveau <b>Contact</b> pour couper le moteur.</p><p>Au toucher, appuie une fois sur l’embrayage pour le garder enfoncé, puis une seconde fois pour le relâcher progressivement. Tu peux aussi faire glisser le doigt sur chaque pédale pour régler sa pression.</p><p>Le repère jaune indique le point de patinage. Tourne le volant en le faisant glisser ou utilise les deux boutons de direction.</p>'+list+'<p class="note">Sur ce circuit fictif, les vitesses de rotation et les distances sont indicatives. Ce jeu ne remplace ni les sensations des pédales ni les cours avec un enseignant de la conduite.</p><p class="note">D.B. Cooper Führerschein · Created by Christ Bowel · Three.js · Ciels de jour et de pluie par Poly Haven (CC0) · Routes créées dans Blender · Barlow.</p>',[
   ['Reprendre',resume],...(c.lesson?[['Revoir le tutoriel',()=>lesson(c.lesson,0,true)]]:[]),['Recommencer',()=>reset()],['Choisir une leçon',menu],
@@ -384,8 +392,9 @@ function help(){
  ])
 }
 modal.oncancel=e=>{e.preventDefault();if(closeGarage)return closeGarage();if(home||!c.done&&!c.error)resume()}
-for(let [id,fn] of Object.entries({study:menu,roam,showroom:garage,currentAuto:garage,about,garage,navmap:()=>mapView(true),exercises:menu,help,reset:()=>reset(),pause,camera,audio,contact,motor,parking:brake,blinkL:()=>blink(-1),blinkR:()=>blink(1)}))add(id,fn)
-const commands={g:garage,m:contact,b:motor,' ':brake,n:()=>shift(0),r:()=>shift(-1),a:()=>blink(-1),f:()=>blink(1),c:camera,t:()=>reset(),h:help,escape:pause,u:audio}
+for(let [id,fn] of Object.entries({study:menu,roam,showroom:garage,currentAuto:garage,about,garage,navmap:()=>mapView(true),exercises:menu,help,reset:()=>reset(),pause,camera,audio,contact,motor,parking:brake,blinkL:()=>blink(-1),blinkR:()=>blink(1),lamps:beams,hazard,wiper:wipe}))add(id,fn)
+{const h=$('horn');h.onpointerdown=e=>{e.preventDefault();honk(true)};h.onpointerup=h.onpointerleave=h.onpointercancel=()=>honk(false)}
+const commands={g:garage,m:contact,b:motor,' ':brake,n:()=>shift(0),r:()=>shift(-1),a:()=>blink(-1),f:()=>blink(1),l:beams,v:hazard,p:wipe,k:()=>honk(true),c:camera,t:()=>reset(),h:help,escape:pause,u:audio}
 window.addEventListener('keydown',e=>{
  if(paused){if(tutorialKey)tutorialKey(e);return}
  if(e.metaKey||e.altKey||e.ctrlKey&&e.key!=='Control')return
@@ -399,7 +408,7 @@ window.addEventListener('keydown',e=>{
  if(commands[k])commands[k]()
  else if(/^[0-6]$/.test(k))shift(+k)
 })
-window.addEventListener('keyup',e=>keys.delete(keyOf(e)))
+window.addEventListener('keyup',e=>{const k=keyOf(e);keys.delete(k);if(k==='k')honk(false)})
 window.addEventListener('pointerdown',()=>sound.init(),{passive:true})
 function bind(el,down,move,release){
  let pointer=null
@@ -547,8 +556,11 @@ function hud(){
  $('motor').setAttribute('aria-pressed',String(!!c.crank))
  $('parking').title=tr(c.hand?'Desserrer le frein à main':'Serrer le frein à main')
  $('parking').setAttribute('aria-pressed',String(c.hand))
- $('blinkL').classList.toggle('on',c.blink<0);$('blinkR').classList.toggle('on',c.blink>0)
- const blink=c.blink!==0&&c.time%.8<.42
+ $('blinkL').classList.toggle('on',c.blink<0||!!c.hazard);$('blinkR').classList.toggle('on',c.blink>0||!!c.hazard)
+ $('hazard').classList.toggle('on',!!c.hazard);$('horn').classList.toggle('on',!!c.horn)
+ $('lamps').classList.toggle('on',c.lamps===1||c.lamps===2);$('lamps').classList.toggle('high',c.lamps===2);$('lamps').classList.toggle('off',c.lamps===3)
+ $('wiper').classList.toggle('on',c.wiper===1);$('wiper').classList.toggle('off',c.wiper===2)
+ const blink=(c.blink!==0||c.hazard)&&c.time%.8<.42
  if(blink&&!lastBlink)sound.beep(990,.048,.12)
  lastBlink=blink
  let message=c.independent?(c.lesson===8&&c.m.alert?'●  !  ●':''):c.lesson===8&&c.m.alert?'FREINE ET DÉBRAYE !':c.wt>0?c.warn:issue(c)

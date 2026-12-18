@@ -4,14 +4,14 @@ export const skies=['azur.jpg','ambre.png','pluie.jpg','blau.jpg']
 export const moods=['Jour','Heure dorée','Pluie','Heure bleue']
 export function atmosphere(canvas){
  const g=canvas.getContext('2d')
- let w,h,kind=-1,lastTick=-100,past=0,drops=[],smears
+ let w,h,kind=-1,lastTick=-100,past=0,drops=[],smears,period=2.85,dry=false
  function line(x1,y1,x2,y2,tone,r){
   g.beginPath();g.strokeStyle=tone;g.lineWidth=r;g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()
  }
  function sweep(t,draw){
-  const u=t%2.85
-  if(u>1.82)return
-  const p=.5-.5*cos(2*PI*u/1.82),s=h*.64
+  const u=t%period,stroke=min(1.82,period*.64)
+  if(u>stroke)return
+  const p=.5-.5*cos(2*PI*u/stroke),s=h*.64
   for(let j=0;j<2;j++){
    const x=w*(j?.94:.58),y=s+h*.087,angle=PI+.105+1.24*p
    const radius=min(.48*w,.645*h)*(j?.92:1)
@@ -57,7 +57,12 @@ export function atmosphere(canvas){
  return function paint(c,mode,look,sun){
   let t=c.time
   if(w!==innerWidth||h!==innerHeight||kind!==(c.weather||0)||t<past){resize(c);lastTick=-1}
-  if(!kind||kind===3)return
+  period=c.wiper===1?1.45:2.85
+  if(!kind||kind===3){
+   if(c.wiper===1&&mode===0){if(t-lastTick<.025)return;lastTick=t;g.clearRect(0,0,w,h);sweep(t,true);dry=true}
+   else if(dry){g.clearRect(0,0,w,h);dry=false}
+   return
+  }
   if(t>lastTick&&t-lastTick<.025)return
   lastTick=t
   const dt=min(.08,max(0,t-past));past=t
@@ -88,7 +93,7 @@ export function atmosphere(canvas){
   }
   g.stroke()
   if(mode===0){
-   sweep(t,false)
+   if(c.wiper!==2)sweep(t,false)
    for(let d of drops){
     if(d.cleared>0&&t-d.cleared<.49)continue
     if(d.cleared>0){seed(d);continue}
@@ -97,7 +102,7 @@ export function atmosphere(canvas){
     const s=d.size
     g.drawImage(smears,d.x-s,d.y-s,s*2,s*2.35)
    }
-   sweep(t,true)
+   if(c.wiper!==2)sweep(t,true)
   }
   g.restore()
  }

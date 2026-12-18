@@ -176,3 +176,14 @@ dialog,dialog *{touch-action:pan-y}
 }
 @media(max-height:710px) and (max-aspect-ratio:112/100){#rear{top:128px;width:33vw}#coach{padding:8px 10px}#advice{font-size:14px}}
 @media(pointer:coarse){#advice kbd{font-size:12px;height:18px;min-width:18px;padding:0 3px}}
+#blinkers button{display:flex;align-items:center;justify-content:center;gap:6px}
+#blinkers kbd,#switches kbd{font-size:11px;min-width:16px;height:16px;padding:0 3px;border-radius:4px}
+#switches{position:fixed;right:var(--edge);top:50%;transform:translateY(-42%);display:flex;flex-direction:column;gap:7px}
+#switches button{width:50px;height:46px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#c9d0d9}
+#switches svg{width:20px;height:20px}
+#switches button:hover{background:#242934}
+#lamps.on{color:var(--green)}#lamps.high{color:#5fb2ff}#lamps.off,#wiper.off{color:#6c7480}
+#hazard.on{color:var(--red);background:#3a1614;animation:glow .8s step-start infinite}
+#horn.on{color:var(--accent)}#wiper.on{color:#7fd8ff}
+@media(max-height:600px){#switches{gap:4px}#switches button{width:40px;height:36px}#switches kbd{display:none}}
+@media(pointer:coarse){#blinkers kbd,#switches kbd{display:none}}

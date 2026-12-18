@@ -13,6 +13,7 @@ import {nearest,streets,paths,sample,lamps,lightColor} from './geo.js'
 import {Batch,mesh,mat,raw,plane,cube,post,basic} from './world.js'
 import {board} from './city3.js'
 import {sign,textures} from './art.js'
+import {posts,plates,signAtlas,backOf} from './signs.js'
 const {cos,sin,PI,hypot,floor,max,min,round}=Math
 export const turnSigns=[
  [445,'Kasinostraße|↰  Rheinstraße'],[645,'Rheinstraße  ↱|A 5   Frankfurt'],
@@ -39,6 +40,7 @@ export function actual(scene,radius=451){
  const asphalt=mat(bitmap('bitume.jpg',true),false,true)
  asphalt.userData.street=true
  const tx=textures(),sidewalk=mat(tx.paving,false,true)
+ const atlas=signAtlas(T)
  const historic=mat(bitmap('heritage.webp'),false,true)
  historic.vertexColors=true
  landscape(group,bitmap)
@@ -51,7 +53,7 @@ export function actual(scene,radius=451){
  const bins=new Map,wards=new Map
  function add(x,z,type,it){
   const u=floor(x/142),v=floor(z/142),k=u*10000+v
-  if(!bins.has(k))bins.set(k,{k,x:u*142+71,z:v*142+71,architecture:[],special:[],marks:[],roads:[],houses:[],plants:[],items:[],rail:[],parks:[],used:0})
+  if(!bins.has(k))bins.set(k,{k,x:u*142+71,z:v*142+71,architecture:[],special:[],marks:[],roads:[],houses:[],plants:[],items:[],rail:[],parks:[],signs:[],used:0})
   if(type)bins.get(k)[type].push(it)
  }
  for(let [x,z,id,yaw] of locals)add(x,z,'items',[x,z,id+7,yaw])
@@ -63,6 +65,8 @@ export function actual(scene,radius=451){
  for(let b of town.blocks)add(...b[3][0],'houses',b)
  for(let t of [...streetTrees,...avenues,...motorwayTrees])add(t[0],t[1],'plants',t)
  for(let t of town.green)add(...t[0],'parks',t)
+ for(const p of posts)add(p.x,p.z,'signs',p)
+ for(const p of plates)add(p.x,p.z,'signs',p)
  for(let track of town.tracks)for(let j=1;j<track.length;j++)add(...track[j-1],'rail',[track[j-1],track[j]])
  for(const o of buildings){
   if(o.h<7||o.k>=9||o.z< -2200)continue
@@ -287,6 +291,39 @@ export function actual(scene,radius=451){
    if(!nearest(x,z).inside)figure(b,x,z,Math.floor(t.z)%6,t.a+.2)
    const bx=x+3.45*t.dx,bz=z+3.45*t.dz
    if(!nearest(bx,bz).inside)furniture(b,0,bx,bz,t.a+Math.PI*.5)
+  }
+  for(const p of bin.signs){
+   const {x,z,a}=p,dx=sin(a),dz=-cos(a),rx=cos(a),rz=sin(a)
+   const base=ground(x,z)
+   const face=(cx,cy,cz,ux,uz,w,h,[u0,v0,u1,v1])=>{
+    const q=pack(atlas.material),n=q.p.length/3
+    q.p.push(cx-ux*w,base+cy-h,cz-uz*w,cx+ux*w,base+cy-h,cz+uz*w,cx-ux*w,base+cy+h,cz-uz*w,cx+ux*w,base+cy+h,cz+uz*w)
+    q.uv.push(u0,v0,u1,v0,u0,v1,u1,v1);q.co.push(...Array(12).fill(1))
+    q.i.push(n,n+1,n+2,n+2,n+1,n+3)
+   }
+   if(p.name){
+    b.add(post,x,1.4,z,.1,2.8,.1,0x5d6266)
+    const uv=atlas.plate(p.name)
+    face(x+rx*.03,2.72,z+rz*.03,dx,dz,.56,.088,uv)
+    face(x-rx*.03,2.72,z-rz*.03,-dx,-dz,.56,.088,uv)
+    continue
+   }
+   if(p.flat){
+    b.add(post,x,1.2,z,.1,2.4,.1,0x5d6266)
+    face(x+rx*.03,2.2,z+rz*.03,dx,dz,.5,.5,atlas.cell('oneRight'))
+    face(x-rx*.03,2.2,z-rz*.03,-dx,-dz,.5,.5,atlas.cell('oneLeft'))
+    continue
+   }
+   let y=2.05
+   const size={yield:.5,stop:.42,priority:.4,zone:.52}
+   const top=y+p.list.reduce((t,k)=>t+2*(size[k]||.36),0)
+   b.add(post,x+dx*.06,top/2,z+dz*.06,.1,top,.1,0x5d6266)
+   for(const k of p.list){
+    const r=size[k]||.36
+    face(x,y+r,z,rx,rz,r,r,atlas.cell(k))
+    face(x+dx*.025,y+r,z+dz*.025,-rx,-rz,r,r,atlas.cell(backOf(k)))
+    y+=2*r
+   }
   }
   for(let [x,z,id,yaw] of bin.items){
    if(id===6){
