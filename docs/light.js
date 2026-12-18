@@ -19,14 +19,16 @@ export function lighting(renderer,scene,camera,ambient,sun){
  const beam=new T.SpotLight(0xffefd7,0,45,.48,.69,1.66)
  beam.visible=false;scene.add(beam,beam.target)
  function headlights(c){
-  const wet=c.weather>=2,dx=Math.sin(c.a),dz=-Math.cos(c.a)
+  const wet=c.lamps===3?false:c.lamps===1||c.lamps===2||c.weather>=2,dx=Math.sin(c.a),dz=-Math.cos(c.a)
   beam.visible=wet&&!renderer.software
   if(!wet)return
+  const high=c.lamps===2
+  beam.distance=high?110:45;beam.angle=high?.6:.48
   const y=c.real?ground(c.x,c.z):0
   const slope=c.real?gradient(c.x,c.z,c.a,5):0
   beam.position.set(c.x+dx*2.15,y+.77+2.15*slope,c.z+dz*2.15)
   beam.target.position.set(c.x+dx*15,y+15*slope-.42,c.z+dz*15)
-  beam.intensity=c.run||c.ignition?152:0
+  beam.intensity=c.run||c.ignition?(high?330:152):0
   vehicle.value.set(c.x,c.z,dx,dz)
   tail.value.set(c.car.length*.52,c.brake>.03||c.hand?1:.22,c.weather===3?1:0)
  }

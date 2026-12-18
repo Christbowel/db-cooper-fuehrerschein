@@ -3,7 +3,7 @@
 const byCode={
  KeyW:'z',KeyA:'q',KeyS:'s',KeyD:'d',KeyQ:'a',KeyZ:'w',KeyX:'x',KeyF:'f',
  KeyE:'e',KeyB:'b',KeyM:'m',Semicolon:'m',KeyN:'n',KeyR:'r',KeyG:'g',KeyU:'u',
- KeyC:'c',KeyH:'h',KeyT:'t',Space:' ',Escape:'escape',
+ KeyC:'c',KeyH:'h',KeyL:'l',KeyK:'k',KeyV:'v',KeyP:'p',KeyT:'t',Space:' ',Escape:'escape',
  ArrowUp:'arrowup',ArrowDown:'arrowdown',ArrowLeft:'arrowleft',ArrowRight:'arrowright',
  ControlLeft:'control',ControlRight:'control',ShiftLeft:'shift',ShiftRight:'shift'
 }

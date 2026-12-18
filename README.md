@@ -1,6 +1,6 @@
 # D.B. Cooper Führerschein
 
-Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 13 comprend 15 leçons, 53 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
+Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 14 comprend 42 leçons, 164 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
 
 **[Publier sur GitHub Pages avec ton sous-domaine IONOS](PUBLICATION.md)**
 
@@ -14,13 +14,27 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Ouvre [le simulateur](http://127.0.0.1:8000/) dans un navigateur récent. Utilise le mode paysage sur téléphone pour profiter des rétroviseurs latéraux.
 
+## Nouveautés de la V14
+
+Dans **Learn die Theorie → Parcours**, la théorie est organisée en 3 parcours et 11 rooms. Chaque room commence par un syllabus (objectifs, lectures, vocabulaire allemand), puis propose des tâches à réponse libre. Une réponse juste rapporte des points, un indice divise le gain par deux. Chaque room se termine par une étude de cas : écris ton analyse avant de lire celle du moniteur. L'**Appel à froid** pose 5 questions, avec 30 secondes pour chacune. Un certificat imprimable récapitule les rooms terminées.
+
+Les leçons 21 à 42 sont des parcours complets dans le vrai réseau de Darmstadt (96 km de rues) : de 0,8 à 9 km chacun, 74 km au total. Démarrage moteur coupé, départ du bord, guidage virage par virage, stationnement à l'arrivée. L'évaluation est continue : vitesse selon la rue, feux, sens interdit, clignotant à chaque virage, et selon la leçon contrôle avant de tourner, arrêts demandés, souplesse, régime moteur et distance de sécurité. Certaines leçons se font sous la pluie, à la tombée de la nuit, ou avec la carte seule. La dernière est un examen blanc de 9 km. Le pilote automatique des tests met 3 h 18 pour les 22 parcours, sans faute éliminatoire.
+
+Une sortie de route ne termine plus le trajet. La voiture est repoussée, un bruit de choc retentit et une faute est comptée. Trois chocs arrêtent un parcours noté. Un véhicule de la circulation qui se rabat sur toi n'est pas compté comme ta faute. Quinze culs-de-sac du modèle de Darmstadt sont raccordés à la rue voisine et les chaussées ont été recalculées dans Blender.
+
+Cinq leçons de perfectionnement s'ajoutent au circuit d'école : partir du bord, Stop en zone 30, s'arrêter au bord, distance de sécurité sur l'A5 et montée des rapports à bas régime.
+
+La minicarte montre les bâtiments, trottoirs, marquages, feux et noms de rues. À Darmstadt, elle dessine les toitures, parcs, arbres et voies ferrées du modèle. Sur la grande carte du circuit d'école, **Zoom sur le quartier** et **Voir toute la ville** alternent entre les deux échelles.
+
+Le quartier du circuit d'école a des trottoirs jusqu'aux façades, une place autour de la colonne au bout de la Rheinstraße, des carrefours en T fermés, des abribus, potelets et arceaux à vélo modélisés dans Blender (`engine/coachwork.py`).
+
 ## Nouveautés de la V13
 
 Dans **Conduite libre**, sélectionne **Darmstadt après la pluie**. Le jeu conserve le véhicule choisi et te place sur la Rheinstraße, côté Luisenplatz. Change de caméra avec C. Pour les autres points de départ, choisis **Heure bleue**. Les conditions humides réduisent l’adhérence. Les feux avant se déclenchent au contact dans ce mode.
 
 Les rues de Darmstadt conservent le relief et les volumes géographiques de la V12. Les profils de fenêtres, les balcons, les roues et les détails de voirie viennent de Blender. Les types de façade, la lumière et les matériaux sont des interprétations. La maquette ne reproduit pas toutes les façades réelles et ne contient aucune image Google Earth. Le niveau de détail varie avec la distance. WebGL utilise les reflets planaires sur chaussée humide à Darmstadt. Le moteur de secours WebAssembly utilise les pixels visibles à l’écran et peut réduire sa résolution pendant le trajet.
 
-Dans **Learn die Theorie**, ouvre **Apprendre les panneaux** ou **Reconnaître les voyants**. Cherche un nom dans les trois langues, par exemple « céder », « Vorfahrt » ou « give way », puis lis les fiches et essaie le quiz visuel. La lecture audio allemande dépend du navigateur et des voix installées. L’avancement des fiches est conservé séparément de celui des examens et des 15 leçons.
+Dans **Learn die Theorie**, ouvre **Apprendre les panneaux** ou **Reconnaître les voyants**. Cherche un nom dans les trois langues, par exemple « céder », « Vorfahrt » ou « give way », puis lis les fiches et essaie le quiz visuel. La lecture audio allemande dépend du navigateur et des voix installées. L’avancement des fiches est conservé séparément de celui des examens et des leçons.
 
 Les 46 panneaux et 18 témoins sont des illustrations pédagogiques locales. Les liens externes permettent de comparer des exemples. Les résultats Google Images peuvent changer et ne font pas autorité. Pour ton véhicule, suis sa notice. Les symboles, couleurs et consignes peuvent varier selon le modèle.
 
@@ -32,9 +46,11 @@ Ouvre **Learn die Theorie → Programme du permis B**. Les filtres séparent le 
 
 ## Apprendre la théorie du permis B
 
-**Learn die Theorie** propose 28 modules. Chaque cours présente une règle, une décision à prendre et des exemples illustrés. Explique ton choix à voix haute avant de répondre, puis compare ton raisonnement à la correction. Les fiches donnent aussi le vocabulaire allemand. Réussis chaque cas du module et ses deux ou trois questions de synthèse pour le valider. Les séries supplémentaires de dix exercices privilégient ceux qui restent à réussir.
+**Learn die Theorie → Cours** suit le programme officiel en 14 leçons (aptitude, facteur humain, permis et points, routes, priorités, panneaux, usagers vulnérables, vitesse et distances, dépassement, arrêt et panne, éclairage et accident, aides à la conduite, technique, physique et remorque). Chaque leçon donne ses objectifs, un cours par section, les points clés à retenir, une vérification par section et un test final.
 
-Les 1 500 exercices utilisent 215 cas de base, des combinaisons de propositions, la reconnaissance de panneaux, des calculs de distance et de masses. Les traductions ne sont pas comptées comme des exercices supplémentaires. Il s’agit d’un entraînement indépendant. Le jeu ne reproduit pas tout le catalogue d’examen, ses vidéos ou une proportion certifiée du programme. Certains schémas sont communs à plusieurs situations. Appuie-toi sur les précisions de l’énoncé.
+Le cours contient 377 questions rédigées et 200 questions générées : 120 carrefours dessinés (priorité à droite, panneaux 205, 206, 301, 306, tourne-à-gauche), 50 calculs de distance d'arrêt et 30 cas de remorque. Chaque question porte la référence du sous-chapitre du catalogue officiel qu'elle travaille. Les textes sont originaux, pas ceux du catalogue.
+
+La maîtrise est mesurée, pas seulement la lecture. Une question ratée revient après 10 minutes, une question réussie après 1, 3, 7, 16 puis 35 jours. Elle est acquise à partir du troisième palier. Tu es prêt quand chaque leçon est maîtrisée à 90 %, 80 % des questions sont acquises et les 5 derniers examens blancs sont réussis.
 
 **Theorieprüfung** tire 20 questions générales et 10 de spécialité B pour 110 points. La classification et les poids individuels sont propres à ce simulateur. Une réponse partielle ou manquante coûte tous les points de la question. Un total supérieur à 10 points de faute ou deux erreurs à 5 points entraînent l’échec. Tu peux reprendre un examen interrompu et consulter le corrigé après la remise de la copie.
 
@@ -51,7 +67,7 @@ Les cours fonctionnent localement. Les liens externes nécessitent Internet. Les
 
 ## Valider une leçon de conduite
 
-Termine le parcours assisté, puis recommence depuis le début en autonomie. Seul le deuxième passage réussi compte dans les 15 validations. L’objectif, les instruments, les panneaux et le signal de freinage d’urgence restent disponibles. Les suggestions de commande et la pause pédagogique de l’embrayage disparaissent. Ouvrir l’aide, les consignes ou le tutoriel repasse en conduite assistée. Tu peux recommencer l’épreuve autonome après un échec.
+Termine le parcours assisté, puis recommence depuis le début en autonomie. Seul le deuxième passage réussi compte dans les 20 validations. L’objectif, les instruments, les panneaux et le signal de freinage d’urgence restent disponibles. Les suggestions de commande et la pause pédagogique de l’embrayage disparaissent. Ouvrir l’aide, les consignes ou le tutoriel repasse en conduite assistée. Tu peux recommencer l’épreuve autonome après un échec.
 
 Sur la même adresse et le même navigateur, les leçons déjà réussies en V10 donnent directement accès à l’épreuve autonome. La sauvegarde dépend du stockage local du navigateur. Les adresses de GitHub Pages et du domaine personnel, HTTP et HTTPS, ainsi que l’édition hors ligne ont des sauvegardes distinctes. En mode fichier, la persistance dépend du navigateur et du chemin du fichier.
 

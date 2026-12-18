@@ -1,10 +1,10 @@
 import {pavementLoader} from './pavement.js'
 import {streetlights} from './avenue.js'
-import {furniture,figure,deciduous} from './coachwork.js'
+import {furniture,figure,deciduous,prop,bike,read} from './coachwork.js'
 import * as T from './three.js'
 import {Batch,mat,mesh,raw,plane,cube,post,roof,basic} from './world.js'
 import {rand,pick,tex,textures,sign} from './art.js'
-import {axis,cols,rows,lanes,controls,phase,end} from './stadt.js'
+import {axis,cols,rows,lanes,controls,phase,end,walk,skipRow,skipCol,backs} from './stadt.js'
 const {cos,sin,PI}=Math
 function building(i){
  const t=new T.TextureLoader().load('./wallsA.webp')
@@ -39,7 +39,7 @@ export function city3(scene){
  const lampM=['#fe2410','#ffb013','#0ef36a','#191d22'].map(color=>new T.MeshBasicMaterial({color}))
  const bulb=new T.CircleGeometry(.114,12)
  const white=0xfff9eb,metal=0xa9b1b1
- const ground=mesh(group,new T.PlaneGeometry(5500,5500),new T.MeshLambertMaterial({color:0x70834a}),false);ground.rotation.x=-PI/2;ground.position.y=-.09
+ const ground=mesh(group,new T.PlaneGeometry(5500,5500),new T.MeshLambertMaterial({color:0x70834a,polygonOffset:true,polygonOffsetFactor:4,polygonOffsetUnits:16}),false);ground.rotation.x=-PI/2;ground.position.y=-.09
  function pole(x,z,H=6){
   b.add(post,x,H/2,z,.135,H,.135,0x596068)
   b.add(cube,x,H,z,.43,.16,.68,0x394147)
@@ -57,6 +57,7 @@ export function city3(scene){
  function facade(x,z,w,h,ang,m){
   b.add(cube,x,h*.5,z,w,h,13,0xc0afa1,basic,-ang)
   for(let f of [-1,1])b.add(plane,x-6.53*sin(ang)*f,h*.5,z+6.53*cos(ang)*f,w,h,1,white,m,-ang+(f===1?0:PI))
+  for(let f of [-1,1])b.add(plane,x+cos(ang)*(w/2+.02)*f,h*.5,z+sin(ang)*(w/2+.02)*f,13,h,1,white,m,-ang+f*PI/2)
   b.add(cube,x,h,z,w+.36,.34,13.47,0xe3dbce,basic,-ang)
   b.add(roof,x,h+1.06,z,w+.6,2.4,13.7,pick([0x6a4840,0x4c4946,0x913f2b]),basic,-ang)
   b.add(cube,x+3,h+1.71,z,1.3,1.7,1.3,0x986652)
@@ -81,7 +82,7 @@ export function city3(scene){
  function paint(x,z,w,d,col=white){b.add(cube,x,.032,z,w,.012,d,col)}
  for(let i=0;i<4;i++){
   const z=-rows[i]
-  strip(-204,688,z-7.9,z+7.9,z-7.9,z+7.9,-.045,white,pavement,true)
+  strip(-204,688,z-walk,z+walk,z-walk,z+walk,-.045,white,pavement,true)
   for(let x=-197;x<480;x+=6)if(!cols.some(k=>Math.abs(k-x)<11)){
    for(const f of [-1,1]){
     if(x%18===-17)tree(x,z+f*6.2,6+rand()*2.2)
@@ -91,12 +92,12 @@ export function city3(scene){
   flush()
  }
  for(let x of [-200,240]){
-  strip(x-7.9,15.8,-514,104,-514,104,-.041,white,pavement,true)
+  strip(x-walk,2*walk,-514,104,-514,104,-.041,white,pavement,true)
  }
  for(let [i,x] of cols.entries()){
   for(let d of [-1,1]){
    for(let s=-78;s<533;s+=19.3){
-    if(rows.some(y=>Math.abs(s-y)<21)||x===480&&s>420||x===0&&d>0&&s>385&&s<490)continue
+    if(skipCol(x,d,s))continue
     facade(x+17*d,-s,19.1,13+Math.floor(rand()*3)*3,PI/2,pick(windows))
     if(s<465)tree(x+d*7,-s,6.4+rand()*3.6)
     const style=Math.abs(Math.floor(s*.82+x+d*11))
@@ -120,7 +121,7 @@ export function city3(scene){
  for(let j=0;j<4;j++)for(let d of [-1,1]){
   const z=-rows[j]+17*d
   for(let x=-174;x<470;x+=20){
-   if(cols.some(k=>Math.abs(k-x)<35)||j===3&&d===-1&&x>367)continue
+   if(skipRow(j,d,x))continue
    facade(x,z,19.93,12+rand()*7,0,pick(windows))
   }
   flush()
@@ -143,6 +144,28 @@ export function city3(scene){
    }
   }
  }
+ for(const [x,z,ang] of backs)facade(x,z,ang?19.1:19.93,10+Math.floor(rand()*3)*3,ang,pick(windows))
+ strip(-34,68,walk+100,166,walk+100,166,-.047,white,pavement,true)
+ for(let k=0;k<6;k++){const a=k*PI/3+PI/6;furniture(b,0,4+9.5*sin(a),134-9.5*cos(a),a+PI)}
+ for(const [x,z] of [[-28,118],[36,118],[-28,154],[36,154]])tree(x,z,7+rand()*2)
+ flush()
+ const items=mat(new T.TextureLoader().load('./urban.webp'),true,true)
+ items.map.colorSpace=T.SRGBColorSpace
+ const glass=new T.MeshLambertMaterial({transparent:true,opacity:.3,side:T.DoubleSide,depthWrite:false})
+ glass.cast=false
+ function shelter(x,z,yaw){
+  for(const [key,col,m] of [['shelterSteel',0x4b555b],['shelterRoof',0x38424a],['shelterBench',0x8c6a48],['shelterGlass',0xd5e6ec,glass]])b.add(read(key),x,.02,z,1,1,1,col,m,-yaw)
+  const ax=sin(yaw),az=-cos(yaw),rx=cos(yaw),rz=sin(yaw)
+  prop(b,x+ax*2.6+rx*2.7,z+az*2.6+rz*2.7,4,yaw,items)
+  prop(b,x-rx*2.5,z-rz*2.5,1,yaw,items)
+ }
+ for(const [x,z,yaw] of [[9.2,-201.85,-PI/2],[-9.2,-163.25,PI/2],[9.2,-415,-PI/2],[249.2,-356.25,-PI/2],[120,-100.8,0],[100,-119.2,PI],[-100,-300.8,0]])shelter(x,z,yaw)
+ for(const [x,z] of [[8.6,-128],[-8.6,-292],[231.4,-128],[130,-301.4],[-60,108.6],[8.6,60]])prop(b,x,z,2,0,items)
+ for(const [x,z,yaw] of [[-8.9,-140,0],[-8.9,-142.2,0],[8.9,52,0],[8.9,54.2,0],[250,-150,0]]){b.add(read('stand'),x,0,z,1,1,1,0x8b9396,undefined,-yaw);bike(b,x,z,yaw+PI/2)}
+ for(const {x,z,light} of controls)if(light)for(const sx of [-1,1])for(const sz of [-1,1])for(let i=0;i<3;i++){
+  for(const [u,v] of [[x+sx*5.9,z+sz*(12.5+i*1.7)],[x+sx*(12.5+i*1.7),z+sz*5.9]]){b.add(read('bollard'),u,0,v,1,1,1,0x383f44);b.add(read('bollardBand'),u,0,v,1,1,1,0xf2f2ee)}
+ }
+ flush()
  // The station, column and five-crested tower are landmark silhouettes.
  facade(21,-437,68,12,PI/2,windows[4])
  b.add(cube,13,8,-437,4,16,23,0xa25841)
@@ -167,7 +190,7 @@ export function city3(scene){
   let l=lanes(s),n=lanes(s+3),d=l.width+l.extra,e=n.width+n.extra
   const side=Math.min(s,end-s),u=l.u
   function section(left,right,left2,right2,y,col,mt){strip(s,3,left,right,left2,right2,y,col,mt)}
-  if(side<575)section(-8.14,8.14,-8.14,8.14,-.051,white,pavement)
+  if(side<575)section(-walk,walk,-walk,walk,-.051,white,pavement)
   if(side>=570){
    section(-u*.76,u*.76,-n.u*.76,n.u*.76,.024,0x788343)
    if(u>.3){

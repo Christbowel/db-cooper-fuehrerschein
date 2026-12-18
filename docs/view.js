@@ -6,7 +6,11 @@ import {cameraLight} from './cinema.js'
 import {lighting} from './light.js'
 import {actual} from './actual.js'
 import {nearest,streets} from './geo.js'
-import {npc} from './traffic.js'
+import {npc,parkedFleet} from './traffic.js'
+import {useModels,modelsOn,carModel,playerLook} from './models.js'
+import {nearby as parkedNear} from './parking.js'
+import {walkers} from './walkers.js'
+import {drains} from './drains.js'
 import * as T from './three.js'
 import {city3} from './city3.js'
 import {makeWorld} from './world.js'
@@ -113,9 +117,25 @@ function model(scene,paint,carType=null,clearcoat=true){
  }
  const shade=new T.MeshBasicMaterial({map:tex(64,128,c=>{c.filter='blur(5px)';c.fillStyle='rgba(12,9,18,.75)';c.fillRect(7,8,50,112)},false),transparent:true,depthWrite:false})
  const sh=add(new T.PlaneGeometry(2.42,4.92),shade,0,.03,0);sh.rotation.x=-PI/2;sh.castShadow=false
+ const orange=new T.MeshBasicMaterial({color:0xffa31a}),flash=[[],[]]
+ for(const [x,y,z] of [[-.68,.66,-2.1],[.68,.66,-2.1],[-.7,.86,2.08],[.7,.86,2.08],[-.9,.8,-1.45],[.9,.8,-1.45]]){
+  const lamp=add(new T.SphereGeometry(.055,10,8),orange,x,y,z);lamp.scale.set(1.5,.9,.7);lamp.castShadow=false;lamp.visible=false
+  flash[x<0?0:1].push(lamp)
+ }
+ car.blinkers=(l,r)=>{for(const k of flash[0])k.visible=l;for(const k of flash[1])k.visible=r}
  car.lights=(brk,rev)=>{
   car.halo.visible=brk||car.dusk;car.halo.opacity=car.dusk?(brk?.91:.42):(brk?.19:0)
   for(let p of car.stops||[]){p.visible=brk||car.dusk;p.material.color.setHex(brk?0xff3527:0xd71812)};for(let p of car.reverseLamps||[])p.visible=rev;red.emissive.setHex(brk?0xee1500:0x230000);amber.emissive.setHex(rev?0xfffedd:0)}
+ if(carType&&modelsOn()){
+  const lamps=new Set([...(car.stops||[]),...(car.reverseLamps||[]),...flash.flat(),sh])
+  carModel(scene,playerLook(carType)).then(({root,wheels,shape})=>{
+   for(const o of car.children)if(!(lamps.has(o)||o.material===car.halo))o.visible=false
+   const holder=new T.Group();holder.scale.set(1.82/shape.W,1.48/shape.H,4.14/shape.L);holder.add(root);car.add(holder)
+   for(const o of [...(car.stops||[]),...(car.reverseLamps||[])])o.position.z=2.085
+   car.steering=wheels.filter(k=>k.front).map(k=>k.hub)
+   car.spokes=wheels.map(k=>k.o)
+  })
+ }
  return car
 }
 function pose(o,x,z,a,flat=false,real=false){
@@ -131,6 +151,7 @@ function pose(o,x,z,a,flat=false,real=false){
 }
 export function initView(screen,mirror,override=null){
  const renderer=override||new T.WebGLRenderer({canvas:screen,antialias:true,powerPreference:'high-performance',alpha:false})
+ useModels(!renderer.software)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.065,1250),rear=new T.PerspectiveCamera(23,3.8,.15,820)
  const ambient=new T.HemisphereLight(0xfff7f0,0xd2c7d0,1.86),sun=new T.DirectionalLight(0xffeed3,2.42)
@@ -184,6 +205,10 @@ export function initView(screen,mirror,override=null){
   }
   if(urban&&c.real&&!real){
    real=actual(scene,renderer.software?340:451)
+   real.parked=parkedFleet(scene,parkedNear,ground,gradient)
+   real.group.add(real.parked.group)
+   real.crowd=walkers(real.group,renderer.software?12:36)
+   if(modelsOn()){real.drains=drains();real.group.add(real.drains.group)}
    for(const [dist,id] of [[1124,1],[1132,3],[1157,0]]){
     const t=streets.find(r=>r.name==='Olbrichweg'&&r.z>=dist&&r.v<=dist)
     if(!t)continue
@@ -204,10 +229,12 @@ export function initView(screen,mirror,override=null){
    for(let v of flowPool)if(v)v.visible=false
    if(urban){
     ;(c.real?real:stadt).update(c)
+    if(c.real){real.parked.update(c);real.drains?.update(c);real.crowd.update(c,Math.min(.1,Math.max(0,time-(real.seen??time))),time);real.seen=time}
     for(let [j,t] of c.flow.cars.entries()){
      if(Math.hypot(t.x-c.x,t.z-c.z)>215)continue
      const key=t.id??j,v=flowPool[key]??(flowPool[key]=npc(scene,key))
      v.visible=true;pose(v,t.x,t.z,t.a,true,c.real)
+     v.roll?.(t.s,t.a,!!t.braking,Math.min(.1,Math.max(0,time-(v.seen??time))));v.seen=time
      v.lighting(c.weather,!!t.braking)
     }
    }
@@ -244,7 +271,7 @@ export function initView(screen,mirror,override=null){
   }
   camera.rotation.set(rearview?-camPitch-.265:camPitch+(third?-.186+.115*postcard:driver?-.053:-.098)+nod+c.rough*.014*sin(time*31),-a+(rearview?PI:glance-.092*postcard),camRoll,'YXZ')
   camera.setViewOffset(w,h,0,driver?h*(asp<1?.095:.055):0,w,h)
-  pose(player,x,z,a,urban,c.real);player.dusk=c.weather===3;player.lights(c.brake>.03||c.hand,c.gear<0)
+  pose(player,x,z,a,urban,c.real);player.dusk=c.lamps===3?false:c.lamps===1||c.lamps===2||c.weather===3;{const on=c.time%.8<.42;player.blinkers?.(on&&(c.blink<0||!!c.hazard),on&&(c.blink>0||!!c.hazard))}player.lights(c.brake>.03||c.hand,c.gear<0)
   player.visible=third
   if(third)for(let wheel of player.steering||[])wheel.rotation.y=-.44*c.steer
   if(third)for(let spoke of player.spokes||[])spoke.rotation.x=-c.dist/.342

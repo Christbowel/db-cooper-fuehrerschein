@@ -1,0 +1,112 @@
+export default `10|S’arrêter, stationner, panne et remorquage|Stopping, parking, breakdowns and towing|Halten, Parken, Liegenbleiben und Abschleppen
+> Distinguer arrêt et stationnement et connaître toutes les distances d’interdiction.|Tell stopping from parking and know all prohibited distances.|Halten und Parken unterscheiden und alle Verbotsabstände kennen.
+> Utiliser correctement disque, parcmètre et ticket.|Use parking disc, meter and ticket correctly.|Parkscheibe, Parkuhr und Parkschein richtig nutzen.
+> Sécuriser un véhicule en panne et remorquer selon les règles.|Secure a broken-down vehicle and tow by the rules.|Ein liegengebliebenes Fahrzeug sichern und richtig abschleppen.
+## Arrêt ou stationnement|Stopping or parking|Halten oder Parken
+. S’arrêter (halten) : immobilisation volontaire qui n’est pas imposée par la circulation. Stationner (parken) : quitter le véhicule ou rester arrêté plus de 3 minutes. Faire monter ou descendre des passagers ou charger rapidement reste un arrêt même au-delà de 3 minutes.|Stopping: a deliberate halt not forced by traffic. Parking: leaving the vehicle or staying stopped for more than 3 minutes. Letting passengers in or out or loading quickly remains a stop even beyond 3 minutes.|Halten: gewollte Fahrtunterbrechung, die nicht durch die Verkehrslage veranlasst ist. Parken: wer sein Fahrzeug verlässt oder länger als 3 Minuten hält. Ein- oder Aussteigen und zügiges Be- oder Entladen bleibt Halten, auch über 3 Minuten.
+. Arrêt interdit : aux endroits étroits ou sans visibilité, dans les virages serrés, sur les voies d’insertion et de sortie, sur les passages à niveau, sur les passages piétons et dans les 5 m qui les précèdent, devant et derrière un feu jusqu’à 10 m si le véhicule le masque, sur les bandes cyclables pointillées, dans un giratoire, sur l’autoroute et la route pour automobiles, avec panneau 283.|No stopping: at narrow or blind places, in sharp bends, on acceleration and deceleration lanes, on level crossings, on pedestrian crossings and within 5 m before them, up to 10 m before lights if the vehicle would hide them, on broken-line cycle lanes, in a roundabout, on motorways and expressways, at sign 283.|Halten verboten: an engen und unübersichtlichen Stellen, in scharfen Kurven, auf Einfädelungs- und Ausfädelungsstreifen, auf Bahnübergängen, auf Fußgängerüberwegen und bis 5 m davor, bis 10 m vor Lichtzeichen, wenn sie verdeckt würden, auf Schutzstreifen, im Kreisverkehr, auf Autobahnen und Kraftfahrstraßen, bei Zeichen 283.
+. Stationnement interdit en plus : jusqu’à 5 m avant et après l’intersection des bords de chaussée (8 m avant si une piste cyclable longe la chaussée), jusqu’à 15 m avant et après un panneau d’arrêt de bus, devant les entrées et sorties de propriétés et en face sur une route étroite, sur les plaques d’égout et le marquage zigzag, dans les rues prioritaires hors agglomération, et quand il gênerait l’utilisation d’une place de stationnement voisine.|Additionally no parking: within 5 m before and after the point where road edges intersect (8 m before if a cycle track runs alongside), within 15 m before and after a bus-stop sign, in front of property entrances and opposite them on narrow roads, on manhole covers and zigzag markings, on priority roads outside built-up areas, and where it would block a neighbouring space.|Zusätzlich Parken verboten: bis 5 m vor und hinter Schnittpunkten der Fahrbahnkanten (8 m davor, wenn ein Radweg daneben verläuft), bis 15 m vor und hinter Haltestellenschildern, vor Grundstücksein- und -ausfahrten und auf schmalen Fahrbahnen gegenüber, auf Schachtdeckeln und Grenzmarkierungen, auf Vorfahrtstraßen außerorts, und wenn es das Nutzen benachbarter Parkflächen verhindert.
+. Où stationner : à droite, sur le bord de la chaussée ou à côté ; dans une rue à sens unique et sur une voie de tram à gauche aussi. Sur le trottoir seulement si un panneau le permet. Stationner en double file est interdit.|Where to park: on the right, at the edge of the carriageway or beside it; in one-way streets and with tram tracks on the left too. On the pavement only if a sign allows. Double-parking is prohibited.|Wo parken: rechts am Fahrbahnrand oder daneben, in Einbahnstraßen auch links. Auf Gehwegen nur, wenn es erlaubt ist (Zeichen 315 oder Markierung). Parken in zweiter Reihe ist verboten.
+! Passage piéton 5 m, carrefour 5 m (8 m avec piste cyclable), arrêt de bus 15 m.|Crossing 5 m, junction 5 m (8 m with cycle track), bus stop 15 m.|Zebrastreifen 5 m, Kreuzung 5 m (8 m mit Radweg), Haltestelle 15 m.
+? 1.2.12 3 Quand ton arrêt devient-il un stationnement ?|When does your stop become parking?|Wann wird aus Halten Parken?
++ Quand je quitte mon véhicule|When I leave my vehicle|Wenn ich mein Fahrzeug verlasse
++ Quand je reste arrêté plus de 3 minutes|When I stay stopped more than 3 minutes|Wenn ich länger als 3 Minuten halte
+- Quand je coupe le moteur 1 minute|When I switch off for 1 minute|Wenn ich den Motor für 1 Minute abstelle
+? 1.2.12 4 Jusqu’à quelle distance avant un passage piéton l’arrêt est-il interdit, en mètres ?|Up to what distance before a pedestrian crossing is stopping prohibited, in metres?|Bis zu wie viel Metern vor einem Fußgängerüberweg ist Halten verboten?
+= 5 m
+? 1.2.12 4 Jusqu’à quelle distance avant et après le panneau d’un arrêt de bus le stationnement est-il interdit, en mètres ?|Up to what distance before and after a bus-stop sign is parking prohibited, in metres?|Bis zu wie viel Metern vor und hinter einem Haltestellenschild ist Parken verboten?
+= 15 m
+? 1.2.12 4 Une piste cyclable longe la chaussée. Jusqu’à quelle distance avant le carrefour le stationnement est-il interdit, en mètres ?|A cycle track runs alongside the road. Up to what distance before the junction is parking prohibited, in metres?|Neben der Fahrbahn verläuft ein Radweg. Bis zu wie viel Metern vor der Kreuzung ist Parken verboten?
+= 8 m
+? 1.2.12 4 Où l’arrêt est-il interdit ?|Where is stopping prohibited?|Wo ist Halten verboten?
++ Dans un virage serré|In a sharp bend|In scharfen Kurven
++ Sur une voie d’insertion|On an acceleration lane|Auf Einfädelungsstreifen
++ Sur un passage à niveau|On a level crossing|Auf Bahnübergängen
+? 1.2.12 4 Où le stationnement est-il interdit ?|Where is parking prohibited?|Wo ist Parken verboten?
++ Devant une entrée de garage|In front of a garage entrance|Vor einer Grundstücksausfahrt
++ Sur une plaque d’égout|On a manhole cover|Auf Schachtdeckeln
+- Sur une place matérialisée au bord de la chaussée|In a marked space at the roadside|Auf einer markierten Parkfläche am Fahrbahnrand
+? 1.2.12 3 Dans une rue à sens unique, de quel côté peux-tu stationner ?|In a one-way street, on which side may you park?|Auf welcher Seite dürfen Sie in einer Einbahnstraße parken?
++ À droite|On the right|Rechts
++ À gauche|On the left|Links
+- Seulement au milieu|Only in the middle|Nur in der Mitte
+? 1.2.12 3 Tu déposes un ami devant la gare ; il sort ses bagages pendant 5 minutes. Qu’est-ce qui est vrai ?|You drop a friend at the station; unloading luggage takes 5 minutes. What is true?|Sie bringen einen Freund zum Bahnhof, das Ausladen dauert 5 Minuten. Was trifft zu?
++ C’est un arrêt, car je décharge et fais descendre un passager|It is a stop, since I unload and let a passenger out|Das ist Halten, da ich aussteigen lasse und entlade
+- C’est un stationnement interdit, plus de 3 minutes|It is prohibited parking, over 3 minutes|Das ist verbotenes Parken, über 3 Minuten
+? 1.2.12 3 Peux-tu stationner en double file pour aller chercher un colis ?|May you double-park to pick up a parcel?|Dürfen Sie in zweiter Reihe parken, um ein Paket abzuholen?
++ Non|No|Nein
+- Oui, avec les feux de détresse|Yes, with hazard lights|Ja, mit Warnblinklicht
+- Oui, moins de 10 minutes|Yes, under 10 minutes|Ja, unter 10 Minuten
+## Disque, parcmètre, ticket|Disc, meter, ticket|Parkscheibe, Parkuhr, Parkschein
+. Disque de stationnement (StVO § 13) : régler sur le début de la demi-heure qui suit l’arrivée. Arrivée à 10 h 10 → régler sur 10 h 30. Arrivée à 10 h 40 → 11 h 00. Placer le disque bien visible derrière le pare-brise.|Parking disc (StVO § 13): set it to the next half hour after arrival. Arrival at 10:10 → set 10:30. Arrival at 10:40 → 11:00. Place it clearly visible behind the windscreen.|Parkscheibe (StVO § 13): auf den Beginn der nächsten halben Stunde nach dem Ankommen einstellen. Ankunft 10:10 → 10:30. Ankunft 10:40 → 11:00. Gut lesbar hinter der Windschutzscheibe auslegen.
+. Parcmètre et ticket : payer dès l’arrivée pour la durée maximale autorisée au plus. Dépasser la durée maximale en rajoutant des pièces n’est pas permis. Un parcmètre en panne : utiliser le disque, durée maximale indiquée.|Meter and ticket: pay on arrival, at most for the maximum permitted time. Topping up beyond the maximum is not allowed. A broken meter: use the disc, up to the posted maximum.|Parkuhr und Parkschein: sofort bezahlen, höchstens für die zulässige Höchstparkdauer. Nachzahlen über die Höchstdauer ist nicht erlaubt. Defekter Automat: Parkscheibe, bis zur Höchstparkdauer.
+? 1.2.13 4 Tu arrives à 14 h 05 sur une place à disque. Sur quelle heure le règles-tu ?|You arrive at 14:05 at a disc-parking space. What time do you set?|Sie kommen um 14:05 Uhr an einem Parkplatz mit Parkscheibenregelung an. Welche Zeit stellen Sie ein?
++ 14 h 30|14:30|14:30 Uhr
+- 14 h 05|14:05|14:05 Uhr
+- 14 h 00|14:00|14:00 Uhr
+? 1.2.13 4 Tu arrives à 9 h 35 sur une place à disque. Sur quelle heure le règles-tu ?|You arrive at 9:35 at a disc-parking space. What time do you set?|Sie kommen um 9:35 Uhr an. Welche Zeit stellen Sie ein?
++ 10 h 00|10:00|10:00 Uhr
+- 9 h 30|9:30|9:30 Uhr
+- 9 h 35|9:35|9:35 Uhr
+? 1.2.13 3 Le parcmètre est en panne. Que fais-tu ?|The parking meter is broken. What do you do?|Der Parkscheinautomat ist defekt. Was tun Sie?
++ J’utilise le disque de stationnement et je respecte la durée maximale|I use the parking disc and keep to the maximum time|Ich lege die Parkscheibe aus und halte die Höchstparkdauer ein
+- Je stationne gratuitement sans limite|I park free without limit|Ich parke kostenlos ohne Begrenzung
+- Je dois partir immédiatement|I must leave immediately|Ich muss sofort wegfahren
+## Quitter et sécuriser le véhicule|Leaving and securing the vehicle|Fahrzeug verlassen und sichern
+. Avant de quitter le véhicule (StVO § 14) : frein à main serré, première ou marche arrière engagée (P en boîte automatique), moteur coupé, clé retirée, vitres et portes fermées. En pente, braquer les roues vers le trottoir. Monter et descendre sans mettre en danger les autres, surtout les cyclistes.|Before leaving the vehicle (StVO § 14): handbrake on, first gear or reverse engaged (P with automatic), engine off, key removed, windows and doors closed. On a slope, turn the wheels towards the kerb. Get in and out without endangering others, especially cyclists.|Vor dem Verlassen (StVO § 14): Handbremse fest, ersten Gang oder Rückwärtsgang einlegen (P bei Automatik), Motor aus, Schlüssel abziehen, Fenster und Türen schließen. Am Hang Räder zum Bordstein einschlagen. Ein- und Aussteigen, ohne andere zu gefährden, besonders Radfahrer.
+. Les enfants et animaux ne doivent jamais rester seuls dans un véhicule au soleil : l’habitacle peut dépasser 50 °C en peu de temps.|Children and animals must never be left alone in a car in the sun: the interior can exceed 50 °C quickly.|Kinder und Tiere nie allein im Auto in der Sonne lassen: Der Innenraum kann schnell über 50 °C heiß werden.
+? 1.2.14 4 Tu stationnes dans une rue en descente. Comment sécurises-tu la voiture ?|You park on a downhill street. How do you secure the car?|Sie parken in einer abschüssigen Straße. Wie sichern Sie das Auto?
++ Frein à main serré et rapport engagé|Handbrake on and a gear engaged|Feststellbremse anziehen und Gang einlegen
++ Roues braquées vers le trottoir|Wheels turned towards the kerb|Räder zum Bordstein einschlagen
+- Point mort pour ménager la boîte|Neutral to spare the gearbox|Leerlauf, um das Getriebe zu schonen
+? 1.2.14 3 Que dois-tu faire avant de laisser ta voiture stationnée ?|What must you do before leaving your parked car?|Was müssen Sie tun, bevor Sie Ihr geparktes Auto verlassen?
++ Couper le moteur et retirer la clé|Switch off the engine and take the key|Motor abstellen und Schlüssel abziehen
++ Fermer les portes et les fenêtres|Close doors and windows|Türen und Fenster schließen
+- Laisser le moteur tourner pour garder la climatisation|Leave the engine running to keep the air conditioning on|Motor laufen lassen, damit die Klimaanlage weiterläuft
+## Panne et sécurisation|Breakdown and securing the scene|Liegenbleiben und Absichern
+. Véhicule immobilisé là où il représente un danger : allumer les feux de détresse, enfiler le gilet de signalisation (au moins un obligatoire dans le véhicule), faire sortir les passagers côté accotement et les mettre derrière la glissière, placer le triangle (StVO § 15).|Vehicle stuck where it is a hazard: switch on hazard lights, put on a high-visibility vest (at least one is compulsory in the vehicle), get passengers out on the verge side and behind the barrier, place the warning triangle (StVO § 15).|Bleibt ein Fahrzeug an gefährlicher Stelle liegen: Warnblinklicht einschalten, Warnweste anziehen (mindestens eine ist Pflicht), Insassen zur Seite des Randes aussteigen und hinter die Schutzplanke bringen, Warndreieck aufstellen (StVO § 15).
+. Distance du triangle : environ 50 m en agglomération, 100 m sur route, au moins 150 à 200 m sur autoroute ; plus avant un virage ou un sommet. Sur autoroute, appeler le dépannage depuis derrière la glissière, jamais rester dans la voiture ou sur la chaussée.|Triangle distance: about 50 m in town, 100 m on country roads, at least 150 to 200 m on motorways; further before a bend or crest. On motorways, call for help from behind the barrier, never stay in the car or on the road.|Warndreieck: innerorts etwa 50 m, außerorts 100 m, auf der Autobahn mindestens 150 bis 200 m, vor Kurven oder Kuppen weiter entfernt. Auf der Autobahn Hilfe hinter der Schutzplanke rufen, nie im Auto oder auf der Fahrbahn bleiben.
+. Équipement obligatoire : triangle, trousse de premiers secours (norme DIN 13164) et gilet. Le kit doit être complet et à jour.|Compulsory equipment: warning triangle, first-aid kit (DIN 13164) and vest. The kit must be complete and up to date.|Pflichtausstattung: Warndreieck, Verbandkasten (DIN 13164) und Warnweste. Der Verbandkasten muss vollständig und aktuell sein.
+! Feux de détresse, gilet, passagers derrière la glissière, triangle.|Hazard lights, vest, passengers behind barrier, triangle.|Warnblinker, Warnweste, Insassen hinter die Planke, Warndreieck.
+? 1.2.15 4 Tu tombes en panne sur une route de campagne. À quelle distance environ places-tu le triangle, en mètres ?|You break down on a country road. About how far do you place the triangle, in metres?|Sie haben außerorts eine Panne. In welcher Entfernung stellen Sie das Warndreieck etwa auf, in Metern?
+= 100 m
+? 1.2.15 4 Tu tombes en panne en agglomération. À quelle distance environ places-tu le triangle, en mètres ?|You break down in town. About how far do you place the triangle, in metres?|Sie haben innerorts eine Panne. In welcher Entfernung stellen Sie das Warndreieck etwa auf, in Metern?
+= 50 m
+? 1.2.15 5 Panne sur l’autoroute. Qu’est-ce qui est juste ?|Breakdown on the motorway. What is right?|Panne auf der Autobahn. Was ist richtig?
++ Feux de détresse allumés et gilet enfilé|Hazard lights on and vest on|Warnblinklicht an und Warnweste anziehen
++ Passagers derrière la glissière de sécurité|Passengers behind the safety barrier|Insassen hinter die Schutzplanke
+- Attendre le dépannage dans la voiture, ceinture attachée|Wait for help in the car with seatbelts on|Mit angelegtem Gurt im Auto auf Hilfe warten
+? 1.2.15 3 Quels équipements doivent se trouver dans ta voiture ?|What equipment must be in your car?|Was muss in Ihrem Pkw mitgeführt werden?
++ Un triangle de présignalisation|A warning triangle|Ein Warndreieck
++ Une trousse de premiers secours|A first-aid kit|Ein Verbandkasten
++ Un gilet de signalisation|A high-visibility vest|Eine Warnweste
+? 1.2.15 4 Tu tombes en panne juste après un virage sans visibilité. Que fais-tu du triangle ?|You break down just after a blind bend. What do you do with the triangle?|Ihre Panne liegt kurz hinter einer unübersichtlichen Kurve. Wo stellen Sie das Warndreieck auf?
++ Je le place avant le virage pour que les autres soient avertis à temps|I place it before the bend so others are warned in time|Vor der Kurve, damit andere rechtzeitig gewarnt werden
+- Juste derrière la voiture|Right behind the car|Direkt hinter das Auto
+- Je ne le place pas pour ne pas me mettre en danger|I do not place it so as not to endanger myself|Gar nicht, um mich nicht zu gefährden
+## Remorquage|Towing|Abschleppen
+. Remorquer un véhicule en panne (StVO § 15a) : barre ou câble, distance de 5 m au plus entre les véhicules, câble visible (fanion rouge par exemple). Les deux véhicules allument les feux de détresse. Sur autoroute, quitter à la prochaine sortie. Le conducteur du véhicule remorqué doit pouvoir freiner et diriger ; sans servofrein et servodirection moteur coupé, il faut beaucoup plus de force.|Towing a broken-down vehicle (StVO § 15a): bar or rope, at most 5 m between vehicles, rope made visible (e.g. a red flag). Both vehicles switch on hazard lights. On motorways, leave at the next exit. The driver of the towed vehicle must be able to brake and steer; without power brakes and power steering with the engine off, much more force is needed.|Abschleppen (StVO § 15a): Stange oder Seil, höchstens 5 m Abstand, Seil kenntlich machen (z. B. rotes Fähnchen). Beide Fahrzeuge schalten das Warnblinklicht ein. Auf der Autobahn bei der nächsten Ausfahrt verlassen. Im abgeschleppten Fahrzeug muss jemand bremsen und lenken können; ohne Bremskraftverstärker und Servolenkung braucht man viel mehr Kraft.
+. Le remorquage d’urgence est différent du « Schleppen » (tracter un véhicule en état de marche), qui exige une autorisation et le permis correspondant.|Emergency towing differs from towing a working vehicle (Schleppen), which requires a permit and the corresponding licence.|Abschleppen im Notfall ist etwas anderes als Schleppen eines betriebsfähigen Fahrzeugs, das eine Erlaubnis und die passende Fahrerlaubnis erfordert.
+? 1.2.15a 4 Quelle distance maximale peut séparer les deux véhicules lors d’un remorquage avec un câble, en mètres ?|What maximum distance may separate the two vehicles when towing with a rope, in metres?|Welchen Abstand dürfen die Fahrzeuge beim Abschleppen mit Seil höchstens haben, in Metern?
+= 5 m
+? 1.2.15a 4 Tu remorques une voiture en panne sur l’autoroute. Qu’est-ce qui est vrai ?|You tow a broken-down car on the motorway. What is true?|Sie schleppen auf der Autobahn ein Auto ab. Was trifft zu?
++ Je dois quitter l’autoroute à la prochaine sortie|I must leave the motorway at the next exit|Ich muss die Autobahn an der nächsten Ausfahrt verlassen
++ Les deux véhicules allument les feux de détresse|Both vehicles switch on hazard lights|Beide Fahrzeuge schalten das Warnblinklicht ein
+- Je peux continuer jusqu’à ma destination|I may continue to my destination|Ich darf bis zum Ziel weiterfahren
+? 1.2.15a 4 Le moteur de la voiture remorquée est coupé. À quoi son conducteur doit-il s’attendre ?|The towed car’s engine is off. What must its driver expect?|Im abgeschleppten Auto läuft der Motor nicht. Womit muss der Fahrer rechnen?
++ Il faut beaucoup plus de force pour freiner|Much more force is needed to brake|Er braucht viel mehr Kraft zum Bremsen
++ La direction est beaucoup plus dure|Steering is much heavier|Die Lenkung geht deutlich schwerer
+- Les freins sont plus efficaces|The brakes are more effective|Die Bremsen wirken besser
+## Obstacles sur la route|Obstacles on the road|Verkehrshindernisse
+. Il est interdit de salir la route ou d’y laisser des objets qui gênent ou mettent en danger (StVO § 32). Si ta voiture perd de la boue, de l’huile ou une partie de son chargement, tu dois l’enlever ou signaler l’obstacle, puis prévenir la police si tu ne peux pas le faire. Les publicités et éclairages qui détournent l’attention des conducteurs sont interdits près de la route (§ 33).|It is forbidden to soil the road or leave objects that obstruct or endanger (StVO § 32). If your car drops mud, oil or part of its load, you must remove it or mark the hazard, then inform the police if you cannot. Advertising and lights that distract drivers are prohibited near the road (§ 33).|Es ist verboten, die Straße zu beschmutzen oder Gegenstände liegen zu lassen, die behindern oder gefährden (StVO § 32). Verliert Ihr Fahrzeug Schmutz, Öl oder Ladung, müssen Sie das Hindernis beseitigen oder absichern und notfalls die Polizei verständigen. Werbung und Lichter, die Fahrer ablenken, sind an der Straße verboten (§ 33).
+? 1.2.32 4 Une caisse tombe de ta remorque sur la chaussée. Que fais-tu ?|A box falls from your trailer onto the road. What do you do?|Eine Kiste fällt von Ihrem Anhänger auf die Fahrbahn. Was tun Sie?
++ Je m’arrête, je sécurise l’endroit et j’enlève la caisse|I stop, secure the spot and remove the box|Ich halte an, sichere ab und beseitige die Kiste
++ Si je ne peux pas l’enlever, je préviens la police|If I cannot remove it, I inform the police|Kann ich sie nicht beseitigen, verständige ich die Polizei
+- Je continue, les autres l’éviteront|I carry on, others will avoid it|Ich fahre weiter, die anderen weichen aus
+? 1.2.32 3 En sortant d’un champ, tes pneus déposent beaucoup de boue sur la route. Qu’est-ce qui est vrai ?|Leaving a field, your tyres leave lots of mud on the road. What is true?|Beim Verlassen eines Feldes bleibt viel Erde auf der Straße. Was trifft zu?
++ Je dois nettoyer la route ou signaler le danger|I must clean the road or mark the hazard|Ich muss die Straße reinigen oder die Gefahr kennzeichnen
+- Ce n’est pas mon problème|It is not my problem|Das ist nicht mein Problem
+? 1.2.33 3 Pourquoi les panneaux publicitaires lumineux sont-ils limités près des routes hors agglomération ?|Why are illuminated billboards restricted near roads outside built-up areas?|Warum ist Leuchtwerbung an Straßen außerorts eingeschränkt?
++ Ils détournent l’attention des conducteurs|They distract drivers|Sie lenken Fahrzeugführer ab
+- Ils consomment trop d’électricité|They use too much electricity|Sie verbrauchen zu viel Strom
+`

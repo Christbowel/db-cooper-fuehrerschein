@@ -107,7 +107,7 @@ export function tutorSheet(n,step,car,sky,coarse,replay,reduced){
   </div>
  </div>
  <div class="tutorBar">
-  <button data-prev>${step?'Précédent':replay?'Retour':'Les 15 leçons'}</button>
+  <button data-prev>${step?'Précédent':replay?'Retour':'Toutes les leçons'}</button>
   <button data-next>${last?replay?'Reprendre':'Commencer la leçon':'Étape suivante'} <span aria-hidden="true">→</span></button>
  </div>
  <div class="tutorOptions">${replay?'':'<button data-car>Changer de véhicule</button><button data-sky>Lumière · '+(sky?'Heure dorée':'Jour')+'</button>'}

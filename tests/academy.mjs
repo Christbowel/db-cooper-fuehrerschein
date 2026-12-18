@@ -54,13 +54,13 @@ for(let i=0;i<120;i++){
  assert(!run([4,4,3]).pass&&!run([5,5]).pass)
  assert.equal(score(test,{}).points,110)
 }
-const mem=new Map([['embraye-v1','[0,14,15,-1]']])
+const mem=new Map([['embraye-v1','[0,14,15,19,20,-1]']])
 const store={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)}
 let a=assessment(store)
-assert.deepEqual([...a.guided],[1,15])
+assert.deepEqual([...a.guided],[1,15,16,20])
 assert.equal(a.solo.size,0)
 mem.clear();a=assessment(store)
-for(let lesson=1;lesson<=15;lesson++){
+for(let lesson=1;lesson<=20;lesson++){
  const c={lesson,done:false,error:'',stalls:0}
  a.tutorial(lesson);a.start(c,true)
  assert(!c.independent&&!a.finish(c))
@@ -75,4 +75,4 @@ for(let lesson=1;lesson<=15;lesson++){
  a=assessment(store)
  assert.equal(a.solo.size,lesson)
 }
-console.log('PASS',forms.size,'formats, 1500 exercises, 120 exams, 15 solo validations, saved state and V10 import')
+console.log('PASS',forms.size,'formats, 1500 exercises, 120 exams, 20 solo validations, saved state and V10 import')

@@ -1,3 +1,4 @@
+import {tracks} from './drives.js'
 // A beat is a target, a short explanation, a diagram and an optional drill.
 // Each drill uses the same logical keys as the simulator, without driving it.
 export const inputs={
@@ -59,6 +60,43 @@ export const guides=[
  ['Quitte le centre','Garde E enfoncée et passe la première. Desserre le frein à main, mets un peu de gaz et relâche E. Suis la Rheinstraße tout droit.','gear1','1 z'],
  ['Respecte la signalisation','Surveille les limitations et les feux. Adapte les rapports et reste à droite. Trois fautes, un feu rouge franchi, un choc ou un contresens arrêtent l’essai.','red',''],
  ['Prépare l’insertion','Sur la bretelle, regarde dans les rétroviseurs, contrôle à gauche et signale. Laisse passer les autres véhicules.','look','wa'],
- ['Rejoins l’A5','Quand la voie est libre, insère-toi à gauche et stabilise-toi à plus de 55 km/h pour valider cet examen blanc du jeu.','lane','qd']]
+ ['Rejoins l’A5','Quand la voie est libre, insère-toi à gauche et stabilise-toi à plus de 55 km/h pour valider cet examen blanc du jeu.','lane','qd']],
+ [ignite,first,
+ ['Annonce ton départ','Active le clignotant gauche avec A. Il prévient les autres, mais ne te donne aucune priorité.','left','a'],
+ ['Regarde par-dessus l’épaule','Contrôle le rétroviseur, puis l’angle mort gauche avec W. Un cycliste ou une voiture peut arriver de derrière.','look','w'],
+ ['Quitte le bord','Desserre le frein à main avec Espace, trouve le point de patinage et rejoins la voie de droite en douceur jusqu’à 15 km/h.','lane',' z']],
+ [['Zone 30','Tu roules en deuxième dans une rue résidentielle. Reste sous 30 km/h. Au-delà d’une seconde, l’exercice s’arrête.','speed30','z'],
+ ['Arrêt complet','Avant le Stop, freine et débraye. Immobilise la voiture avant la ligne pendant au moins une demi-seconde.','stop','se'],
+ ['Regarde des deux côtés','À l’arrêt, regarde à gauche avec W puis à droite avec X. Passe la première, pédale enfoncée.','look','wx1'],
+ ['Traverse le carrefour','Relâche le frein, accélère doucement et traverse tout droit en restant à droite.','green','z']],
+ [['Annonce l’arrêt','Active le clignotant droit avec F pour prévenir les véhicules qui te suivent.','right','f'],
+ ['Contrôle à droite','Regarde l’angle mort droit avec X. Un cycliste peut longer le trottoir.','lookR','x'],
+ ['Rapproche-toi du trottoir','Décale-toi doucement à droite, freine et débraye. Arrête-toi avant les 5 derniers mètres qui précèdent le carrefour.','exit','ds'],
+ ['Sécurise la voiture','À l’arrêt, passe au point mort avec N et serre le frein à main avec Espace.','park','n ']],
+ [['Repère la voiture de devant','Tu roules en cinquième dans la voie de droite de l’A5. Une voiture te précède à environ 90 km/h.','speed90','z'],
+ ['La moitié du compteur','À 90 km/h, garde au moins 45 m. Les balises au bord de la route sont espacées de 50 m.','speed50',''],
+ ['Anticipe les freinages','Si la voiture de devant ralentit, lève le pied tôt puis freine doucement. Reste dans ta voie pendant 16 secondes.','brake','s']],
+ [first,
+ ['Démarre en douceur','Desserre le frein à main et accélère modérément en relâchant progressivement l’embrayage.','bite',' z'],
+ ['Change tôt','Vers 2 000 tr/min, lève le pied, débraye et passe le rapport suivant. Au-delà de 2 800 tr/min embrayé, l’exercice s’arrête.','rpm','e2'],
+ ['Stabilise en quatrième','Monte jusqu’en quatrième et garde 45 à 65 km/h pendant 2 secondes.','gear4','e4']]
 ]
-export const starts=['À l’arrêt','12 km/h · 1ʳᵉ','29 km/h · 2ᵉ','En côte · à l’arrêt','À l’arrêt','32 km/h · 3ᵉ','25 km/h · 2ᵉ','31 km/h · 2ᵉ','28 km/h · 2ᵉ','17 km/h · 2ᵉ','17 km/h · 2ᵉ','65 km/h · 4ᵉ','52 km/h · 3ᵉ','80 km/h · 5ᵉ','À l’arrêt']
+const leave=['Quitte le stationnement','Passe la première. Mets le clignotant gauche avec A, regarde par-dessus l’épaule avec W, puis desserre le frein à main et rejoins la voie.','look','1aw ']
+const arrive=['Gare-toi à l’arrivée','Dans les 60 derniers mètres, ralentis, arrête-toi à droite, passe au point mort et serre le frein à main.','park','n ']
+const focus={
+ signal:['Clignote avant chaque virage','Chaque virage annoncé doit être signalé au moins 30 m avant. Un oubli coûte une faute.','turnR','f'],
+ look:['Regarde avant de tourner','Avant de tourner à droite, regarde à droite avec X. Avant de tourner à gauche, regarde à gauche avec W.','lookR','xw'],
+ strict:['Tiens la limitation','La tolérance est réduite à 3 km/h. Lis les panneaux et anticipe les changements de limitation.','speed30',''],
+ halt:['Arrête-toi à la demande','Trois arrêts sont annoncés en chemin. Arrête-toi à droite, attends l’arrêt complet, puis repars avec clignotant et regard.','stop','s'],
+ map:['Lis la carte','Il n’y a plus d’indication écrite. La ligne bleue de la carte trace l’itinéraire. Ouvre la grande carte si tu hésites.','lane',''],
+ smooth:['Conduis en souplesse','Anticipe les arrêts et freine progressivement. Un freinage brusque ou un à-coup d’embrayage compte comme une faute.','brake','s'],
+ eco:['Change tôt','Passe le rapport supérieur vers 2 000 tr/min et ne dépasse pas 2 500 tr/min embrayé.','rpm','e2'],
+ distance:['Garde tes distances','Au-delà de 30 km/h, garde au moins la moitié du compteur en mètres derrière la voiture de devant.','speed50',''],
+ exam:['Conditions d’examen','L’examinateur annonce seulement la direction. Feu rouge, sens interdit ou excès de 20 km/h arrêtent l’épreuve.','turnR','']
+}
+const plain=['Suis l’itinéraire','Les indications en haut de l’écran annoncent chaque virage. Mets le clignotant avant de tourner et ralentis avant le carrefour.','turnR','f']
+for(const t of tracks){
+ const keys=Object.keys(t.rules).filter(k=>focus[k])
+ guides.push([ignite,leave,...(keys.length?keys.slice(0,2).map(k=>focus[k]):[plain]),arrive])
+}
+export const starts=['À l’arrêt','12 km/h · 1ʳᵉ','29 km/h · 2ᵉ','En côte · à l’arrêt','À l’arrêt','32 km/h · 3ᵉ','25 km/h · 2ᵉ','31 km/h · 2ᵉ','28 km/h · 2ᵉ','17 km/h · 2ᵉ','17 km/h · 2ᵉ','65 km/h · 4ᵉ','52 km/h · 3ᵉ','80 km/h · 5ᵉ','À l’arrêt','À l’arrêt · bord droit','25 km/h · 2ᵉ','30 km/h · 3ᵉ','90 km/h · 5ᵉ','À l’arrêt · moteur tournant',...tracks.map(()=>'À l’arrêt · moteur coupé')]

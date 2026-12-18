@@ -142,14 +142,14 @@ export function geoFlow(c){
     if(hypot(begin.x-c.x,begin.z-c.z)>40)t.s=0
     else t.s=path.l
    }
-   if(abs(forward)<3.95&&side<1.78&&dt)c.error='Contact avec un véhicule. Vérifie la distance et tes rétroviseurs.'
+   if(abs(forward)<3.95&&side<1.78&&dt){if(forward>0)t.v=0;else if(c.v>t.v+.3)c.bump('Contact avec un véhicule. Vérifie la distance et tes rétroviseurs.')}
   }
  }
  return {cars,update}
 }
 export function geoTick(c,dt){
  const {inside,r,d}=nearest(c.x,c.z)
- if(!inside||!r){c.error='Limite de la chaussée ou du secteur modélisé. Reprends le trajet depuis le dernier départ.';return}
+ if(!inside||!r){if(dt){c.bump('Choc contre la bordure. Reviens sur la chaussée.');c.flow.update(c,dt)}return}
  c.street=r;c.d=d;c.s=c.dist
  c.signal=aheadLight(c)
  if(c.signal?.gap<=1&&c.signal.signal==='red'&&c.signal.lamp!==c.lastRed){
@@ -184,7 +184,8 @@ export function plan(canvas,c,large=false){
   if(!large&&(abs(r.x-X)>r.len+230||abs(r.z-Z)>r.len+230))continue
   path([[r.x,r.z],[r.u,r.v]],large?(zoom?'#dce1db5c':'#dce1db26'):r.fast?'#74899c':'#56666d',large&&!zoom?1:max(large?1.3:4,2*r.w*scale))
  }
- path(town.runs[0],'#ffd548',large?4:6)
+ if(c.route){path(c.route.pts.map(p=>[p.x,p.z]),'#3fa9ff',large?4:6);const e=c.route.pts.at(-1);x.fillStyle='#ff5a4f';x.beginPath();x.arc(...point(e.x,e.z),large?6:8,0,Math.PI*2);x.fill()}
+ else path(town.runs[0],'#ffd548',large?4:6)
  if(!large){
   for(let t of c.flow.cars){x.fillStyle='#dee5e8';x.beginPath();x.arc(...point(t.x,t.z),3,0,Math.PI*2);x.fill()}
   for(let t of lamps){x.fillStyle={green:'#4de3a1',amber:'#fa4',red:'#f66'}[lightColor(t,c.time)];x.beginPath();x.arc(...point(t.x,t.z),5,0,Math.PI*2);x.fill()}

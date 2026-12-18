@@ -168,6 +168,24 @@ for x in [-.407,0,.415]:
     lathe('herbs',[(.586,x,0,.103,.155),(.843,x,.033,.316,.25),(1.17-.3*x,x,0,.165,.141),(1.33-.3*x,x,0,.044,.079)],7)
 
 
+# Bus shelter, bollards and bike stands for the school district.
+for x in [-1.75,1.75]:
+    for z in [-.62,.62]:
+        box('shelterSteel',(x,1.16,z),(.07,2.32,.07))
+box('shelterSteel',(0,1.16,.62),(.06,2.32,.06))
+box('shelterSteel',(0,2.27,.62),(3.56,.08,.07))
+box('shelterRoof',(0,2.38,.02),(3.86,.1,1.62),.02)
+box('shelterGlass',(0,1.22,.62),(3.44,1.96,.02))
+for x in [-1.75,1.75]:
+    box('shelterGlass',(x,1.22,0),(.02,1.96,1.16))
+box('shelterBench',(.35,.47,.4),(1.9,.05,.36),.012)
+for x in [-.45,1.15]:
+    box('shelterSteel',(x,.23,.48),(.05,.46,.05))
+lathe('bollard',[(0,0,0,.078,.078),(.82,0,0,.078,.078),(.9,0,0,.062,.062),(.94,0,0,.03,.03)],12)
+lathe('bollardBand',[(.66,0,0,.081,.081),(.76,0,0,.081,.081)],12)
+sweep('stand',[(0,0,-.38),(0,.58,-.38),(0,.71,-.3),(0,.76,0),(0,.71,.3),(0,.58,.38),(0,0,.38)],.024,.024,8)
+
+
 # Compact position and loop normals. Split only where normal continuity breaks.
 bpy.context.view_layer.update()
 dg=bpy.context.evaluated_depsgraph_get()

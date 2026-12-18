@@ -262,3 +262,38 @@
  #academy .libraryTop button{padding:9px 11px}
 }
 
+#academy .goals{margin:14px 0 0;padding-left:22px;font-size:19px;line-height:1.45;color:var(--sub)}
+#academy .lessonPart{max-width:880px;margin:34px 0;padding-top:8px;border-top:1px solid var(--line)}
+#academy .lessonPart p{font-size:18px;line-height:1.55;margin:12px 0}
+#academy .keypoint{border-left:4px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;font-weight:600}
+#academy .ready{display:grid;gap:8px;margin:12px 0 28px}
+#academy .ready div{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+#academy .ready div p{margin:0;font-size:16px}
+#academy .ready div.met span{color:#69d7a4}
+#academy .solution{font-size:20px;color:#95ffca;margin:10px 0}
+#academy .ref{font-size:14px;color:var(--sub)}
+#academy .unit{text-align:left}
+
+#academy .introCover svg{width:120px;height:46px}
+#academy .introCover .cap,#academy .introCover .tag{display:none}
+#academy .introFig{margin:18px 0;padding:14px;background:#10161d;border:1px solid #ffffff1c;border-radius:16px}
+#academy .introFig svg{display:block;width:100%;max-width:760px;margin:auto}
+.introFig .dash{fill:#232a33}.introFig .glassArea{fill:#2b4a62;opacity:.55}.introFig .mirror{fill:#53606e;stroke:#9aa7b4;stroke-width:2}
+.introFig .cluster{fill:#11161c;stroke:#3b4652;stroke-width:2}.introFig .gauge{fill:none;stroke:#7f8c99;stroke-width:3}
+.introFig .wheel{fill:none;stroke:#0b0e12;stroke-width:16}.introFig .hub{fill:#0b0e12;stroke:#3b4652;stroke-width:2}
+.introFig .stalk,.introFig .lever{fill:#3b4652}.introFig .console{fill:#1a2028;stroke:#3b4652}.introFig .button{fill:#d6362c}
+.introFig .tunnel{fill:#161b22}.introFig .knob{fill:#4b5764}.introFig .key{fill:#b8c0c8}
+.introFig .pedal,.introCover .pedal{fill:#8e979f;stroke:#c9d0d6;stroke-width:2}
+.introFig .foot,.introCover .foot{fill:#e8b25c55;stroke:#e8b25c;stroke-width:2}.introFig .foot.left,.introCover .foot.left{fill:#5fb2ff44;stroke:#5fb2ff}
+.introFig .track{fill:none;stroke:#5c6874;stroke-width:6;stroke-linecap:round}
+.introFig .gear circle{fill:#202832;stroke:#9aa7b4;stroke-width:2}.introFig .gear text,.introFig .tag text{fill:#fff;font:700 13px Barlow,sans-serif;text-anchor:middle}
+.introFig .tag circle{fill:#ffd443}.introFig .tag text{fill:#111}
+.introFig .cap{fill:#9aa7b4;font:600 12px Barlow,sans-serif;text-anchor:middle;letter-spacing:.06em}
+.introFig .body{fill:#3d6c9a;stroke:#9cc4ea;stroke-width:2}.introFig .lampW{fill:#f4f1e4}.introFig .lampA{fill:#ffa31a}.introFig .lampF{fill:#fff8c2}.introFig .lampR{fill:#d8231b}.introFig .plate{fill:#fff;stroke:#111}.introFig .wheelB{fill:#121417}
+#academy .introTerms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:8px 0 18px}
+#academy .introTerms div{padding:10px 12px;background:#ffffff08;border-radius:12px}
+#academy .introTerms dt{font-weight:700}#academy .introTerms dt b{color:#ffd443;font-weight:600;margin-left:4px}
+#academy .introTerms dd{margin:5px 0 0;color:#c4ccd5;line-height:1.4}
+#academy .intro nav{flex-wrap:wrap}
+@media(max-width:760px){#academy .beginners,#academy .introTerms{grid-template-columns:1fr}}
+#academy .sheet .introFig svg{height:auto;max-height:none}

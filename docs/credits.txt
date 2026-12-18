@@ -40,3 +40,6 @@ https://www.gesetze-im-internet.de/stvo_2013/__17.html
 https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/ausstattung/kontrollleuchten-auto/
 https://www.volkswagen.de/de/besitzer-und-service/ueber-ihr-auto/warn-und-kontrollleuchten/warn-und-kontrollleuchten-verbrennerfahrzeuge.html
 
+
+Voitures 3D : carrosseries générées dans Blender par engine/cars.py, compressées avec gltfpack (meshoptimizer, MIT). Faces avant et arrière : photos de carsA.webp et rears.webp.
+gltf.js : GLTFLoader de three.js r169 (MIT). meshopt.js : décodeur meshoptimizer (MIT).

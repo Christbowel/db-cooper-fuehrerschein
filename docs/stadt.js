@@ -1,4 +1,5 @@
 import {realPlaces,guide,geoTick} from './geo.js'
+import {parked} from './parking.js'
 // Plan de jeu à échelle réduite. Axe local -Z vers l’ouest, +X vers le nord.
 const PI=Math.PI, {sin,cos,hypot}=Math
 const clip=(v,l=0,h=1)=>Math.max(l,Math.min(v,h))
@@ -23,6 +24,22 @@ export function axis(s,d=0){
  const a=(s-bend)/radius
  return{x:radius-(radius-d)*cos(a),z:-bend-(radius-d)*sin(a),a}
 }
+export const walk=10.5
+export function skipRow(j,d,x){
+ if(j===0&&d===1)return Math.abs(x)<35
+ if(j===3&&d===-1)return Math.abs(x)<35||x>367
+ return cols.some(k=>Math.abs(k-x)<35)
+}
+export function skipCol(x,d,s){
+ if(x===480&&s>420||x===0&&d>0&&s>385&&s<490)return true
+ if(x===-200&&d===-1||x===480&&d===1)return false
+ return rows.some(y=>Math.abs(s-y)<21)
+}
+export const backs=[]
+for(let x=-174;x<470;x+=20)if(Math.abs(x)>45&&Math.abs(x-388)>24)backs.push([x,152,0])
+backs.push([-16,172,0],[4,172,0],[24,172,0])
+for(let s=-78;s<533;s+=19.3)backs.push([-250,-s,PI/2])
+for(let s=-78;s<420;s+=19.3)backs.push([530,-s,PI/2])
 export const controls=[]
 for(const [i,t] of rows.entries())for(const [j,x] of cols.entries()){
  const light=i>0&&i<3&&j>0&&j<3||j===1&&i===3
@@ -64,14 +81,18 @@ export function probe(c){
  return {road,near,against,forward:f>0}
 }
 export function cityTick(c,dt){
- if(c.real)return geoTick(c,dt)
+ if(c.real){
+  geoTick(c,dt)
+  if(dt&&parked(c.x,c.z,c.a,c.car.length||4.3))c.bump('Choc contre une voiture garée. Garde plus de distance latérale.')
+  return
+ }
  const r=locate(c.x,c.z);c.s=r.s;c.d=r.d;c.street=r
  const dx=sin(c.a),dz=-cos(c.a)
  let off=!r.inside
  if(!off)for(const l of [-1.77,1.77])for(const w of [-.84,.84]){
   if(!locate(c.x+dx*l-dz*w,c.z+dz*l+dx*w).inside)off=true
  }
- if(off){c.error=r.h>730?'Contact avec la glissière. Vérifie la trajectoire avant de changer de voie.':'Tu as heurté le trottoir. Ralentis avant de tourner.';return}
+ if(off){c.bump(r.h>730?'Choc contre la glissière. Vérifie la trajectoire avant de changer de voie.':'Choc contre le trottoir. Ralentis avant de tourner.');c.flow.update(c,dt);return}
  const {near,against}=probe(c)
  if(against&&c.v>1)c.notify('Contresens sur l’autoroute ! Immobilise-toi.',.8)
  if(near){
@@ -98,6 +119,7 @@ export function flow(){
    const p=axis(t.s,t.d),p2=axis(t.s+.7,t.d)
    Object.assign(t,p);t.a=Math.atan2(p2.x-p.x,p.z-p2.z)+(t.side<0?PI:0)
    let speed=limit/3.6*(t.lane?.77:.95)
+   if(t.cap)speed=Math.min(speed,t.cap)
    if(limit<=50){
     for(let j of controls)if(j.light&&Math.abs(j.x-p.x)<5){
      const gap=(p.z-j.z)*Math.sign(cos(t.a))-10.3
@@ -115,7 +137,7 @@ export function flow(){
    t.s+=t.v*t.side*dt
    if(t.s>end+65)t.s=-65
    if(t.s< -65)t.s=end+65
-   if(Math.abs(ahead)<4.01&&side<1.78)c.error='Contact avec une autre voiture. Vérifie tes rétroviseurs et laisse plus de distance.'
+   if(Math.abs(ahead)<4.01&&side<1.78)if(ahead>0)t.v=0;else if(c.v>t.v+.3)c.bump('Contact avec une autre voiture. Vérifie tes rétroviseurs et laisse plus de distance.')
   }
  }
  return{cars,update}
