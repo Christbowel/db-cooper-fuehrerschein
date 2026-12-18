@@ -1,26 +1,27 @@
 import {plan,streets,lamps,lightColor,nearest} from './geo.js'
 import {town} from './darmstadt-data.js'
 import {nearby,geometry,roofColor} from './blocks.js'
-import {rows,cols,axis,lanes,end,controls,phase} from './stadt.js'
+import {rows,cols,axis,lanes,end,controls,phase,walk,skipRow,skipCol,backs} from './stadt.js'
 const {PI,sin,cos,max,abs}=Math
 const rNames=['Neckarstraße','Kasinostraße','Feldbergstraße','Berliner Allee']
 const cNames=['Hügelstraße','Rheinstraße','Bleichstraße','Bismarckstraße']
 const houses=[],trees=[],walks=[],stops=[],poles=[]
 for(let j=0;j<4;j++)for(const d of [-1,1]){
  const z=-rows[j]+17*d
- for(let x=-174;x<470;x+=20)if(!(cols.some(k=>abs(k-x)<35)||j===3&&d===-1&&x>367))houses.push([x,z,19.93,13])
+ for(let x=-174;x<470;x+=20)if(!skipRow(j,d,x))houses.push([x,z,19.93,13])
  for(let x=-197;x<480;x+=6)if(!cols.some(k=>abs(k-x)<11)&&x%18===-17)trees.push([x,-rows[j]+d*6.2])
 }
 for(const x of cols)for(const d of [-1,1]){
  for(let s=-78;s<533;s+=19.3){
-  if(rows.some(y=>abs(s-y)<21)||x===480&&s>420||x===0&&d>0&&s>385&&s<490)continue
+  if(skipCol(x,d,s))continue
   houses.push([x+17*d,-s,13,19.1])
   if(s<465)trees.push([x+d*7,-s])
  }
 }
-for(const t of rows)walks.push([-204,-t-7.9,688,15.8])
-for(const x of [-200,240])walks.push([x-7.9,-514,15.8,618])
-walks.push([-8.14,-575,16.28,678],[480-8.14,-575,16.28,678])
+for(const [x,z,a] of backs)houses.push(a?[x,z,13,19.1]:[x,z,19.93,13])
+for(const t of rows)walks.push([-204,-t-walk,688,2*walk])
+for(const x of [-200,240])walks.push([x-walk,-514,2*walk,618])
+walks.push([-walk,-575,2*walk,678],[480-walk,-575,2*walk,678],[-34,walk+100,68,66-walk])
 for(const {x,z,light} of controls)for(const dir of [-1,1])for(const vert of [true,false]){
  const a=(vert?0:PI/2)+(dir<0?PI:0)
  if(vert&&z===100&&dir===1||!vert&&x===480&&dir===-1||!vert&&x===-200&&dir===1)continue
@@ -71,7 +72,6 @@ export function drawMap(canvas,c,large=false){
   const x0=cols[i-1]+24,x1=cols[i]-24,z0=-rows[j]+24,z1=-rows[j-1]-24
   x.fillStyle='#283f33';x.fillRect(x0,z0,x1-x0,z1-z0)
  }
- x.fillStyle='#2d3b35';x.beginPath();x.arc(4,134,16,0,2*PI);x.fill()
  for(const r of walks){x.fillStyle='#46524f';x.fillRect(...r)}
  const asphalt=big?'#7a868a':'#5f6b70',edgeColor='#121c1f'
  for(const t of rows){x.fillStyle=edgeColor;x.fillRect(-206,-t-5.4,692,10.8)}

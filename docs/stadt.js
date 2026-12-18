@@ -23,6 +23,22 @@ export function axis(s,d=0){
  const a=(s-bend)/radius
  return{x:radius-(radius-d)*cos(a),z:-bend-(radius-d)*sin(a),a}
 }
+export const walk=10.5
+export function skipRow(j,d,x){
+ if(j===0&&d===1)return Math.abs(x)<35
+ if(j===3&&d===-1)return Math.abs(x)<35||x>367
+ return cols.some(k=>Math.abs(k-x)<35)
+}
+export function skipCol(x,d,s){
+ if(x===480&&s>420||x===0&&d>0&&s>385&&s<490)return true
+ if(x===-200&&d===-1||x===480&&d===1)return false
+ return rows.some(y=>Math.abs(s-y)<21)
+}
+export const backs=[]
+for(let x=-174;x<470;x+=20)if(Math.abs(x)>45&&Math.abs(x-388)>24)backs.push([x,152,0])
+backs.push([-16,172,0],[4,172,0],[24,172,0])
+for(let s=-78;s<533;s+=19.3)backs.push([-250,-s,PI/2])
+for(let s=-78;s<420;s+=19.3)backs.push([530,-s,PI/2])
 export const controls=[]
 for(const [i,t] of rows.entries())for(const [j,x] of cols.entries()){
  const light=i>0&&i<3&&j>0&&j<3||j===1&&i===3
