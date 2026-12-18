@@ -24,5 +24,11 @@ for(const name of names){
   assert.ok(far?tris<4000:tris<50000,name+(far?' far':'')+' triangle budget '+tris)
  }
 }
+const street=fs.readFileSync(new URL('street.glb',dir)),sj=JSON.parse(street.subarray(20,20+street.readUInt32LE(12)).toString())
+for(const k of ['manhole','gully'])assert.ok(sj.nodes.some(n=>n.name===k),'street has '+k)
+const {drainSpots}=await import('../docs/drains.js')
+const {nearest}=await import('../docs/geo.js')
+assert.ok(drainSpots.manhole.length>800&&drainSpots.gully.length>4000,'drain counts')
+for(const [x,z] of drainSpots.gully)assert.ok(nearest(x,z).inside,'gully on the carriageway')
 assert.ok(total<2.5e6,'download size '+total)
-console.log('PASS 9 Blender car bodies in 2 levels of detail, photo faces with texture coordinates, '+(total/1e6).toFixed(1)+' MB')
+console.log('PASS 9 Blender car bodies in 2 levels of detail, photo faces with texture coordinates, '+drainSpots.manhole.length+' manholes, '+drainSpots.gully.length+' gullies, '+(total/1e6).toFixed(1)+' MB')

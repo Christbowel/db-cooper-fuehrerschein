@@ -27,9 +27,15 @@ export function sign(title){
 }
 export function textures(){
  const paving=tex(512,512,(c,w,h)=>{
-  c.fillStyle='#978b80';c.fillRect(0,0,w,h)
-  for(let i=0;i<8;i++)for(let j=-1;j<5;j++){c.fillStyle='hsl(35 17% '+(69+rand()*8)+'%)';c.fillRect(128*j+i%2*64,64*i,126,62)}
-  grain(c,w,h,24)
+  c.fillStyle='#6f6b66';c.fillRect(0,0,w,h)
+  for(let i=0;i<16;i++)for(let j=0;j<16;j++){
+   const l=60+rand()*9,x=j*32,y=i*32
+   c.fillStyle='hsl(30 6% '+l+'%)';c.fillRect(x+1,y+1,30,30)
+   c.fillStyle='rgba(255,255,255,.08)';c.fillRect(x+1,y+1,30,2);c.fillRect(x+1,y+1,2,30)
+   c.fillStyle='rgba(0,0,0,.1)';c.fillRect(x+1,y+29,30,2);c.fillRect(x+29,y+1,2,30)
+   if(rand()<.06){c.fillStyle='rgba(40,34,28,'+(.08+rand()*.12)+')';c.beginPath();c.arc(x+8+rand()*16,y+8+rand()*16,3+rand()*7,0,7);c.fill()}
+  }
+  grain(c,w,h,22)
  })
  const wall=tex(256,256,(c,w,h)=>{
   c.fillStyle='#f8f6f1';c.fillRect(0,0,w,h)

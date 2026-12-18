@@ -10,6 +10,7 @@ import {npc,parkedFleet} from './traffic.js'
 import {useModels,modelsOn,carModel,playerLook} from './models.js'
 import {nearby as parkedNear} from './parking.js'
 import {walkers} from './walkers.js'
+import {drains} from './drains.js'
 import * as T from './three.js'
 import {city3} from './city3.js'
 import {makeWorld} from './world.js'
@@ -207,6 +208,7 @@ export function initView(screen,mirror,override=null){
    real.parked=parkedFleet(scene,parkedNear,ground,gradient)
    real.group.add(real.parked.group)
    real.crowd=walkers(real.group,renderer.software?12:36)
+   if(modelsOn()){real.drains=drains();real.group.add(real.drains.group)}
    for(const [dist,id] of [[1124,1],[1132,3],[1157,0]]){
     const t=streets.find(r=>r.name==='Olbrichweg'&&r.z>=dist&&r.v<=dist)
     if(!t)continue
@@ -227,7 +229,7 @@ export function initView(screen,mirror,override=null){
    for(let v of flowPool)if(v)v.visible=false
    if(urban){
     ;(c.real?real:stadt).update(c)
-    if(c.real){real.parked.update(c);real.crowd.update(c,Math.min(.1,Math.max(0,time-(real.seen??time))),time);real.seen=time}
+    if(c.real){real.parked.update(c);real.drains?.update(c);real.crowd.update(c,Math.min(.1,Math.max(0,time-(real.seen??time))),time);real.seen=time}
     for(let [j,t] of c.flow.cars.entries()){
      if(Math.hypot(t.x-c.x,t.z-c.z)>215)continue
      const key=t.id??j,v=flowPool[key]??(flowPool[key]=npc(scene,key))

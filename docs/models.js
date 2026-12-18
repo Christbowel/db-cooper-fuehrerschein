@@ -161,3 +161,14 @@ export function carBatches(scene,look,far,scale){
   return list
  })
 }
+export function fixtures(){
+ return file('street').then(({scene})=>{
+  const map={}
+  scene.traverse(o=>{
+   if(!o.isMesh)return
+   let n=o;while(n.parent&&n.name!=='manhole'&&n.name!=='gully')n=n.parent
+   ;(map[n.name]??=[]).push([o.geometry,o.material,o.matrixWorld.clone()])
+  })
+  return map
+ })
+}
