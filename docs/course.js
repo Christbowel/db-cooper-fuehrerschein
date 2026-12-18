@@ -1,6 +1,7 @@
 import {lessons,clamp} from './sim.js'
+import {tracks,setup,drive} from './drives.js'
 import {axis,end,probe,navigation,lanes,controls,phase,locate} from './stadt.js'
-export const stages=['Prise en main','Maîtrise du véhicule','Circulation en ville','Voies rapides','Évaluation','Perfectionnement']
+export const stages=['Prise en main','Maîtrise du véhicule','Circulation en ville','Voies rapides','Évaluation','Perfectionnement','Parcours en ville','Grands axes et quartiers','Autoroute','Pluie et tombée de la nuit','Autonomie et examen']
 export const catalog=[...lessons.slice(0,5).map(([name,task],i)=>({name,task,stage:i===4?1:0,world:i})),
  ...[
   ['Rétrograder','Passe de la troisième à la deuxième et stabilise-toi entre 18 et 24 km/h.',1,5],
@@ -18,7 +19,7 @@ export const catalog=[...lessons.slice(0,5).map(([name,task],i)=>({name,task,sta
   ['S’arrêter au bord','Signale, contrôle à droite et arrête-toi le long du trottoir avant le carrefour.',5,6],
   ['Distance de sécurité','Sur l’A5, suis la voiture de devant en gardant la moitié du compteur.',5,6],
   ['Monter les rapports','Pars de l’arrêt et atteins la quatrième sous 2 800 tr/min.',5,6]
- ].map(([name,task,stage,world])=>({name,task,stage,world}))]
+ ].map(([name,task,stage,world])=>({name,task,stage,world})),...tracks]
 export const num=n=>String(n).padStart(2,'0')
 function rolling(c,s,d,v,g){
  Object.assign(c,c.i===5?{x:d,z:-s,a:0}:axis(s,d),{s,d,v,gear:g,rpm:v*[0,3.54,1.98,1.32,.98,.79,.64][g]*c.car.final*30/(.31*Math.PI),run:true,ignition:true,hand:false})
@@ -44,6 +45,7 @@ export function prepare(c,n){
  if(n===18)rolling(c,140,1.95,8.33,3)
  if(n===19)rolling(c,1230,6.43,25,5)
  if(n===20){const p=axis(530,1.95);park(c,p.x,p.z,0,true)}
+ if(n>20){setup(c,n,catalog[n-1]);c.begin=c.time;return}
  if(c.i===6){
   const clear=gap=>{const keep=c.flow.cars.filter(t=>Math.abs(t.s-c.s)>gap);c.flow.cars.length=0;c.flow.cars.push(...keep)}
   if(n>=16)clear(n===19?260:130)
@@ -62,6 +64,8 @@ export function evaluate(c,dt,look){
  const v=c.v*3.6,{d,s}=c
  const fail=msg=>{c.error=msg}
  const hold=(ok,t)=>{m.hold=ok?m.hold+dt:0;if(m.hold>=t)c.done=true}
+ if(c.bumps&&n<=20&&n!==15)return fail(c.warn)
+ if(n>20)return drive(c,dt,look,catalog[n-1],fail)
  if(n>15)return advanced(c,dt,look,v,fail,hold)
  if(c.stall&&n===8)return fail('Le moteur a calé. Débraye en même temps que tu freines.')
  if(n===6){

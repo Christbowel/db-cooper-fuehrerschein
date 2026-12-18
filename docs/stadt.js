@@ -87,7 +87,7 @@ export function cityTick(c,dt){
  if(!off)for(const l of [-1.77,1.77])for(const w of [-.84,.84]){
   if(!locate(c.x+dx*l-dz*w,c.z+dz*l+dx*w).inside)off=true
  }
- if(off){c.error=r.h>730?'Contact avec la glissière. Vérifie la trajectoire avant de changer de voie.':'Tu as heurté le trottoir. Ralentis avant de tourner.';return}
+ if(off){c.bump(r.h>730?'Choc contre la glissière. Vérifie la trajectoire avant de changer de voie.':'Choc contre le trottoir. Ralentis avant de tourner.');c.flow.update(c,dt);return}
  const {near,against}=probe(c)
  if(against&&c.v>1)c.notify('Contresens sur l’autoroute ! Immobilise-toi.',.8)
  if(near){
@@ -132,7 +132,7 @@ export function flow(){
    t.s+=t.v*t.side*dt
    if(t.s>end+65)t.s=-65
    if(t.s< -65)t.s=end+65
-   if(Math.abs(ahead)<4.01&&side<1.78)c.error='Contact avec une autre voiture. Vérifie tes rétroviseurs et laisse plus de distance.'
+   if(Math.abs(ahead)<4.01&&side<1.78)if(ahead>0)t.v=0;else if(c.v>t.v+.3)c.bump('Contact avec une autre voiture. Vérifie tes rétroviseurs et laisse plus de distance.')
   }
  }
  return{cars,update}

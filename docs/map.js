@@ -187,8 +187,9 @@ function local(canvas,c){
  nearby(c.x,c.z,reach,o=>o.path&&x.stroke(o.path))
  x.fillStyle='#3c6a42'
  for(const [u,v,s] of town.trees)if(abs(u-c.x)<reach&&abs(v-c.z)<reach){x.beginPath();x.arc(u,v,s*.28,0,2*PI);x.fill()}
- const run=town.runs[0]
- x.beginPath();for(const [u,v] of run)x.lineTo(u,v);x.strokeStyle='#f7cd46';x.lineWidth=max(2.2,3.6/zoom);x.stroke()
+ if(c.route){x.beginPath();for(const p of c.route.pts)x.lineTo(p.x,p.z);x.strokeStyle='#3fa9ff';x.lineWidth=max(3,5/zoom);x.stroke();const e=c.route.pts.at(-1);x.beginPath();x.arc(e.x,e.z,max(4,7/zoom),0,2*PI);x.fillStyle='#ff5a4f';x.fill()}
+ else{const run=town.runs[0]
+ x.beginPath();for(const [u,v] of run)x.lineTo(u,v);x.strokeStyle='#f7cd46';x.lineWidth=max(2.2,3.6/zoom);x.stroke()}
  x.setTransform(1,0,0,1,0,0)
  const pt=(u,v)=>{const dx=u-c.x,dz=v-c.z;return [w*.5+(dx*C+dz*S)*zoom,oy+(dz*C-dx*S)*zoom]}
  for(const t of lamps){const [u,v]=pt(t.x,t.z);if(u<0||v<0||u>w||v>h)continue;x.beginPath();x.arc(u,v,4.2*k,0,2*PI);x.fillStyle='#0b1316';x.fill();x.beginPath();x.arc(u,v,3*k,0,2*PI);x.fillStyle={green:'#66eaaf',amber:'#ffc433',red:'#f46153'}[lightColor(t,c.time)];x.fill()}

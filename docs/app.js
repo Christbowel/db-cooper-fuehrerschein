@@ -1,9 +1,9 @@
 import {setupKeyboard} from './keyboard.js'
 import {assessment,objectives} from './assessment.js'
 import {mountTheory} from './academy.js'
-const driving=assessment((()=>{try{return localStorage}catch{}})())
+const driving=assessment((()=>{try{return localStorage}catch{}})(),catalog.length)
 const uiText=str=>str.split('|')[({fr:0,en:1,de:2})[document.documentElement.lang]||0]
-const goal=n=>uiText(objectives[n-1])
+const goal=n=>uiText(objectives[n-1]||catalog[n-1].goal)
 import {tr,localize,installLanguages} from './language.js'
 import {guides,inputs} from './lessons.js'
 import {tutorSheet} from './demonstration.js'
@@ -13,6 +13,7 @@ import {moods,atmosphere} from './weather.js'
 import {fleet,issue} from './fleet.js'
 import {places,navigation} from './stadt.js'
 import {catalog,stages,prepare,evaluate,num} from './course.js'
+import {brief} from './drives.js'
 import {drawMap} from './map.js'
 import {Car,lessons,clamp,stops} from './sim.js'
 import {initView} from './view.js'
@@ -106,7 +107,7 @@ function season(n){
  if(!home&&!c.lesson)applyWeather()
 }
 function applyWeather(){
- c.weather=c.lesson?lessonSky:sky
+ c.weather=c.lesson?catalog[c.lesson-1].rules?.sky??lessonSky:sky
  $('game').dataset.light=c.weather
 }
 function conditions(){
@@ -175,7 +176,7 @@ function lesson(n,step=0,replay=false){
  modal.className='tutorial'
  const ui=q=>box.querySelector(q),go=j=>lesson(n,j,replay)
  const exit=()=>replay?pause():menu()
- const run=()=>{if(step===list.length-1)driving.tutorial(n);tutorialKey=closeGarage=null;replay?resume():reset(data.world,n,0)}
+ const run=()=>{if(step===list.length-1)driving.tutorial(n);tutorialKey=closeGarage=null;replay?resume():reset(data.world,n,data.spawn||0)}
  const next=()=>step+1<list.length?go(step+1):run()
  const back=()=>step?go(step-1):exit()
  closeGarage=exit
@@ -235,7 +236,7 @@ function about(){
 }
 function instructions(){
  assist()
- dialog(catalog[c.lesson-1].name,'<p>'+tips[c.lesson-1]+'</p>',[['Reprendre',resume],['Revoir le tutoriel',()=>lesson(c.lesson,0,true)],['Recommencer',()=>reset()]])
+ dialog(catalog[c.lesson-1].name,'<p>'+(tips[c.lesson-1]||brief(c.lesson,catalog[c.lesson-1]))+'</p>',[['Reprendre',resume],['Revoir le tutoriel',()=>lesson(c.lesson,0,true)],['Recommencer',()=>reset()]])
 }
 function phaseLabel(){
  $('game').classList.toggle('solo',!!c.independent)
@@ -245,7 +246,7 @@ function assist(){
  if(!home&&c.independent){driving.assist(c);phaseLabel();lastAdvice='';hud()}
 }
 function challenge(n){
- const run=solo=>()=>reset(catalog[n-1].world,n,0,solo)
+ const run=solo=>()=>reset(catalog[n-1].world,n,catalog[n-1].spawn||0,solo)
  dialog(catalog[n-1].name,'<p>'+goal(n)+'</p><p class="note">'+uiText('Seule une réussite sans aide valide la leçon. Consulter une aide remet la conduite en mode assisté.|Only an unaided pass counts. Opening help returns you to guided driving.|Nur eine Fahrt ohne Hilfe zählt. Hilfe schaltet zurück zur geführten Fahrt.')+'</p>',
  [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),run(true)],[uiText('Conduite assistée|Guided drive|Geführte Fahrt'),run(false)],['Revoir le tutoriel',()=>lesson(n)],['Toutes les leçons',menu]],true,uiText('MISSION AUTONOME|SOLO MISSION|SELBSTSTÄNDIGE FAHRT'))
  closeGarage=menu
@@ -257,7 +258,7 @@ function pause(){
  ])
 }
 function menu(){
- dialog('Leçons de conduite','<p class="note">'+driving.solo.size+' / 20 réussies · '+vehicle.title+'</p>')
+ dialog('Leçons de conduite','<p class="note">'+driving.solo.size+' / '+catalog.length+' réussies · '+vehicle.title+'</p>')
  let prev=-1
  catalog.forEach(({name,task,stage},i)=>{
   if(prev!==stage){const h=document.createElement('h3');h.className='smallhead';h.textContent=tr(stages[stage]);box.append(h);prev=stage}
@@ -341,7 +342,7 @@ function garage(back){
 }
 function mapView(local=true){
  if(c.i!==6)return
- dialog('Darmstadt','<canvas id="cityMap" class="mapBig" width="920" height="440"></canvas><p>La flèche blanche indique ta position. '+(c.real?'La ligne jaune rejoint l’A5 depuis le centre. Altitude · '+Math.round(altitude(c.x,c.z))+' m · Pente '+(gradient(c.x,c.z,c.a)>=0?'+':'')+(gradient(c.x,c.z,c.a)*100).toFixed(1).replace('.',',')+' %. Orthophoto HVBG adaptée · © contributeurs OpenStreetMap':'La voie jaune relie la Rheinstraße à l’autoroute, puis revient en ville.')+'</p><p class="note">Tracé adapté au jeu · '+c.street.name+' · '+Math.round(c.dist)+' m parcourus</p>',[['Reprendre',resume],[local?'Voir toute la ville':'Zoom sur le quartier',()=>mapView(!local)],['Choisir un nouveau départ',roam]])
+ dialog('Darmstadt','<canvas id="cityMap" class="mapBig" width="920" height="440"></canvas><p>La flèche blanche indique ta position. '+(c.real?(c.route?'La ligne bleue trace ton itinéraire, le point rouge marque l’arrivée. ':'La ligne jaune rejoint l’A5 depuis le centre. ')+'Altitude · '+Math.round(altitude(c.x,c.z))+' m · Pente '+(gradient(c.x,c.z,c.a)>=0?'+':'')+(gradient(c.x,c.z,c.a)*100).toFixed(1).replace('.',',')+' %. Orthophoto HVBG adaptée · © contributeurs OpenStreetMap':'La voie jaune relie la Rheinstraße à l’autoroute, puis revient en ville.')+'</p><p class="note">Tracé adapté au jeu · '+c.street.name+' · '+Math.round(c.dist)+' m parcourus</p>',[['Reprendre',resume],[local?'Voir toute la ville':'Zoom sur le quartier',()=>mapView(!local)],['Choisir un nouveau départ',roam]])
  const map=$('cityMap')
  map.localView=!!local
  drawMap(map,c,true)
@@ -355,20 +356,20 @@ function end(){
  if(n&&success&&!c.independent){
   labelCar()
   dialog(uiText('Conduite assistée réussie|Guided drive complete|Geführte Fahrt geschafft'),'<p>'+uiText('Refais la même mission sans aide pour valider la leçon.|Repeat the mission without help to pass the lesson.|Wiederhole die Aufgabe ohne Hilfe, um die Fahrstunde zu bestehen.')+'</p><p class="note">'+goal(n)+'</p>',
-   [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),()=>reset(catalog[n-1].world,n,0,true)],[uiText('Rejouer avec aide|Retry with help|Mit Hilfe wiederholen'),()=>reset()],['Toutes les leçons',menu],['Accueil',welcome]],false,'02 / 03 · '+tr(catalog[n-1].name))
+   [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),()=>reset(catalog[n-1].world,n,catalog[n-1].spawn||0,true)],[uiText('Rejouer avec aide|Retry with help|Mit Hilfe wiederholen'),()=>reset()],['Toutes les leçons',menu],['Accueil',welcome]],false,'02 / 03 · '+tr(catalog[n-1].name))
   return
  }
  const stats='<p class="status">'+Math.round(c.dist)+' m · '+Math.floor(c.time-c.begin)+' s · '+c.stalls+' calage(s) · '+c.faults+' faute(s) · '+c.jolts+' '+uiText('à-coup(s)|jolt(s)|Ruckler')+'</p>'
  if(n&&c.independent&&!success){
   dialog(uiText('Épreuve à refaire|Try the solo test again|Alleinfahrt wiederholen'),'<p>'+(c.error||goal(n))+'</p>'+stats,[
    [uiText('Réessayer sans aide|Retry solo|Ohne Hilfe wiederholen'),()=>reset()],
-   [uiText('Conduite assistée|Guided drive|Geführte Fahrt'),()=>reset(catalog[n-1].world,n,0,false)],
+   [uiText('Conduite assistée|Guided drive|Geführte Fahrt'),()=>reset(catalog[n-1].world,n,catalog[n-1].spawn||0,false)],
    ['Revoir le tutoriel',()=>lesson(n)],['Toutes les leçons',menu],['Accueil',welcome]],false,'03 / 03 · '+tr(catalog[n-1].name))
   return
  }
  if(success)labelCar()
  const feedback=['Tu as coordonné l’embrayage et les gaz sur les 20 premiers mètres.','La deuxième est engagée et ta vitesse est stable.','Tu as immobilisé la voiture avant la ligne et engagé le point mort.','Tu as franchi la pente sans reculer de plus de 50 cm.','Tu as garé la voiture en marche arrière et serré le frein à main.','Deuxième engagée et allure stabilisée.','Tu as tenu ta voie sur 70 mètres.','Tu as réagi au signal et immobilisé la voiture.','Arrêt au rouge et départ au vert réussis.','Tu as annoncé et effectué le virage à droite.','Tu as annoncé et effectué le virage à gauche.','Contrôle et changement de voie réussis.','Tu as rejoint la voie principale en contrôlant ton insertion.','Tu as réduit ta vitesse avant le retour en ville.','Tu as terminé le trajet entre le centre-ville et l’autoroute.','Départ signalé, contrôle de l’angle mort et insertion réussis.','Zone 30 respectée, arrêt complet au Stop et contrôle des deux côtés.','Arrêt signalé le long du trottoir, voiture sécurisée.','Distance de sécurité tenue, même quand la voiture de devant a freiné.','Rapports passés tôt, régime modéré et allure stable en quatrième.']
- dialog(success?n===15?'Examen blanc réussi':'Leçon réussie':'Nouvel essai','<p>'+(success?feedback[n-1]:c.error)+'</p>'+stats+'<p class="note">'+(c.m.extra||'')+' Usure simulée de l’embrayage · '+c.wear.toFixed(1)+' %</p>',[
+ dialog(success?n===15?'Examen blanc réussi':'Leçon réussie':'Nouvel essai','<p>'+(success?feedback[n-1]||'Parcours terminé et voiture garée.':c.error)+'</p>'+stats+'<p class="note">'+(c.m.extra||'')+' Usure simulée de l’embrayage · '+c.wear.toFixed(1)+' %</p>',[
   ...(success?[[n===catalog.length?'Conduite libre':'Leçon suivante',()=>n===catalog.length?roam():lesson(n+1)]]:[]),['Recommencer',()=>reset()],...(!success&&n?[['Revoir le tutoriel',()=>lesson(n)]]:[]),['Choisir une leçon',menu],['Accueil',welcome]
  ],false,tr(n?catalog[n-1].name:lessons[c.i][0]).toUpperCase())
 }

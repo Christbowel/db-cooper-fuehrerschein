@@ -51,6 +51,12 @@ export class Car{
   }
  }
  notify(msg,t=1.8){this.warn=msg;this.wt=t}
+ bump(msg){
+  const speed=Math.abs(this.v)
+  Object.assign(this,{x:this.px??this.x,z:this.pz??this.z,a:this.pa??this.a,v:-Math.sign(this.v)*Math.min(.5,speed*.12),steer:0})
+  if(this.hit<=0){this.knock=Math.min(1,.3+speed/9);this.bumps=(this.bumps||0)+1;this.faults++;this.notify(msg,2.6)}
+  this.hit=.7
+ }
  contact(){
   if(this.ignition&&Math.abs(this.v)>.2)return this.notify('Immobilise la voiture avant de couper le contact.')
   this.ignition=!this.ignition
@@ -129,6 +135,7 @@ export class Car{
   c.turn+=Math.abs(angular)*dt
   if(c.blink&&c.turn>.52&&Math.abs(c.steer)<.09)c.blink=0
   const beta=Math.atan(.5*Math.tan(.55*c.steer))
+  c.px=c.x;c.pz=c.z;c.pa=c.a
   c.x+=Math.sin(c.a+beta)*c.v*dt;c.z-=Math.cos(c.a+beta)*c.v*dt
   c.acc=step(c.acc,(c.v-old)/dt,dt*13);c.dist+=speed*dt
   if(c.i===6){c.stopped=speed<.07?c.stopped+dt:0;cityTick(c,dt);return}
@@ -136,7 +143,8 @@ export class Car{
   const margin=c.car.width*.5*Math.abs(Math.cos(a-c.a))+c.car.length*.5*Math.abs(Math.sin(a-c.a))
   let impact=Math.abs(d)+margin>(d>0&&inBay(s)?6.55:4.23)
   if(parked.some(([u,l])=>Math.abs(u-s)<3.95&&Math.abs(d-l)<1.76))impact=true
-  if(impact){c.error='Tu as touché '+(d>3&&inBay(s)?'un obstacle.':'le trottoir.')+' Reprends la manœuvre plus doucement.';return}
+  if(impact&&c.i===5)return c.bump('Choc contre le trottoir. Une faute.')
+  if(impact){c.knock=.8;c.error='Tu as touché '+(d>3&&inBay(s)?'un obstacle.':'le trottoir.')+' Reprends la manœuvre plus doucement.';return}
   const dist=s-lessons[c.i][2]
   c.far=Math.max(c.far,dist)
   c.stopped=speed<.07?c.stopped+dt:0

@@ -27,8 +27,21 @@ export class Engine{
   gain.gain.setValueAtTime(v,t);gain.gain.exponentialRampToValueAtTime(.0001,t+d)
   x.connect(gain);gain.connect(this.out);x.start();x.stop(t+d+.01)
  }
+ thud(v){
+  const c=this.ctx;if(!c||!this.enabled)return
+  const t=c.currentTime,o=c.createOscillator(),g=c.createGain()
+  o.type='sine';o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(34,t+.28)
+  g.gain.setValueAtTime(.75*v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.32)
+  o.connect(g);g.connect(this.out);o.start(t);o.stop(t+.34)
+  const n=c.createBuffer(1,c.sampleRate*.16,c.sampleRate),d=n.getChannelData(0)
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(c.sampleRate*.025))
+  const src=c.createBufferSource(),band=c.createBiquadFilter(),k=c.createGain()
+  band.type='bandpass';band.frequency.value=700;band.Q.value=.8;k.gain.value=.9*v
+  src.buffer=n;src.connect(band);band.connect(k);k.connect(this.out);src.start(t)
+ }
  update(c,paused){
   if(!this.ctx)return
+  if(c.knock){this.thud(c.knock);c.knock=0}
   let t=this.ctx.currentTime
   this.out.gain.setTargetAtTime(this.enabled&&!paused?.61:0,t,.035)
   this.osc.forEach((v,i)=>v.frequency.setTargetAtTime(Math.max(8,(c.rpm+Math.sin(c.time*35)*8)*[1,c.car.cyl*.5,c.car.cyl,c.car.cyl*1.5,c.car.cyl*2,11,13][i]/60),t,.021))

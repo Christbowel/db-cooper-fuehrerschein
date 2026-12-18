@@ -1,6 +1,6 @@
 # D.B. Cooper Führerschein
 
-Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 14 comprend 20 leçons, 73 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
+Simulateur de conduite à boîte manuelle créé par Christ Bowel. La version 14 comprend 42 leçons, 164 étapes de tutoriel et 12 véhicules. La conduite libre permet d’explorer Darmstadt ou de s’entraîner sur le circuit de la Riviera.
 
 **[Publier sur GitHub Pages avec ton sous-domaine IONOS](PUBLICATION.md)**
 
@@ -17,6 +17,10 @@ Ouvre [le simulateur](http://127.0.0.1:8000/) dans un navigateur récent. Utilis
 ## Nouveautés de la V14
 
 Dans **Learn die Theorie → Parcours**, la théorie est organisée en 3 parcours et 11 rooms. Chaque room commence par un syllabus (objectifs, lectures, vocabulaire allemand), puis propose des tâches à réponse libre. Une réponse juste rapporte des points, un indice divise le gain par deux. Chaque room se termine par une étude de cas : écris ton analyse avant de lire celle du moniteur. L'**Appel à froid** pose 5 questions, avec 30 secondes pour chacune. Un certificat imprimable récapitule les rooms terminées.
+
+Les leçons 21 à 42 sont des parcours complets dans le vrai réseau de Darmstadt (96 km de rues) : de 0,8 à 9 km chacun, 74 km au total. Démarrage moteur coupé, départ du bord, guidage virage par virage, stationnement à l'arrivée. L'évaluation est continue : vitesse selon la rue, feux, sens interdit, clignotant à chaque virage, et selon la leçon contrôle avant de tourner, arrêts demandés, souplesse, régime moteur et distance de sécurité. Certaines leçons se font sous la pluie, à la tombée de la nuit, ou avec la carte seule. La dernière est un examen blanc de 9 km. Le pilote automatique des tests met 3 h 18 pour les 22 parcours, sans faute éliminatoire.
+
+Une sortie de route ne termine plus le trajet. La voiture est repoussée, un bruit de choc retentit et une faute est comptée. Trois chocs arrêtent un parcours noté. Un véhicule de la circulation qui se rabat sur toi n'est pas compté comme ta faute. Quinze culs-de-sac du modèle de Darmstadt sont raccordés à la rue voisine et les chaussées ont été recalculées dans Blender.
 
 Cinq leçons de perfectionnement s'ajoutent au circuit d'école : partir du bord, Stop en zone 30, s'arrêter au bord, distance de sécurité sur l'A5 et montée des rapports à bas régime.
 
