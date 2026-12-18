@@ -159,7 +159,12 @@ const tips=[
  'Tu commences dans la voie de droite. Regarde le rétroviseur et contrôle à gauche avec W ou en glissant le doigt vers la droite sur le pare-brise. Signale puis change de voie quand elle est libre.',
  'Tu roules déjà sur la bretelle. Prends de la vitesse, regarde à gauche avec W ou en glissant vers la droite sur le pare-brise. Signale, laisse passer le trafic et rejoins la voie à plus de 55 km/h.',
  'Tu arrives à 80 km/h. Clignotant droit, ralentissement et rétrogradage. Suis la voie de droite qui se rétrécit vers le centre. Termine à 50 km/h ou moins.',
- 'Démarre en ville et va tout droit sur la Rheinstraße. Observe les feux et les limitations. Avant de rejoindre l’A5, vérifie à gauche avec W ou un glissement vers la droite, puis signale. L’objectif du jeu est de rejoindre la voie principale à plus de 55 km/h. Trois fautes, un feu rouge franchi, un contresens ou un choc interrompent l’essai.'
+ 'Démarre en ville et va tout droit sur la Rheinstraße. Observe les feux et les limitations. Avant de rejoindre l’A5, vérifie à gauche avec W ou un glissement vers la droite, puis signale. L’objectif du jeu est de rejoindre la voie principale à plus de 55 km/h. Trois fautes, un feu rouge franchi, un contresens ou un choc interrompent l’essai.',
+ 'Mets le contact et démarre. Passe la première, active le clignotant gauche et regarde par-dessus l’épaule avec W avant de desserrer le frein à main. Rejoins la voie de droite et atteins 15 km/h.',
+ 'Tu roules en deuxième dans une zone 30. Reste sous 30 km/h, immobilise la voiture avant la ligne du Stop, regarde à gauche avec W et à droite avec X, puis traverse tout droit.',
+ 'Tu roules à 30 km/h. Clignotant droit avec F, contrôle de l’angle mort droit avec X, puis rapproche-toi du trottoir. Arrête-toi avant les 5 derniers mètres du carrefour, passe au point mort et serre le frein à main.',
+ 'Tu suis une voiture sur l’A5. Garde au moins la moitié du compteur en mètres, soit 45 m à 90 km/h. Quand elle freine, lève le pied tôt. Reste dans la voie de droite.',
+ 'Le moteur tourne au point mort. Passe la première, desserre le frein à main et monte les rapports vers 2 000 tr/min. Sans débrayer, ne dépasse jamais 2 800 tr/min. Termine en quatrième entre 45 et 65 km/h.'
 ]
 let tutorialKey=null
 function lesson(n,step=0,replay=false){
@@ -226,7 +231,7 @@ function dialog(title,content,actions=[],close=true,tag='D.B. COOPER  /  FÜHRER
  modal.scrollTop=0
 }
 function about(){
- dialog('D.B. Cooper Führerschein','<div class="heroSmall"><img class="crest" src="./logo.webp" alt="DB"></div><p><strong>Created by Christ Bowel</strong></p><p>Une école de conduite virtuelle. Progresse à travers 15 exercices, choisis ton véhicule ou explore Darmstadt et la Riviera à ton rythme.</p><p>Le circuit d’école est condensé. À Darmstadt, le terrain suit les relevés laser du Land de Hesse. Les rues sont adaptées du plan OpenStreetMap. Les murs et les toits viennent du modèle LoD2, avec des compléments simplifiés. Les façades, les monuments, les pentes des ouvrages routiers et la signalisation sont reconstitués. Les silhouettes, les sons et les réglages mécaniques sont des interprétations simplifiées des véhicules.</p><p class="note">Simulation pédagogique indépendante, sans affiliation avec les constructeurs. Le jeu et son examen blanc ne remplacent ni une formation en auto-école ni un examen officiel.</p><p class="note">Moteur 3D Three.js · Ciels de jour et de pluie Poly Haven · Routes et enrobé créés dans Blender · Barlow · Ciel doré, logo, couverture, garage, volants, circulation, végétation, devantures et mobilier illustrés par IA.</p><p class="note">Relief DGM1, bâtiments LoD2 et orthophotos DOP20, <a href="https://hvbg.hessen.de/open-data" target="_blank" rel="noopener">HVBG · Hesse</a>. Données reprojetées, filtrées et simplifiées. Façades historiques illustrées par IA. Plan © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>. <a href="./darmstadt-data.js" download>Base adaptée</a> sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.</p>',[['Retour',resume]])
+ dialog('D.B. Cooper Führerschein','<div class="heroSmall"><img class="crest" src="./logo.webp" alt="DB"></div><p><strong>Created by Christ Bowel</strong></p><p>Une école de conduite virtuelle. Progresse à travers 20 exercices, choisis ton véhicule ou explore Darmstadt et la Riviera à ton rythme.</p><p>Le circuit d’école est condensé. À Darmstadt, le terrain suit les relevés laser du Land de Hesse. Les rues sont adaptées du plan OpenStreetMap. Les murs et les toits viennent du modèle LoD2, avec des compléments simplifiés. Les façades, les monuments, les pentes des ouvrages routiers et la signalisation sont reconstitués. Les silhouettes, les sons et les réglages mécaniques sont des interprétations simplifiées des véhicules.</p><p class="note">Simulation pédagogique indépendante, sans affiliation avec les constructeurs. Le jeu et son examen blanc ne remplacent ni une formation en auto-école ni un examen officiel.</p><p class="note">Moteur 3D Three.js · Ciels de jour et de pluie Poly Haven · Routes et enrobé créés dans Blender · Barlow · Ciel doré, logo, couverture, garage, volants, circulation, végétation, devantures et mobilier illustrés par IA.</p><p class="note">Relief DGM1, bâtiments LoD2 et orthophotos DOP20, <a href="https://hvbg.hessen.de/open-data" target="_blank" rel="noopener">HVBG · Hesse</a>. Données reprojetées, filtrées et simplifiées. Façades historiques illustrées par IA. Plan © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>. <a href="./darmstadt-data.js" download>Base adaptée</a> sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.</p>',[['Retour',resume]])
 }
 function instructions(){
  assist()
@@ -234,7 +239,7 @@ function instructions(){
 }
 function phaseLabel(){
  $('game').classList.toggle('solo',!!c.independent)
- if(c.lesson)$('lessonId').textContent=(c.independent?uiText('AUTONOME|SOLO|ALLEIN'):uiText('ASSISTÉE|GUIDED|GEFÜHRT'))+' · '+num(c.lesson)+' / 15'
+ if(c.lesson)$('lessonId').textContent=(c.independent?uiText('AUTONOME|SOLO|ALLEIN'):uiText('ASSISTÉE|GUIDED|GEFÜHRT'))+' · '+num(c.lesson)+' / '+catalog.length
 }
 function assist(){
  if(!home&&c.independent){driving.assist(c);phaseLabel();lastAdvice='';hud()}
@@ -242,17 +247,17 @@ function assist(){
 function challenge(n){
  const run=solo=>()=>reset(catalog[n-1].world,n,0,solo)
  dialog(catalog[n-1].name,'<p>'+goal(n)+'</p><p class="note">'+uiText('Seule une réussite sans aide valide la leçon. Consulter une aide remet la conduite en mode assisté.|Only an unaided pass counts. Opening help returns you to guided driving.|Nur eine Fahrt ohne Hilfe zählt. Hilfe schaltet zurück zur geführten Fahrt.')+'</p>',
- [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),run(true)],[uiText('Conduite assistée|Guided drive|Geführte Fahrt'),run(false)],['Revoir le tutoriel',()=>lesson(n)],['Les 15 leçons',menu]],true,uiText('MISSION AUTONOME|SOLO MISSION|SELBSTSTÄNDIGE FAHRT'))
+ [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),run(true)],[uiText('Conduite assistée|Guided drive|Geführte Fahrt'),run(false)],['Revoir le tutoriel',()=>lesson(n)],['Toutes les leçons',menu]],true,uiText('MISSION AUTONOME|SOLO MISSION|SELBSTSTÄNDIGE FAHRT'))
  closeGarage=menu
 }
 function pause(){
 
  dialog('Pause',(c.independent?'<p class="note">'+uiText('Le tutoriel, les consignes ou l’aide repassent la conduite en mode assisté.|Tutorial, tips or help will switch to guided driving.|Einführung, Tipps oder Hilfe wechseln zur geführten Fahrt.')+'</p>':'')+'<p>'+vehicle.title+' · '+Math.round(c.dist)+' m · '+Math.floor(c.time-c.begin)+' s</p><p class="note">Embrayage · '+(c.heat>155?'en surchauffe':c.heat>95?'chaud':'normal')+' · Usure simulée '+c.wear.toFixed(1)+' %</p>',[
-  ['Reprendre',resume],...(c.lesson?[['Revoir le tutoriel',()=>lesson(c.lesson,0,true)],['Consignes de la leçon',instructions]]:[]),['Garage · '+vehicle.name,garage],...(!c.lesson?[['Météo · '+moods[sky],conditions]]:[]),['Recommencer',()=>reset()],['Les 15 leçons',menu],['Conduite libre',roam],['Commandes et réglages',help],['À propos',about],['Accueil',welcome]
+  ['Reprendre',resume],...(c.lesson?[['Revoir le tutoriel',()=>lesson(c.lesson,0,true)],['Consignes de la leçon',instructions]]:[]),['Garage · '+vehicle.name,garage],...(!c.lesson?[['Météo · '+moods[sky],conditions]]:[]),['Recommencer',()=>reset()],['Toutes les leçons',menu],['Conduite libre',roam],['Commandes et réglages',help],['À propos',about],['Accueil',welcome]
  ])
 }
 function menu(){
- dialog('Leçons de conduite','<p class="note">'+driving.solo.size+' / 15 réussies · '+vehicle.title+'</p>')
+ dialog('Leçons de conduite','<p class="note">'+driving.solo.size+' / 20 réussies · '+vehicle.title+'</p>')
  let prev=-1
  catalog.forEach(({name,task,stage},i)=>{
   if(prev!==stage){const h=document.createElement('h3');h.className='smallhead';h.textContent=tr(stages[stage]);box.append(h);prev=stage}
@@ -350,7 +355,7 @@ function end(){
  if(n&&success&&!c.independent){
   labelCar()
   dialog(uiText('Conduite assistée réussie|Guided drive complete|Geführte Fahrt geschafft'),'<p>'+uiText('Refais la même mission sans aide pour valider la leçon.|Repeat the mission without help to pass the lesson.|Wiederhole die Aufgabe ohne Hilfe, um die Fahrstunde zu bestehen.')+'</p><p class="note">'+goal(n)+'</p>',
-   [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),()=>reset(catalog[n-1].world,n,0,true)],[uiText('Rejouer avec aide|Retry with help|Mit Hilfe wiederholen'),()=>reset()],['Les 15 leçons',menu],['Accueil',welcome]],false,'02 / 03 · '+tr(catalog[n-1].name))
+   [[uiText('Commencer l’épreuve autonome|Start solo test|Prüfung ohne Hilfe starten'),()=>reset(catalog[n-1].world,n,0,true)],[uiText('Rejouer avec aide|Retry with help|Mit Hilfe wiederholen'),()=>reset()],['Toutes les leçons',menu],['Accueil',welcome]],false,'02 / 03 · '+tr(catalog[n-1].name))
   return
  }
  const stats='<p class="status">'+Math.round(c.dist)+' m · '+Math.floor(c.time-c.begin)+' s · '+c.stalls+' calage(s) · '+c.faults+' faute(s) · '+c.jolts+' '+uiText('à-coup(s)|jolt(s)|Ruckler')+'</p>'
@@ -358,13 +363,13 @@ function end(){
   dialog(uiText('Épreuve à refaire|Try the solo test again|Alleinfahrt wiederholen'),'<p>'+(c.error||goal(n))+'</p>'+stats,[
    [uiText('Réessayer sans aide|Retry solo|Ohne Hilfe wiederholen'),()=>reset()],
    [uiText('Conduite assistée|Guided drive|Geführte Fahrt'),()=>reset(catalog[n-1].world,n,0,false)],
-   ['Revoir le tutoriel',()=>lesson(n)],['Les 15 leçons',menu],['Accueil',welcome]],false,'03 / 03 · '+tr(catalog[n-1].name))
+   ['Revoir le tutoriel',()=>lesson(n)],['Toutes les leçons',menu],['Accueil',welcome]],false,'03 / 03 · '+tr(catalog[n-1].name))
   return
  }
  if(success)labelCar()
- const feedback=['Tu as coordonné l’embrayage et les gaz sur les 20 premiers mètres.','La deuxième est engagée et ta vitesse est stable.','Tu as immobilisé la voiture avant la ligne et engagé le point mort.','Tu as franchi la pente sans reculer de plus de 50 cm.','Tu as garé la voiture en marche arrière et serré le frein à main.','Deuxième engagée et allure stabilisée.','Tu as tenu ta voie sur 70 mètres.','Tu as réagi au signal et immobilisé la voiture.','Arrêt au rouge et départ au vert réussis.','Tu as annoncé et effectué le virage à droite.','Tu as annoncé et effectué le virage à gauche.','Contrôle et changement de voie réussis.','Tu as rejoint la voie principale en contrôlant ton insertion.','Tu as réduit ta vitesse avant le retour en ville.','Tu as terminé le trajet entre le centre-ville et l’autoroute.']
+ const feedback=['Tu as coordonné l’embrayage et les gaz sur les 20 premiers mètres.','La deuxième est engagée et ta vitesse est stable.','Tu as immobilisé la voiture avant la ligne et engagé le point mort.','Tu as franchi la pente sans reculer de plus de 50 cm.','Tu as garé la voiture en marche arrière et serré le frein à main.','Deuxième engagée et allure stabilisée.','Tu as tenu ta voie sur 70 mètres.','Tu as réagi au signal et immobilisé la voiture.','Arrêt au rouge et départ au vert réussis.','Tu as annoncé et effectué le virage à droite.','Tu as annoncé et effectué le virage à gauche.','Contrôle et changement de voie réussis.','Tu as rejoint la voie principale en contrôlant ton insertion.','Tu as réduit ta vitesse avant le retour en ville.','Tu as terminé le trajet entre le centre-ville et l’autoroute.','Départ signalé, contrôle de l’angle mort et insertion réussis.','Zone 30 respectée, arrêt complet au Stop et contrôle des deux côtés.','Arrêt signalé le long du trottoir, voiture sécurisée.','Distance de sécurité tenue, même quand la voiture de devant a freiné.','Rapports passés tôt, régime modéré et allure stable en quatrième.']
  dialog(success?n===15?'Examen blanc réussi':'Leçon réussie':'Nouvel essai','<p>'+(success?feedback[n-1]:c.error)+'</p>'+stats+'<p class="note">'+(c.m.extra||'')+' Usure simulée de l’embrayage · '+c.wear.toFixed(1)+' %</p>',[
-  ...(success?[[n===15?'Conduite libre':'Leçon suivante',()=>n===15?roam():lesson(n+1)]]:[]),['Recommencer',()=>reset()],...(!success&&n?[['Revoir le tutoriel',()=>lesson(n)]]:[]),['Choisir une leçon',menu],['Accueil',welcome]
+  ...(success?[[n===catalog.length?'Conduite libre':'Leçon suivante',()=>n===catalog.length?roam():lesson(n+1)]]:[]),['Recommencer',()=>reset()],...(!success&&n?[['Revoir le tutoriel',()=>lesson(n)]]:[]),['Choisir une leçon',menu],['Accueil',welcome]
  ],false,tr(n?catalog[n-1].name:lessons[c.i][0]).toUpperCase())
 }
 function help(){
@@ -447,7 +452,7 @@ function guidance(){
  const k=(key,name)=>coarse?'<b>'+name+'</b>':short(key)
  const clutch=k('E','l’embrayage'),gas=k('Z','l’accélérateur'),park=k('Espace','le frein à main')
  const v=Math.abs(c.v*3.6),hill=c.i===3,back=c.i===4
- if(c.lesson>5&&c.lesson<15&&c.run)return [Math.floor(clamp(c.m.progress)*5),c.m.tip]
+ if(c.lesson>5&&c.lesson!==15&&c.run)return [Math.floor(clamp(c.m.progress)*5),c.m.tip]
  if(c.i===6&&c.run&&(!c.hand&&c.v>1||c.gear>1||c.gear===-1)){
   if(c.lesson===15&&c.s>710&&c.s<1020&&!c.m.checked)return [4,'Insertion · Contrôle à gauche avec W ou glisse la vue vers la droite.']
   return [5,navigation(c)]

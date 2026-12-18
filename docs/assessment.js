@@ -1,6 +1,6 @@
 // Guided credit and independent passes live in different sets. A V10 credit
 // never becomes an independent pass by migration or by replaying the dialog.
-export function assessment(storage,limit=15){
+export function assessment(storage,limit=20){
  const valid=n=>Number.isInteger(n)&&n>=1&&n<=limit
  function read(key){try{return JSON.parse(storage?.getItem(key)||'null')}catch{return null}}
  const old=read('embraye-v1'),data=read('db-driving-11')
@@ -48,5 +48,10 @@ export const objectives=[
  'Rejoins la voie de gauche à au moins 50 km/h.|Move into the left lane at 50 km/h or more.|Bei mindestens 50 km/h auf die linke Spur wechseln.',
  'Rejoins l’A5 à au moins 55 km/h.|Join the A5 at 55 km/h or more.|Mit mindestens 55 km/h auf die A5 auffahren.',
  'Sortie Darmstadt. Termine à 50 km/h maximum.|Darmstadt exit. Finish at 50 km/h or less.|Ausfahrt Darmstadt. Am Ende höchstens 50 km/h.',
- 'Du centre à l’A5. Moins de trois fautes.|City centre to A5. Fewer than three faults.|Innenstadt bis A5. Weniger als drei Fehler.'
+ 'Du centre à l’A5. Moins de trois fautes.|City centre to A5. Fewer than three faults.|Innenstadt bis A5. Weniger als drei Fehler.',
+ 'Clignotant et regard à gauche avant de quitter le bord, puis 15 km/h dans la voie.|Signal and look left before leaving the kerb, then 15 km/h in lane.|Vor dem Anfahren links blinken und Schulterblick, dann 15 km/h in der Spur.',
+ 'Zone 30 respectée, arrêt complet au Stop, regard à gauche et à droite.|Keep to 30, stop fully at the stop sign, look left and right.|Tempo 30 einhalten, am Stoppschild vollständig halten, links und rechts schauen.',
+ 'Rabats-toi signalé, à plus de 5 m du carrefour, au point mort et frein serré.|Pull in with a signal, over 5 m before the junction, in neutral with the handbrake on.|Mit Blinker rechts ranfahren, mehr als 5 m vor der Kreuzung, Leerlauf und Handbremse.',
+ 'Suis la voiture 16 s en gardant au moins la moitié du compteur.|Follow the car for 16 s with at least half the speedometer as gap.|16 s folgen, mindestens halber Tacho Abstand.',
+ 'Quatrième à 45–65 km/h sans dépasser 2 800 tr/min.|Fourth gear at 45–65 km/h without exceeding 2,800 rpm.|Vierter Gang bei 45–65 km/h, nie über 2.800 U/min.'
 ]

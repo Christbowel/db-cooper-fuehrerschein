@@ -7,7 +7,7 @@ import {fleet} from '../docs/fleet.js'
 import {bearing} from '../docs/cinema.js'
 import {places} from '../docs/stadt.js'
 assert.equal(starts.length,catalog.length)
-assert.equal(guides.length,15)
+assert.equal(guides.length,20)
 for (const [i,list] of guides.entries()){
  assert(list.length>=3)
  for (const [j,beat] of list.entries()){

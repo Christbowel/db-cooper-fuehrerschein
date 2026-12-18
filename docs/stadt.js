@@ -98,6 +98,7 @@ export function flow(){
    const p=axis(t.s,t.d),p2=axis(t.s+.7,t.d)
    Object.assign(t,p);t.a=Math.atan2(p2.x-p.x,p.z-p2.z)+(t.side<0?PI:0)
    let speed=limit/3.6*(t.lane?.77:.95)
+   if(t.cap)speed=Math.min(speed,t.cap)
    if(limit<=50){
     for(let j of controls)if(j.light&&Math.abs(j.x-p.x)<5){
      const gap=(p.z-j.z)*Math.sign(cos(t.a))-10.3
