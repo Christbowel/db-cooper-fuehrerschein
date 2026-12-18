@@ -341,7 +341,7 @@ function garage(back){
 }
 function mapView(local=true){
  if(c.i!==6)return
- dialog('Darmstadt','<canvas id="cityMap" class="mapBig" width="920" height="440"></canvas><p>La flèche blanche indique ta position. '+(c.real?'La ligne jaune rejoint l’A5 depuis le centre. Altitude · '+Math.round(altitude(c.x,c.z))+' m · Pente '+(gradient(c.x,c.z,c.a)>=0?'+':'')+(gradient(c.x,c.z,c.a)*100).toFixed(1).replace('.',',')+' %. Orthophoto HVBG adaptée · © contributeurs OpenStreetMap':'La voie jaune relie la Rheinstraße à l’autoroute, puis revient en ville.')+'</p><p class="note">Tracé adapté au jeu · '+c.street.name+' · '+Math.round(c.dist)+' m parcourus</p>',[['Reprendre',resume],...(c.real?[[local?'Voir toute la ville':'Zoom sur le quartier',()=>mapView(!local)]]:[]),['Choisir un nouveau départ',roam]])
+ dialog('Darmstadt','<canvas id="cityMap" class="mapBig" width="920" height="440"></canvas><p>La flèche blanche indique ta position. '+(c.real?'La ligne jaune rejoint l’A5 depuis le centre. Altitude · '+Math.round(altitude(c.x,c.z))+' m · Pente '+(gradient(c.x,c.z,c.a)>=0?'+':'')+(gradient(c.x,c.z,c.a)*100).toFixed(1).replace('.',',')+' %. Orthophoto HVBG adaptée · © contributeurs OpenStreetMap':'La voie jaune relie la Rheinstraße à l’autoroute, puis revient en ville.')+'</p><p class="note">Tracé adapté au jeu · '+c.street.name+' · '+Math.round(c.dist)+' m parcourus</p>',[['Reprendre',resume],[local?'Voir toute la ville':'Zoom sur le quartier',()=>mapView(!local)],['Choisir un nouveau départ',roam]])
  const map=$('cityMap')
  map.localView=!!local
  drawMap(map,c,true)
